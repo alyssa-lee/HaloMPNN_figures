@@ -30,7 +30,7 @@ bash combine_csvs.sh fig2/data/Paul2008_all_surface_hydrophobicity_score.csv fig
 cp /scratch/all239/shared_HaloMPNN_data/redesign/Paul2008/metrics/combined/setI/metrics/metric_isoelectric_point.csv fig2/data/Paul2008_setI_isoelectric_point.csv
 cp /scratch/all239/shared_HaloMPNN_data/redesign/Paul2008/metrics/combined/setII/metrics/metric_isoelectric_point.csv fig2/data/Paul2008_setII_isoelectric_point.csv
 cp /scratch/all239/shared_HaloMPNN_data/redesign/Paul2008/metrics/combined/setIII/metrics/metric_isoelectric_point.csv fig2/data/Paul2008_setIII_isoelectric_point.csv
-cp /scratch/all239/shared_HaloMPNN_data/redesign/Paul2008/metrics/combined/setI/metrics/metric_isoelectric_point.csv fig2/data/Paul2008_setIV_isoelectric_point.csv
+cp /scratch/all239/shared_HaloMPNN_data/redesign/Paul2008/metrics/combined/setIV/metrics/metric_isoelectric_point.csv fig2/data/Paul2008_setIV_isoelectric_point.csv
 
 bash combine_csvs.sh fig2/data/Paul2008_all_isoelectric_point.csv fig2/data/Paul2008_setI_isoelectric_point.csv fig2/data/Paul2008_setII_isoelectric_point.csv fig2/data/Paul2008_setIII_isoelectric_point.csv fig2/data/Paul2008_setIV_isoelectric_point.csv
 

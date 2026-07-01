@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import textwrap
 
 import matplotlib
 
@@ -52,6 +53,22 @@ METRIC_LABELS = {
 
 def metric_label(key: str) -> str:
     return METRIC_LABELS.get(key, key.replace("_", " "))
+
+
+def wrap(text: str, width: int = 16) -> str:
+    """Soft-wrap a label onto multiple lines so wide labels don't overlap.
+
+    A trailing ``%`` is kept on the same line as the word it belongs to,
+    never wrapped onto a line by itself.
+    """
+    lines = textwrap.fill(text, width=width).split("\n")
+    fixed: list[str] = []
+    for line in lines:
+        if line == "%" and fixed:
+            fixed[-1] = f"{fixed[-1]} %"
+        else:
+            fixed.append(line)
+    return "\n".join(fixed)
 
 
 def discover_metrics(d: str, explicit: list[str] | None) -> list[str]:
@@ -114,7 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     with plt.rc_context(km._kde_plot_style()):
         fig, axes = plt.subplots(
             2, n_cols, squeeze=False,
-            figsize=(max(3.4 * n_cols, 4.0), 7.0),
+            figsize=(max(4.6 * n_cols, 5.0), 9.5),
             constrained_layout=True,
         )
 
@@ -135,9 +152,10 @@ def main(argv: list[str] | None = None) -> int:
 
             v1, v2 = km.read_metric_values(path)
             pooled = np.concatenate([v1, v2]) if v1.size or v2.size else np.array([])
+            wrapped = wrap(label)
 
             # ---- top: overlaid density histograms, shared bin edges ----
-            ax_hist.tick_params(labelsize=10)
+            ax_hist.tick_params(labelsize=12)
             if pooled.size:
                 edges = km.hist_edges(pooled, args.bins)
                 for idx, arr in enumerate((v1, v2)):
@@ -147,10 +165,10 @@ def main(argv: list[str] | None = None) -> int:
                                  color=hist_colors[idx], edgecolor="white",
                                  linewidth=0.4)
                 ax_hist.set_xlim(edges[0], edges[-1])
-            ax_hist.set_title(label, fontsize=13, fontweight="bold")
-            ax_hist.set_xlabel(label, fontsize=11)
+            ax_hist.set_title(wrapped, fontsize=15, fontweight="bold")
+            ax_hist.set_xlabel(wrapped, fontsize=13)
             if j == 0:
-                ax_hist.set_ylabel("density", fontsize=13, fontweight="bold")
+                ax_hist.set_ylabel("density", fontsize=15, fontweight="bold")
 
             # ---- bottom: value1-vs-value2 joint scatter with y = x ----
             n = len(v1)
@@ -167,18 +185,9 @@ def main(argv: list[str] | None = None) -> int:
             ax_scatter.set_xlim(lim)
             ax_scatter.set_ylim(lim)
             ax_scatter.set_box_aspect(1)
-            ax_scatter.tick_params(labelsize=10)
-            ax_scatter.set_xlabel(f"{label}  ({args.name1})", fontsize=11)
-            ax_scatter.set_ylabel(f"{label}  ({args.name2})", fontsize=11)
-            if n >= 2 and np.std(v1) > 0 and np.std(v2) > 0:
-                r = float(np.corrcoef(v1, v2)[0, 1])
-                note = f"n = {n}\nr = {r:+.3f}"
-            else:
-                note = f"n = {n}"
-            ax_scatter.annotate(note, xy=(0.98, 0.02), xycoords="axes fraction",
-                                ha="right", va="bottom", fontsize=9,
-                                bbox=dict(boxstyle="round", fc="white",
-                                          ec="0.7", alpha=0.9))
+            ax_scatter.tick_params(labelsize=12)
+            ax_scatter.set_xlabel(f"{wrapped}\n({args.name1})", fontsize=13)
+            ax_scatter.set_ylabel(f"{wrapped}\n({args.name2})", fontsize=13)
 
         # Top legend: histogram groups.
         hist_handles = [
@@ -186,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
             Patch(facecolor=hist_colors[1], alpha=0.5, label=args.name2),
         ]
         fig.legend(handles=hist_handles, loc="outside upper center", ncol=2,
-                   frameon=False, fontsize=13)
+                   frameon=False, fontsize=15)
 
         # Bottom legend: scatter direction-of-change.
         scatter_handles = [
@@ -197,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
             Line2D([0], [0], linestyle="--", color="0.4", label="y = x"),
         ]
         fig.legend(handles=scatter_handles, loc="outside lower center", ncol=3,
-                   frameon=False, fontsize=13)
+                   frameon=False, fontsize=15)
 
         out_dir = os.path.dirname(args.out)
         if out_dir:
