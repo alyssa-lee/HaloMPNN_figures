@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Combined per-metric figure: histograms (top) over joint scatters (bottom).
+
+Given one output directory holding the ``metric_<key>.csv`` files written by
+``spast_compare.py``, this draws a single figure with one **column per metric**
+and two rows:
+
+* **top row** -- overlaid density histograms of ``value1`` (group 1) vs
+  ``value2`` (group 2), in the ``hist_grid_surface.py`` style with shared bin
+  edges per column;
+* **bottom row** -- the per-pair joint scatter (``value1`` on x, ``value2`` on
+  y) with the ``y = x`` diagonal, points coloured by direction of change, in the
+  ``plot_metric_joint.py`` style (marginals omitted since the histogram row
+  above already shows the distributions).
+
+Both rows use the colorblind-friendly viridis palette shared with the other
+plotting scripts.  The x-range and (for the histograms) the bin edges are shared
+down each metric column, and the scatter shares one x/y range so ``y = x`` reads
+at 45 degrees.  This is the single-figure version of what ``figure2.sh`` built
+as separate images via ``hist_grid_surface.py`` and ``plot_metric_joint.py``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+
+import matplotlib
+
+matplotlib.use("Agg")  # headless
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
+import numpy as np
+
+import kde_metrics as km  # read_metric_values / hist_edges / style / group_colors
+from plot_metric_pairs import INC_COLOR, DEC_COLOR, FLAT_COLOR
+
+# Canonical column order + short header labels (matches hist_grid_surface.py).
+METRIC_ORDER = [
+    "isoelectric_point", "negative_pct", "positive_pct",
+    "large_hydrophobic_pct", "hydrophobicity_score",
+]
+METRIC_LABELS = {
+    "isoelectric_point": "pI",
+    "negative_pct": "surface negative %",
+    "positive_pct": "surface positive %",
+    "large_hydrophobic_pct": "surface large hydrophobic %",
+    "hydrophobicity_score": "surface hydrophobicity",
+}
+
+
+def metric_label(key: str) -> str:
+    return METRIC_LABELS.get(key, key.replace("_", " "))
+
+
+def discover_metrics(d: str, explicit: list[str] | None) -> list[str]:
+    """Ordered list of metric keys present in the set directory."""
+    if explicit:
+        return explicit
+    found: set[str] = set()
+    for name in os.listdir(d):
+        if name.startswith("metric_") and name.endswith(".csv"):
+            found.add(name[len("metric_"):-len(".csv")])
+    ordered = [k for k in METRIC_ORDER if k in found]
+    ordered += sorted(found - set(METRIC_ORDER))
+    return ordered
+
+
+def _point_style(n: int) -> tuple[float, float]:
+    """(marker size, alpha) that thins out as the pair count grows."""
+    if n <= 60:
+        return 30.0, 0.9
+    if n <= 300:
+        return 16.0, 0.75
+    if n <= 1000:
+        return 8.0, 0.55
+    return 4.0, 0.40
+
+
+def _padded_lim(vals: np.ndarray) -> tuple[float, float]:
+    lo, hi = float(np.min(vals)), float(np.max(vals))
+    pad = 0.04 * ((hi - lo) or 1.0)
+    return lo - pad, hi + pad
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Combined figure: metric histograms (top row) over "
+                    "value1-vs-value2 joint scatters (bottom row)."
+    )
+    parser.add_argument("dir",
+                        help="output directory for one set (with metric_<key>.csv)")
+    parser.add_argument("--name1", default="value1",
+                        help="display name for group 1 / value1")
+    parser.add_argument("--name2", default="value2",
+                        help="display name for group 2 / value2")
+    parser.add_argument("--metrics", nargs="+", default=None,
+                        help="explicit metric-key column order (default: auto)")
+    parser.add_argument("-o", "--out", default="hist_joint_grid.png",
+                        help="output image path (default: hist_joint_grid.png)")
+    parser.add_argument("--dpi", type=int, default=200, help="output DPI (default: 200)")
+    parser.add_argument("--bins", type=int, default=30,
+                        help="number of histogram bins (default: 30)")
+    args = parser.parse_args(argv)
+
+    metrics = discover_metrics(args.dir, args.metrics)
+    if not metrics:
+        raise SystemExit("no metric_<key>.csv files found in the given directory")
+
+    n_cols = len(metrics)
+    hist_colors = km.group_colors(2)  # group1 vs group2
+
+    with plt.rc_context(km._kde_plot_style()):
+        fig, axes = plt.subplots(
+            2, n_cols, squeeze=False,
+            figsize=(max(3.4 * n_cols, 4.0), 7.0),
+            constrained_layout=True,
+        )
+
+        for j, key in enumerate(metrics):
+            path = os.path.join(args.dir, f"metric_{key}.csv")
+            ax_hist = axes[0][j]
+            ax_scatter = axes[1][j]
+            label = metric_label(key)
+
+            if not os.path.exists(path):
+                for ax in (ax_hist, ax_scatter):
+                    ax.text(0.5, 0.5, "no data", ha="center", va="center",
+                            transform=ax.transAxes, fontsize=11, color="0.6")
+                    ax.set_xticks([])
+                    ax.set_yticks([])
+                ax_hist.set_title(label, fontsize=13, fontweight="bold")
+                continue
+
+            v1, v2 = km.read_metric_values(path)
+            pooled = np.concatenate([v1, v2]) if v1.size or v2.size else np.array([])
+
+            # ---- top: overlaid density histograms, shared bin edges ----
+            ax_hist.tick_params(labelsize=10)
+            if pooled.size:
+                edges = km.hist_edges(pooled, args.bins)
+                for idx, arr in enumerate((v1, v2)):
+                    if np.asarray(arr).size == 0:
+                        continue
+                    ax_hist.hist(arr, bins=edges, density=True, alpha=0.5,
+                                 color=hist_colors[idx], edgecolor="white",
+                                 linewidth=0.4)
+                ax_hist.set_xlim(edges[0], edges[-1])
+            ax_hist.set_title(label, fontsize=13, fontweight="bold")
+            ax_hist.set_xlabel(label, fontsize=11)
+            if j == 0:
+                ax_hist.set_ylabel("density", fontsize=13, fontweight="bold")
+
+            # ---- bottom: value1-vs-value2 joint scatter with y = x ----
+            n = len(v1)
+            inc = v2 > v1
+            dec = v2 < v1
+            colors = np.where(inc, INC_COLOR, np.where(dec, DEC_COLOR, FLAT_COLOR))
+            size, alpha = _point_style(n)
+            lim = _padded_lim(pooled) if pooled.size else (0.0, 1.0)
+
+            ax_scatter.plot(lim, lim, linestyle="--", color="0.4",
+                            linewidth=1.2, zorder=1)
+            ax_scatter.scatter(v1, v2, s=size, c=colors, alpha=alpha,
+                               edgecolors="none", zorder=3)
+            ax_scatter.set_xlim(lim)
+            ax_scatter.set_ylim(lim)
+            ax_scatter.set_box_aspect(1)
+            ax_scatter.tick_params(labelsize=10)
+            ax_scatter.set_xlabel(f"{label}  ({args.name1})", fontsize=11)
+            ax_scatter.set_ylabel(f"{label}  ({args.name2})", fontsize=11)
+            if n >= 2 and np.std(v1) > 0 and np.std(v2) > 0:
+                r = float(np.corrcoef(v1, v2)[0, 1])
+                note = f"n = {n}\nr = {r:+.3f}"
+            else:
+                note = f"n = {n}"
+            ax_scatter.annotate(note, xy=(0.98, 0.02), xycoords="axes fraction",
+                                ha="right", va="bottom", fontsize=9,
+                                bbox=dict(boxstyle="round", fc="white",
+                                          ec="0.7", alpha=0.9))
+
+        # Top legend: histogram groups.
+        hist_handles = [
+            Patch(facecolor=hist_colors[0], alpha=0.5, label=args.name1),
+            Patch(facecolor=hist_colors[1], alpha=0.5, label=args.name2),
+        ]
+        fig.legend(handles=hist_handles, loc="outside upper center", ncol=2,
+                   frameon=False, fontsize=13)
+
+        # Bottom legend: scatter direction-of-change.
+        scatter_handles = [
+            Line2D([0], [0], marker="o", linestyle="none", color=INC_COLOR,
+                   markersize=8, label=f"{args.name2} > {args.name1}"),
+            Line2D([0], [0], marker="o", linestyle="none", color=DEC_COLOR,
+                   markersize=8, label=f"{args.name2} < {args.name1}"),
+            Line2D([0], [0], linestyle="--", color="0.4", label="y = x"),
+        ]
+        fig.legend(handles=scatter_handles, loc="outside lower center", ncol=3,
+                   frameon=False, fontsize=13)
+
+        out_dir = os.path.dirname(args.out)
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
+        fig.savefig(args.out, dpi=args.dpi)
+        plt.close(fig)
+
+    print(f"# 2 rows x {n_cols} metrics -> {args.out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

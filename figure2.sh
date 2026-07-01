@@ -1,6 +1,6 @@
 . /home/all239/conda_init.sh
 conda activate /projects/f_sdk94_1/conda/envs/biopython
-METRICS="/scratch/all239/halophile_homologs"
+METRICS="$(dirname "$0")/bin"
 
 # Figure 2: Molecular signature of natural halophilic proteins
 
