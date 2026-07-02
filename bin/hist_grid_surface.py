@@ -78,6 +78,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dpi", type=int, default=150, help="output DPI (default: 150)")
     parser.add_argument("--histogram", action="store_true",
                         help="draw density histograms instead of KDE curves")
+    parser.add_argument("--counts", action="store_true",
+                        help="with --histogram, plot raw counts instead of density")
     parser.add_argument("--bins", type=int, default=30,
                         help="number of histogram bins (with --histogram; "
                              "default: 30)")
@@ -134,12 +136,12 @@ def main(argv: list[str] | None = None) -> int:
                         if args.histogram:
                             if np.asarray(arr).size == 0:
                                 continue
-                            counts, _, _ = ax.hist(
-                                arr, bins=edges, density=True, alpha=0.5,
+                            heights, _, _ = ax.hist(
+                                arr, bins=edges, density=not args.counts, alpha=0.5,
                                 color=colors[idx], edgecolor="white",
                                 linewidth=0.4)
-                            if len(counts):
-                                col_ymax = max(col_ymax, float(np.max(counts)))
+                            if len(heights):
+                                col_ymax = max(col_ymax, float(np.max(heights)))
                             drawn += 1
                             continue
                         density = km.kde_curve(arr, grid)

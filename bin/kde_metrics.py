@@ -255,12 +255,14 @@ def plot_group_kde(
     xlim: tuple[float, float] | None = None,
     histogram: bool = False,
     bins: int = 30,
+    counts: bool = False,
     legend_title: str = "Group",
 ) -> str | None:
     """Overlaid distributions of the groups (value1 vs value2).
 
-    Draws filled KDE curves by default, or overlaid density histograms when
-    ``histogram`` is set; styled like ``mod_ipc_kdep``.
+    Draws filled KDE curves by default, or overlaid histograms when ``histogram``
+    is set; styled like ``mod_ipc_kdep``.  Histograms are densities unless
+    ``counts`` is set, which switches them to raw counts.
     """
     kind = "hist" if histogram else "kde"
     fname_prefix = f"{prefix}_" if prefix else ""
@@ -278,7 +280,7 @@ def plot_group_kde(
             if histogram:
                 if np.asarray(vals).size == 0:
                     continue
-                ax.hist(vals, bins=edges, density=True, alpha=0.5, color=color,
+                ax.hist(vals, bins=edges, density=not counts, alpha=0.5, color=color,
                         label=label, edgecolor="white", linewidth=0.5)
                 drawn += 1
                 continue
@@ -297,7 +299,7 @@ def plot_group_kde(
         if xlim is not None:
             ax.set_xlim(xlim)
         ax.set_xlabel(metric_label, fontsize=16)
-        ax.set_ylabel("Density", fontsize=16)
+        ax.set_ylabel("Count" if (histogram and counts) else "Density", fontsize=16)
         ax.set_title(f"{metric_label} distribution", fontsize=17, fontweight="bold")
         ax.legend(title=legend_title, frameon=True, fontsize=13, title_fontsize=14)
         fig.tight_layout()
@@ -319,8 +321,12 @@ def plot_difference_kde(
     xlim: tuple[float, float] | None = None,
     histogram: bool = False,
     bins: int = 30,
+    counts: bool = False,
 ) -> str | None:
-    """Single distribution of the per-pair change (KDE, or histogram if set)."""
+    """Single distribution of the per-pair change (KDE, or histogram if set).
+
+    Histograms are densities unless ``counts`` is set (raw counts).
+    """
     density_x = _grid(diff, xlim)
     if not histogram:
         density = kde_curve(diff, density_x)
@@ -338,7 +344,7 @@ def plot_difference_kde(
         fig, ax = plt.subplots(figsize=(8, 5))
         if histogram:
             edges = hist_edges(diff, bins, xlim)
-            ax.hist(diff, bins=edges, density=True, alpha=0.6, color=DIFF_COLOR,
+            ax.hist(diff, bins=edges, density=not counts, alpha=0.6, color=DIFF_COLOR,
                     edgecolor="white", linewidth=0.5)
         else:
             ax.fill_between(density_x, density, alpha=0.45, color=DIFF_COLOR)
@@ -351,7 +357,7 @@ def plot_difference_kde(
             span = float(max(abs(density_x[0]), abs(density_x[-1]))) or 1.0
             ax.set_xlim(-span, span)
         ax.set_xlabel(f"Change in {metric_label}  ({name2} − {name1})", fontsize=16)
-        ax.set_ylabel("Density", fontsize=16)
+        ax.set_ylabel("Count" if (histogram and counts) else "Density", fontsize=16)
         ax.set_title(f"{metric_label} change distribution",
                      fontsize=17, fontweight="bold")
         fig.tight_layout()
@@ -391,6 +397,8 @@ def build_parser() -> argparse.ArgumentParser:
                         help="also plot a single KDE of the per-pair change")
     parser.add_argument("--histogram", action="store_true",
                         help="draw density histograms instead of KDE curves")
+    parser.add_argument("--counts", action="store_true",
+                        help="with --histogram, plot raw counts instead of density")
     parser.add_argument("--bins", type=int, default=30,
                         help="number of histogram bins (with --histogram; "
                              "default: 30)")
@@ -451,7 +459,7 @@ def main(argv: list[str] | None = None) -> int:
             plot_group_kde(
                 groups, args.outdir, metric_label, stem, prefix=args.prefix,
                 xlim=xlim, histogram=args.histogram, bins=args.bins,
-                legend_title="Category",
+                counts=args.counts, legend_title="Category",
             )
         else:
             v1, v2 = read_metric_values(path)
@@ -461,6 +469,7 @@ def main(argv: list[str] | None = None) -> int:
             plot_group_kde(
                 groups, args.outdir, metric_label, stem, prefix=args.prefix,
                 xlim=xlim, histogram=args.histogram, bins=args.bins,
+                counts=args.counts,
             )
 
         if args.difference:
@@ -469,7 +478,7 @@ def main(argv: list[str] | None = None) -> int:
                 plot_difference_kde(
                     v2 - v1, args.outdir, metric_label, stem,
                     args.name1, args.name2, prefix=args.prefix, xlim=xlim,
-                    histogram=args.histogram, bins=args.bins,
+                    histogram=args.histogram, bins=args.bins, counts=args.counts,
                 )
             else:
                 logging.warning("%s: single-group file, skipping difference KDE", stem)

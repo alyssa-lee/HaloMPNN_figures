@@ -121,6 +121,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dpi", type=int, default=200, help="output DPI (default: 200)")
     parser.add_argument("--bins", type=int, default=30,
                         help="number of histogram bins (default: 30)")
+    parser.add_argument("--counts", action="store_true",
+                        help="plot raw counts instead of density in the top row")
     args = parser.parse_args(argv)
 
     metrics = discover_metrics(args.dir, args.metrics)
@@ -163,14 +165,15 @@ def main(argv: list[str] | None = None) -> int:
                 for idx, arr in enumerate((v1, v2)):
                     if np.asarray(arr).size == 0:
                         continue
-                    ax_hist.hist(arr, bins=edges, density=True, alpha=0.5,
+                    ax_hist.hist(arr, bins=edges, density=not args.counts, alpha=0.5,
                                  color=hist_colors[idx], edgecolor="white",
                                  linewidth=0.4)
                 ax_hist.set_xlim(edges[0], edges[-1])
             ax_hist.set_title(wrapped, fontsize=15, fontweight="bold")
             ax_hist.set_xlabel(wrapped, fontsize=13)
             if j == 0:
-                ax_hist.set_ylabel("density", fontsize=15, fontweight="bold")
+                ax_hist.set_ylabel("count" if args.counts else "density",
+                                   fontsize=15, fontweight="bold")
 
             # ---- bottom: value1-vs-value2 joint scatter with y = x ----
             n = len(v1)
