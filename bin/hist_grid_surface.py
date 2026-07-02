@@ -71,6 +71,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="display name for group 2 / value2")
     parser.add_argument("--metrics", nargs="+", default=None,
                         help="explicit metric-key column order (default: auto)")
+    parser.add_argument("--title", default=None,
+                        help="overall figure title (suptitle)")
     parser.add_argument("-o", "--out", default="kde_grid.png",
                         help="output image path (default: kde_grid.png)")
     parser.add_argument("--dpi", type=int, default=150, help="output DPI (default: 150)")
@@ -177,6 +179,9 @@ def main(argv: list[str] | None = None) -> int:
                    Patch(facecolor=colors[1], alpha=0.5, label=args.name2)]
         fig.legend(handles=handles, loc="outside upper center", ncol=2,
                    frameon=False, fontsize=14)
+
+        if args.title:
+            fig.suptitle(args.title, fontsize=16, fontweight="bold")
 
         out_dir = os.path.dirname(args.out)
         if out_dir:
