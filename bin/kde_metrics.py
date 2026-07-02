@@ -15,7 +15,8 @@ protein ID (rather than the value1-vs-value2 group split).
 
 The plot style mirrors ``mod_ipc_kdep.py`` (filled translucent KDE curves,
 white grid, despined axes) using a colorblind-friendly viridis palette.
-``--histogram`` swaps the KDE curves for overlaid density histograms instead.
+``--histogram`` swaps the KDE curves for overlaid histograms instead (raw counts
+by default, or a density with ``--density``).
 ``scipy.stats.gaussian_kde`` is used when present; otherwise an equivalent
 Scott's-rule Gaussian KDE (same default bandwidth) is computed with NumPy so
 the script has no hard scipy dependency.
@@ -396,9 +397,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--difference", action="store_true",
                         help="also plot a single KDE of the per-pair change")
     parser.add_argument("--histogram", action="store_true",
-                        help="draw density histograms instead of KDE curves")
-    parser.add_argument("--counts", action="store_true",
-                        help="with --histogram, plot raw counts instead of density")
+                        help="draw histograms instead of KDE curves (raw counts "
+                             "by default; see --density)")
+    parser.add_argument("--density", action="store_true",
+                        help="with --histogram, normalise to a density instead of "
+                             "raw counts")
     parser.add_argument("--bins", type=int, default=30,
                         help="number of histogram bins (with --histogram; "
                              "default: 30)")
@@ -459,7 +462,7 @@ def main(argv: list[str] | None = None) -> int:
             plot_group_kde(
                 groups, args.outdir, metric_label, stem, prefix=args.prefix,
                 xlim=xlim, histogram=args.histogram, bins=args.bins,
-                counts=args.counts, legend_title="Category",
+                counts=not args.density, legend_title="Category",
             )
         else:
             v1, v2 = read_metric_values(path)
@@ -469,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
             plot_group_kde(
                 groups, args.outdir, metric_label, stem, prefix=args.prefix,
                 xlim=xlim, histogram=args.histogram, bins=args.bins,
-                counts=args.counts,
+                counts=not args.density,
             )
 
         if args.difference:
@@ -478,7 +481,7 @@ def main(argv: list[str] | None = None) -> int:
                 plot_difference_kde(
                     v2 - v1, args.outdir, metric_label, stem,
                     args.name1, args.name2, prefix=args.prefix, xlim=xlim,
-                    histogram=args.histogram, bins=args.bins, counts=args.counts,
+                    histogram=args.histogram, bins=args.bins, counts=not args.density,
                 )
             else:
                 logging.warning("%s: single-group file, skipping difference KDE", stem)

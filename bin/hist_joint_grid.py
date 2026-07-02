@@ -5,7 +5,8 @@ Given one output directory holding the ``metric_<key>.csv`` files written by
 ``spast_compare.py``, this draws a single figure with one **column per metric**
 and two rows:
 
-* **top row** -- overlaid density histograms of ``value1`` (group 1) vs
+* **top row** -- overlaid histograms (raw counts by default, or a density with
+  ``--density``) of ``value1`` (group 1) vs
   ``value2`` (group 2), in the ``hist_grid_surface.py`` style with shared bin
   edges per column;
 * **bottom row** -- the per-pair joint scatter (``value1`` on x, ``value2`` on
@@ -121,8 +122,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dpi", type=int, default=200, help="output DPI (default: 200)")
     parser.add_argument("--bins", type=int, default=30,
                         help="number of histogram bins (default: 30)")
-    parser.add_argument("--counts", action="store_true",
-                        help="plot raw counts instead of density in the top row")
+    parser.add_argument("--density", action="store_true",
+                        help="normalise the top row to a density instead of raw counts")
     args = parser.parse_args(argv)
 
     metrics = discover_metrics(args.dir, args.metrics)
@@ -158,21 +159,21 @@ def main(argv: list[str] | None = None) -> int:
             pooled = np.concatenate([v1, v2]) if v1.size or v2.size else np.array([])
             wrapped = wrap(label)
 
-            # ---- top: overlaid density histograms, shared bin edges ----
+            # ---- top: overlaid histograms, shared bin edges ----
             ax_hist.tick_params(labelsize=12)
             if pooled.size:
                 edges = km.hist_edges(pooled, args.bins)
                 for idx, arr in enumerate((v1, v2)):
                     if np.asarray(arr).size == 0:
                         continue
-                    ax_hist.hist(arr, bins=edges, density=not args.counts, alpha=0.5,
+                    ax_hist.hist(arr, bins=edges, density=args.density, alpha=0.5,
                                  color=hist_colors[idx], edgecolor="white",
                                  linewidth=0.4)
                 ax_hist.set_xlim(edges[0], edges[-1])
             ax_hist.set_title(wrapped, fontsize=15, fontweight="bold")
             ax_hist.set_xlabel(wrapped, fontsize=13)
             if j == 0:
-                ax_hist.set_ylabel("count" if args.counts else "density",
+                ax_hist.set_ylabel("density" if args.density else "count",
                                    fontsize=15, fontweight="bold")
 
             # ---- bottom: value1-vs-value2 joint scatter with y = x ----

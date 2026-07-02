@@ -2,7 +2,8 @@
 """Plot a single histogram of predicted pI values.
 
 Takes a CSV with the header ``Entry,pred_pI`` (one row per protein) and draws a
-single density histogram of the ``pred_pI`` column, styled like the other
+single histogram of the ``pred_pI`` column (raw counts by default, or a density
+with ``--density``), styled like the other
 plotting scripts (``mod_ipc_kdep`` look via ``kde_metrics._kde_plot_style``,
 colorblind-friendly viridis fill).
 """
@@ -40,7 +41,8 @@ def read_values(path: str, column: str) -> np.ndarray:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Single density histogram of a CSV column (default: pred_pI)."
+        description="Single histogram of a CSV column (default: pred_pI); raw "
+                    "counts by default, or a density with --density."
     )
     parser.add_argument("csv", help="input CSV with headers Entry,pred_pI")
     parser.add_argument("--column", default="pred_pI",

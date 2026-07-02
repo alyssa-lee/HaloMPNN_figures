@@ -6,7 +6,8 @@ Given one output directory per ortholog set (each holding the
 figure with one **row per set** and one **column per metric**.  Each cell is the
 group-1-vs-group-2 KDE for that set/metric, in the ``mod_ipc_kdep.py`` style
 (reused from ``kde_metrics.py``), using a colorblind-friendly viridis palette;
-``--histogram`` draws density histograms instead.  The x-range (and, for
+``--histogram`` draws histograms instead (raw counts by default, or a density
+with ``--density``).  The x-range (and, for
 histograms, the bin edges) is shared down each metric column so the sets are
 directly comparable, and the metric is labelled under every cell.  A single
 legend labels the two groups.
@@ -77,9 +78,11 @@ def main(argv: list[str] | None = None) -> int:
                         help="output image path (default: kde_grid.png)")
     parser.add_argument("--dpi", type=int, default=150, help="output DPI (default: 150)")
     parser.add_argument("--histogram", action="store_true",
-                        help="draw density histograms instead of KDE curves")
-    parser.add_argument("--counts", action="store_true",
-                        help="with --histogram, plot raw counts instead of density")
+                        help="draw histograms instead of KDE curves (raw counts "
+                             "by default; see --density)")
+    parser.add_argument("--density", action="store_true",
+                        help="with --histogram, normalise to a density instead of "
+                             "raw counts")
     parser.add_argument("--bins", type=int, default=30,
                         help="number of histogram bins (with --histogram; "
                              "default: 30)")
@@ -137,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
                             if np.asarray(arr).size == 0:
                                 continue
                             heights, _, _ = ax.hist(
-                                arr, bins=edges, density=not args.counts, alpha=0.5,
+                                arr, bins=edges, density=args.density, alpha=0.5,
                                 color=colors[idx], edgecolor="white",
                                 linewidth=0.4)
                             if len(heights):
