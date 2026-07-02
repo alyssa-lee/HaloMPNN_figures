@@ -1,0 +1,17 @@
+
+. /home/all239/conda_init.sh
+conda activate /projects/f_sdk94_1/conda/envs/biopython
+METRICS="$(dirname "$0")/bin"
+
+# Figure 3: Molecular signature of proteins redesigned with HaloMPNN
+
+
+# Histogram comparing ecoli redesign between ProteinMPNN, SolubleMPNN, HaloMPNN
+# pI, surf GRAVY, surf pos%, surf neg%, surf large hydrophobic%
+python3 $METRICS/hist_grid_surface.py fig3/ecoli/HaloMPNN fig3/ecoli/SolubleMPNN fig3/ecoli/ProteinMPNN --labels HaloMPNN SolubleMPNN ProteinMPNN --name1 native --name2 redesign  --histogram --bins "30" -o "fig3/histogram_ecoli_redesigns.png"
+
+# Combined single figure: histograms (top row) over joint scatters (bottom row)
+# pI, surf neg%, surf pos%, surf large hydrophobic%, surf hydrophobicity
+python3 $METRICS/hist_joint_grid.py fig3/ecoli/HaloMPNN --name1 native --name2 redesign --bins "30" -o "fig3/hist_joint_grid_ecoli_HaloMPNN.png"
+python3 $METRICS/hist_joint_grid.py fig3/ecoli/SolubleMPNN --name1 native --name2 redesign --bins "30" -o "fig3/hist_joint_grid_ecoli_SolubleMPNN.png"
+python3 $METRICS/hist_joint_grid.py fig3/ecoli/ProteinMPNN --name1 native --name2 redesign --bins "30" -o "fig3/hist_joint_grid_ecoli_ProteinMPNN.png"
