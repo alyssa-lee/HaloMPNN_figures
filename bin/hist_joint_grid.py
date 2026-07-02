@@ -132,6 +132,9 @@ def main(argv: list[str] | None = None) -> int:
 
     n_cols = len(metrics)
     hist_colors = km.group_colors(2)  # group1 vs group2
+    # Raw-count histograms share one y-axis across the whole top row (every
+    # panel counts the same proteins); densities keep their own per-metric scale.
+    share_y_global = not args.density
 
     with plt.rc_context(km._kde_plot_style()):
         fig, axes = plt.subplots(
@@ -140,6 +143,8 @@ def main(argv: list[str] | None = None) -> int:
             constrained_layout=True,
         )
 
+        hist_ymax = 0.0        # peak count across every top-row histogram
+        hist_axes: list = []   # top-row axes that actually drew a histogram
         for j, key in enumerate(metrics):
             path = os.path.join(args.dir, f"metric_{key}.csv")
             ax_hist = axes[0][j]
@@ -166,10 +171,13 @@ def main(argv: list[str] | None = None) -> int:
                 for idx, arr in enumerate((v1, v2)):
                     if np.asarray(arr).size == 0:
                         continue
-                    ax_hist.hist(arr, bins=edges, density=args.density, alpha=0.5,
-                                 color=hist_colors[idx], edgecolor="white",
-                                 linewidth=0.4)
+                    heights, _, _ = ax_hist.hist(
+                        arr, bins=edges, density=args.density, alpha=0.5,
+                        color=hist_colors[idx], edgecolor="white", linewidth=0.4)
+                    if len(heights):
+                        hist_ymax = max(hist_ymax, float(np.max(heights)))
                 ax_hist.set_xlim(edges[0], edges[-1])
+                hist_axes.append(ax_hist)
             ax_hist.set_title(wrapped, fontsize=15, fontweight="bold")
             ax_hist.set_xlabel(wrapped, fontsize=13)
             if j == 0:
@@ -194,6 +202,11 @@ def main(argv: list[str] | None = None) -> int:
             ax_scatter.tick_params(labelsize=12)
             ax_scatter.set_xlabel(f"{wrapped}\n({args.name1})", fontsize=13)
             ax_scatter.set_ylabel(f"{wrapped}\n({args.name2})", fontsize=13)
+
+        # Match the count y-axis across every top-row histogram (raw counts only).
+        if share_y_global and hist_ymax > 0:
+            for ax in hist_axes:
+                ax.set_ylim(0, hist_ymax * 1.05)
 
         # Top legend: histogram groups.
         hist_handles = [

@@ -98,6 +98,10 @@ def main(argv: list[str] | None = None) -> int:
 
     n_rows, n_cols = len(args.dirs), len(metrics)
     colors = km.group_colors(2)  # colorblind-friendly viridis, group1 vs group2
+    # Raw-count histograms share a single y-axis across the whole grid (every
+    # panel counts the same proteins, so the scale is comparable); density/KDE
+    # panels stay shared only down each column (metric scales differ).
+    share_y_global = args.histogram and not args.density
 
     with plt.rc_context(km._kde_plot_style()):
         fig, axes = plt.subplots(
@@ -106,6 +110,8 @@ def main(argv: list[str] | None = None) -> int:
             constrained_layout=True,
         )
 
+        col_maxes: list[float] = []          # per-column peak (density/KDE sharing)
+        col_valid_axes: list[list] = []       # cells that actually drew something
         for j, key in enumerate(metrics):
             # Gather every set's value1/value2 for this metric to fix a shared grid.
             per_set: list[tuple[np.ndarray, np.ndarray] | None] = []
@@ -130,6 +136,7 @@ def main(argv: list[str] | None = None) -> int:
                 xrange = None
 
             col_ymax = 0.0  # share the y-axis scale down the whole column
+            valid_axes: list = []
             for i, vals in enumerate(per_set):
                 ax = axes[i][j]
                 ax.tick_params(labelsize=10)
@@ -160,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
                     if drawn == 0:
                         ax.text(0.5, 0.5, "n<2", ha="center", va="center",
                                 transform=ax.transAxes, fontsize=11, color="0.5")
+                    else:
+                        valid_axes.append(ax)
                 else:
                     ax.text(0.5, 0.5, "no data", ha="center", va="center",
                             transform=ax.transAxes, fontsize=11, color="0.6")
@@ -174,11 +183,22 @@ def main(argv: list[str] | None = None) -> int:
                 if j == 0:
                     ax.set_ylabel(labels[i], fontsize=14, fontweight="bold")
 
-            # Apply the common column y-limit to every cell that has a KDE.
-            if col_ymax > 0:
-                for i, vals in enumerate(per_set):
-                    if vals is not None:
-                        axes[i][j].set_ylim(0, col_ymax * 1.05)
+            col_maxes.append(col_ymax)
+            col_valid_axes.append(valid_axes)
+
+        # Apply the shared y-limit: one scale across the whole grid for raw
+        # counts, or per-column for density/KDE panels.
+        if share_y_global:
+            global_ymax = max(col_maxes, default=0.0)
+            if global_ymax > 0:
+                for axes_col in col_valid_axes:
+                    for ax in axes_col:
+                        ax.set_ylim(0, global_ymax * 1.05)
+        else:
+            for col_ymax, axes_col in zip(col_maxes, col_valid_axes):
+                if col_ymax > 0:
+                    for ax in axes_col:
+                        ax.set_ylim(0, col_ymax * 1.05)
 
         handles = [Patch(facecolor=colors[0], alpha=0.5, label=args.name1),
                    Patch(facecolor=colors[1], alpha=0.5, label=args.name2)]
