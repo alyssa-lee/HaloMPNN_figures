@@ -158,12 +158,16 @@ def main(argv: list[str] | None = None) -> int:
 
                 if i == 0:
                     ax.set_title(metric_label(key), fontsize=13, fontweight="bold")
-                # Repeat the metric (x-axis) label under every cell so each panel
-                # is self-labelled, not just the column's top title.
+                # Repeat the metric x/y labels under every cell so each panel is
+                # self-labelled, not just the column's top title.
                 ax.set_xlabel(f"{metric_label(key)}\n({args.name1})", fontsize=11)
+                ax.set_ylabel(f"{metric_label(key)}\n({args.name2})", fontsize=11)
                 if j == 0:
-                    ax.set_ylabel(f"{labels[i]}\n({args.name2})", fontsize=14,
-                                  fontweight="bold")
+                    # Set name as a bold row header, left of the y-axis label.
+                    ax.annotate(labels[i], xy=(0, 0.5), xycoords="axes fraction",
+                                xytext=(-58, 0), textcoords="offset points",
+                                rotation=90, ha="center", va="center",
+                                fontsize=15, fontweight="bold")
 
         handles = [
             Line2D([0], [0], marker="o", linestyle="none", color=INC_COLOR,
