@@ -196,8 +196,12 @@ def main(argv: list[str] | None = None) -> int:
             Patch(facecolor=hist_colors[0], alpha=0.5, label=args.name1),
             Patch(facecolor=hist_colors[1], alpha=0.5, label=args.name2),
         ]
-        fig.legend(handles=hist_handles, loc="outside upper center", ncol=2,
-                   frameon=False, fontsize=15)
+        hist_legend = fig.legend(handles=hist_handles, loc="outside upper center",
+                                 ncol=2, frameon=False, fontsize=15,
+                                 title=args.title or None)
+        if args.title:
+            hist_legend.get_title().set_fontsize(18)
+            hist_legend.get_title().set_fontweight("bold")
 
         # Bottom legend: scatter direction-of-change.
         scatter_handles = [
@@ -209,9 +213,6 @@ def main(argv: list[str] | None = None) -> int:
         ]
         fig.legend(handles=scatter_handles, loc="outside lower center", ncol=3,
                    frameon=False, fontsize=15)
-
-        if args.title:
-            fig.suptitle(args.title, fontsize=18, fontweight="bold")
 
         out_dir = os.path.dirname(args.out)
         if out_dir:

@@ -177,11 +177,12 @@ def main(argv: list[str] | None = None) -> int:
 
         handles = [Patch(facecolor=colors[0], alpha=0.5, label=args.name1),
                    Patch(facecolor=colors[1], alpha=0.5, label=args.name2)]
-        fig.legend(handles=handles, loc="outside upper center", ncol=2,
-                   frameon=False, fontsize=14)
-
+        legend = fig.legend(handles=handles, loc="outside upper center", ncol=2,
+                            frameon=False, fontsize=14,
+                            title=args.title or None)
         if args.title:
-            fig.suptitle(args.title, fontsize=16, fontweight="bold")
+            legend.get_title().set_fontsize(16)
+            legend.get_title().set_fontweight("bold")
 
         out_dir = os.path.dirname(args.out)
         if out_dir:
