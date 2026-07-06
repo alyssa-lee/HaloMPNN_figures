@@ -26,7 +26,7 @@ from matplotlib.lines import Line2D
 import numpy as np
 
 import kde_metrics as km  # reuse read_metric_values / style helpers
-from plot_metric_pairs import INC_COLOR, DEC_COLOR, FLAT_COLOR
+from plot_metric_pairs import INC_COLOR, DEC_COLOR, FLAT_COLOR, match_axis_ticks
 
 # Canonical column order (matches hist_grid_surface) + short header labels.
 METRIC_ORDER = [
@@ -149,6 +149,7 @@ def main(argv: list[str] | None = None) -> int:
                                edgecolors="none", zorder=3)
                     ax.set_xlim(lim)
                     ax.set_ylim(lim)
+                    match_axis_ticks(ax, lim)
                     ax.set_box_aspect(1)
                 else:
                     ax.text(0.5, 0.5, "no data", ha="center", va="center",

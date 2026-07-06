@@ -36,6 +36,7 @@ import matplotlib.pyplot as plt
 from matplotlib import colors as mcolors
 from matplotlib.collections import LineCollection
 from matplotlib.lines import Line2D
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 # Enlarged default fonts for every figure this module draws.
@@ -48,13 +49,28 @@ plt.rcParams.update({
     "legend.fontsize": 12,
 })
 
-# Colorblind-friendly viridis palette (hex so np.where colour assignment works).
-_VIRIDIS = plt.get_cmap("viridis")
-INC_COLOR = mcolors.to_hex(_VIRIDIS(0.70))   # increase: value2 > value1
-DEC_COLOR = mcolors.to_hex(_VIRIDIS(0.15))   # decrease: value2 < value1
-ACCENT_COLOR = mcolors.to_hex(_VIRIDIS(0.45))  # box plot median/mean highlight
+# Scatter/point palette: magma (hex so np.where colour assignment works).
+# Deliberately a different colormap family from the viridis histogram fills so
+# the two figure types stay visually distinct.
+_MAGMA = plt.get_cmap("magma")
+INC_COLOR = mcolors.to_hex(_MAGMA(0.65))   # increase: value2 > value1
+DEC_COLOR = mcolors.to_hex(_MAGMA(0.35))   # decrease: value2 < value1
+ACCENT_COLOR = mcolors.to_hex(_MAGMA(0.50))  # box plot median/mean highlight
 FLAT_COLOR = "#999999"  # no change
 START_COLOR = "#cfcfcf"  # group-1 (origin) marker
+
+
+def match_axis_ticks(ax, lim, nbins: int = 6) -> None:
+    """Give a square scatter identical x and y tick locations.
+
+    ``lim`` is the shared (min, max) applied to both axes; a single set of
+    "nice" tick positions is computed once and set on x and y so the two axes
+    match exactly (rather than relying on the auto-locator per axis).
+    """
+    ticks = MaxNLocator(nbins=nbins).tick_values(lim[0], lim[1])
+    ticks = [t for t in ticks if lim[0] <= t <= lim[1]]
+    ax.set_xticks(ticks)
+    ax.set_yticks(ticks)
 
 
 # --------------------------------------------------------------------------

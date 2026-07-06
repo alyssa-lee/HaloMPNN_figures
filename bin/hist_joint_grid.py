@@ -36,7 +36,7 @@ from matplotlib.lines import Line2D
 import numpy as np
 
 import kde_metrics as km  # read_metric_values / hist_edges / style / group_colors
-from plot_metric_pairs import INC_COLOR, DEC_COLOR, FLAT_COLOR
+from plot_metric_pairs import INC_COLOR, DEC_COLOR, FLAT_COLOR, match_axis_ticks
 
 # Canonical column order + short header labels (matches hist_grid_surface.py).
 METRIC_ORDER = [
@@ -198,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
                                edgecolors="none", zorder=3)
             ax_scatter.set_xlim(lim)
             ax_scatter.set_ylim(lim)
+            match_axis_ticks(ax_scatter, lim)
             ax_scatter.set_box_aspect(1)
             ax_scatter.tick_params(labelsize=12)
             ax_scatter.set_xlabel(f"{wrapped}\n({args.name1})", fontsize=13)
