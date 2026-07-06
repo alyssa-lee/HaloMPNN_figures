@@ -60,17 +60,57 @@ FLAT_COLOR = "#999999"  # no change
 START_COLOR = "#cfcfcf"  # group-1 (origin) marker
 
 
-def match_axis_ticks(ax, lim, nbins: int = 6) -> None:
+def nice_ticks(lim, nbins: int = 6, integer: bool = False) -> list:
+    """"Nice" tick positions within ``lim`` (min, max).
+
+    ``integer=True`` restricts ticks to whole numbers (e.g. pI at 4, 5, 6 ...
+    rather than 4.5, 6.0 ...).
+    """
+    ticks = MaxNLocator(nbins=nbins, integer=integer).tick_values(lim[0], lim[1])
+    return [t for t in ticks if lim[0] <= t <= lim[1]]
+
+
+def match_axis_ticks(ax, lim, nbins: int = 6, integer: bool = False) -> None:
     """Give a square scatter identical x and y tick locations.
 
     ``lim`` is the shared (min, max) applied to both axes; a single set of
     "nice" tick positions is computed once and set on x and y so the two axes
     match exactly (rather than relying on the auto-locator per axis).
     """
-    ticks = MaxNLocator(nbins=nbins).tick_values(lim[0], lim[1])
-    ticks = [t for t in ticks if lim[0] <= t <= lim[1]]
+    ticks = nice_ticks(lim, nbins=nbins, integer=integer)
     ax.set_xticks(ticks)
     ax.set_yticks(ticks)
+
+
+def category_axis_label(ax, metric: str, category: str, color: str, *,
+                        axis: str, fontsize: int = 17,
+                        highlight: bool = True) -> None:
+    """Label an axis with the metric name plus a group ``category`` tag.
+
+    The metric name is the normal axis label; the group ``category`` (e.g.
+    ``halophile``) is drawn just beyond it. When ``highlight`` is set the tag
+    gets a coloured background highlight matching that group's histogram fill
+    (the text itself keeps the default colour); otherwise it is plain text. The
+    tag is anchored to the axis label's bounding box, so it self-positions
+    regardless of how many lines the metric name occupies.
+    """
+    box = (dict(boxstyle="round,pad=0.25", facecolor=color, edgecolor="none",
+                alpha=0.5) if highlight else None)
+    if axis == "x":
+        ax.set_xlabel(metric, fontsize=fontsize)
+        ax.annotate(category, xy=(0.5, 0.0), xycoords=ax.xaxis.label,
+                    xytext=(0, -6), textcoords="offset points",
+                    ha="center", va="top",
+                    fontsize=fontsize, fontweight="bold", bbox=box,
+                    annotation_clip=False)
+    else:
+        ax.set_ylabel(metric, fontsize=fontsize)
+        ax.annotate(category, xy=(0.0, 0.5), xycoords=ax.yaxis.label,
+                    xytext=(-6, 0), textcoords="offset points",
+                    rotation=90, rotation_mode="anchor",
+                    ha="center", va="bottom",
+                    fontsize=fontsize, fontweight="bold", bbox=box,
+                    annotation_clip=False)
 
 
 # --------------------------------------------------------------------------

@@ -17,4 +17,4 @@ METRICS="$(dirname "$0")/bin"
 
 # Combined single figure: histograms (top row) over joint scatters (bottom row)
 # pI, surf neg%, surf pos%, surf large hydrophobic%, surf hydrophobicity
-python3 $METRICS/hist_joint_grid.py fig2/Paul2008 --name1 nonhalophile --name2 halophile --bins "30" -o "fig2/hist_joint_grid_Paul2008_homologs.png"
+python3 $METRICS/hist_joint_grid.py fig2/Paul2008 --name1 nonhalophile --name2 halophile --bins "30" --highlight-groups -o "fig2/hist_joint_grid_Paul2008_homologs.png"

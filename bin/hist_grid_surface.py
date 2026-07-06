@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Compile per-set metric KDEs into one grid image (sets x metrics).
+"""Compile per-set metric KDEs into one grid image (metrics x sets).
 
 Given one output directory per ortholog set (each holding the
 ``metric_<key>.csv`` files written by ``spast_compare.py``), this draws a single
-figure with one **row per set** and one **column per metric**.  Each cell is the
-group-1-vs-group-2 KDE for that set/metric, in the ``mod_ipc_kdep.py`` style
+figure with one **row per metric** and one **column per set**.  Each cell is the
+group-1-vs-group-2 KDE for that metric/set, in the ``mod_ipc_kdep.py`` style
 (reused from ``kde_metrics.py``), using a colorblind-friendly viridis palette;
 ``--histogram`` draws histograms instead (raw counts by default, or a density
 with ``--density``).  The x-range (and, for
-histograms, the bin edges) is shared down each metric column so the sets are
-directly comparable, and the metric is labelled under every cell.  A single
+histograms, the bin edges) is shared along each metric row so the sets are
+directly comparable, and the metric labels each row.  A single
 legend labels the two groups.
 """
 
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import textwrap
 
 import matplotlib
 
@@ -27,7 +28,7 @@ import numpy as np
 
 import kde_metrics as km  # reuse kde_curve / read_metric_values / style helpers
 
-# Canonical column order (matches spast_compare) + short header labels.
+# Canonical metric order (matches spast_compare) + short header labels.
 METRIC_ORDER = [
     "isoelectric_point", "negative_pct", "positive_pct", "large_hydrophobic_pct", "hydrophobicity_score",
 ]
@@ -42,6 +43,11 @@ METRIC_LABELS = {
 
 def metric_label(key: str) -> str:
     return METRIC_LABELS.get(key, key.replace("_", " "))
+
+
+def wrap(text: str, width: int = 14) -> str:
+    """Soft-wrap a label so a long rotated row header stays short vertically."""
+    return "\n".join(textwrap.wrap(text, width=width)) or text
 
 
 def discover_metrics(dirs: list[str], explicit: list[str] | None) -> list[str]:
@@ -60,7 +66,7 @@ def discover_metrics(dirs: list[str], explicit: list[str] | None) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Grid of metric KDEs: one row per set, one column per metric."
+        description="Grid of metric KDEs: one row per metric, one column per set."
     )
     parser.add_argument("dirs", nargs="+",
                         help="one output directory per set (with metric_<key>.csv)")
@@ -71,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--name2", default="value2",
                         help="display name for group 2 / value2")
     parser.add_argument("--metrics", nargs="+", default=None,
-                        help="explicit metric-key column order (default: auto)")
+                        help="explicit metric-key order (default: auto)")
     parser.add_argument("--title", default=None,
                         help="overall figure title (suptitle)")
     parser.add_argument("-o", "--out", default="kde_grid.png",
@@ -96,24 +102,27 @@ def main(argv: list[str] | None = None) -> int:
     if not metrics:
         raise SystemExit("no metric_<key>.csv files found in the given directories")
 
-    n_rows, n_cols = len(args.dirs), len(metrics)
-    colors = km.group_colors(2)  # colorblind-friendly viridis, group1 vs group2
+    # One row per metric (top to bottom), one column per set (left to right).
+    n_rows, n_cols = len(metrics), len(args.dirs)
+    colors = km.NATIVE_REDESIGN_COLORS  # teal / yellow-green viridis pair
     # Raw-count histograms share a single y-axis across the whole grid (every
     # panel counts the same proteins, so the scale is comparable); density/KDE
-    # panels stay shared only down each column (metric scales differ).
+    # panels stay shared only along each metric row (metric scales differ).
     share_y_global = args.histogram and not args.density
 
     with plt.rc_context(km._kde_plot_style()):
         fig, axes = plt.subplots(
             n_rows, n_cols, squeeze=False,
-            figsize=(max(3.0 * n_cols, 4.0), max(2.4 * n_rows, 3.0)),
+            # Per-cell size matched to hist_joint_grid (4.75 wide x 4.4 tall).
+            figsize=(max(4.75 * n_cols, 4.0), max(4.4 * n_rows, 3.0)),
             constrained_layout=True,
         )
 
-        col_maxes: list[float] = []          # per-column peak (density/KDE sharing)
-        col_valid_axes: list[list] = []       # cells that actually drew something
-        for j, key in enumerate(metrics):
-            # Gather every set's value1/value2 for this metric to fix a shared grid.
+        row_maxes: list[float] = []          # per-metric-row peak (density/KDE sharing)
+        row_valid_axes: list[list] = []       # cells that actually drew something
+        for r, key in enumerate(metrics):
+            # Gather every set's value1/value2 for this metric to fix a shared
+            # x-range (and, for histograms, bin edges) along the metric's row.
             per_set: list[tuple[np.ndarray, np.ndarray] | None] = []
             pooled: list[np.ndarray] = []
             for d in args.dirs:
@@ -125,7 +134,7 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     per_set.append(None)
             grid = km._grid(np.concatenate(pooled)) if pooled else None
-            # Shared bin edges down the column so histograms stay comparable.
+            # Shared bin edges along the row so histograms stay comparable.
             edges = (km.hist_edges(np.concatenate(pooled), args.bins)
                      if (args.histogram and pooled) else None)
             if args.histogram and edges is not None:
@@ -135,11 +144,11 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 xrange = None
 
-            col_ymax = 0.0  # share the y-axis scale down the whole column
+            row_ymax = 0.0  # share the y-axis scale across the whole metric row
             valid_axes: list = []
-            for i, vals in enumerate(per_set):
-                ax = axes[i][j]
-                ax.tick_params(labelsize=10)
+            for c, vals in enumerate(per_set):
+                ax = axes[r][c]
+                ax.tick_params(labelsize=14)
                 if grid is not None and vals is not None:
                     drawn = 0
                     for idx, arr in enumerate((vals[0], vals[1])):
@@ -151,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:
                                 color=colors[idx], edgecolor="white",
                                 linewidth=0.4)
                             if len(heights):
-                                col_ymax = max(col_ymax, float(np.max(heights)))
+                                row_ymax = max(row_ymax, float(np.max(heights)))
                             drawn += 1
                             continue
                         density = km.kde_curve(arr, grid)
@@ -160,53 +169,61 @@ def main(argv: list[str] | None = None) -> int:
                         ax.fill_between(grid, density, alpha=0.35,
                                         color=colors[idx])
                         ax.plot(grid, density, color=colors[idx], linewidth=1.5)
-                        col_ymax = max(col_ymax, float(np.max(density)))
+                        row_ymax = max(row_ymax, float(np.max(density)))
                         drawn += 1
                     if xrange is not None:
                         ax.set_xlim(*xrange)
                     if drawn == 0:
                         ax.text(0.5, 0.5, "n<2", ha="center", va="center",
-                                transform=ax.transAxes, fontsize=11, color="0.5")
+                                transform=ax.transAxes, fontsize=15, color="0.5")
                     else:
                         valid_axes.append(ax)
                 else:
                     ax.text(0.5, 0.5, "no data", ha="center", va="center",
-                            transform=ax.transAxes, fontsize=11, color="0.6")
+                            transform=ax.transAxes, fontsize=15, color="0.6")
                     ax.set_xticks([])
                     ax.set_yticks([])
 
-                if i == 0:
-                    ax.set_title(metric_label(key), fontsize=13, fontweight="bold")
+                if r == 0:
+                    ax.set_title(labels[c], fontsize=19, fontweight="bold")
                 # Repeat the metric (x-axis) label under every cell so each panel
-                # is self-labelled, not just the column's top title.
-                ax.set_xlabel(metric_label(key), fontsize=11)
-                if j == 0:
-                    ax.set_ylabel(labels[i], fontsize=14, fontweight="bold")
+                # is self-labelled, not just the row's header.
+                ax.set_xlabel(wrap(metric_label(key)), fontsize=15)
+                if c == 0:
+                    # Non-bold count/density y-axis label, with the metric as a
+                    # bold row header set further out so it clears the y label.
+                    ax.set_ylabel("count" if (args.histogram and not args.density)
+                                  else "density", fontsize=16)
+                    ax.annotate(wrap(metric_label(key)), xy=(0.0, 0.5),
+                                xycoords=ax.yaxis.label, xytext=(-30, 0),
+                                textcoords="offset points", rotation=90,
+                                ha="center", va="center", fontsize=19,
+                                fontweight="bold", annotation_clip=False)
 
-            col_maxes.append(col_ymax)
-            col_valid_axes.append(valid_axes)
+            row_maxes.append(row_ymax)
+            row_valid_axes.append(valid_axes)
 
         # Apply the shared y-limit: one scale across the whole grid for raw
-        # counts, or per-column for density/KDE panels.
+        # counts, or per-metric-row for density/KDE panels.
         if share_y_global:
-            global_ymax = max(col_maxes, default=0.0)
+            global_ymax = max(row_maxes, default=0.0)
             if global_ymax > 0:
-                for axes_col in col_valid_axes:
-                    for ax in axes_col:
+                for axes_row in row_valid_axes:
+                    for ax in axes_row:
                         ax.set_ylim(0, global_ymax * 1.05)
         else:
-            for col_ymax, axes_col in zip(col_maxes, col_valid_axes):
-                if col_ymax > 0:
-                    for ax in axes_col:
-                        ax.set_ylim(0, col_ymax * 1.05)
+            for row_ymax, axes_row in zip(row_maxes, row_valid_axes):
+                if row_ymax > 0:
+                    for ax in axes_row:
+                        ax.set_ylim(0, row_ymax * 1.05)
 
         handles = [Patch(facecolor=colors[0], alpha=0.5, label=args.name1),
                    Patch(facecolor=colors[1], alpha=0.5, label=args.name2)]
         legend = fig.legend(handles=handles, loc="outside upper center", ncol=2,
-                            frameon=False, fontsize=14,
+                            frameon=False, fontsize=18,
                             title=args.title or None)
         if args.title:
-            legend.get_title().set_fontsize(16)
+            legend.get_title().set_fontsize(21)
             legend.get_title().set_fontweight("bold")
 
         out_dir = os.path.dirname(args.out)
@@ -215,7 +232,7 @@ def main(argv: list[str] | None = None) -> int:
         fig.savefig(args.out, dpi=args.dpi)
         plt.close(fig)
 
-    print(f"# {n_rows} sets x {n_cols} metrics -> {args.out}")
+    print(f"# {n_rows} metrics x {n_cols} sets -> {args.out}")
     return 0
 
 

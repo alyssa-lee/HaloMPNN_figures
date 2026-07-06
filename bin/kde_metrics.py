@@ -102,6 +102,12 @@ def group_colors(n: int) -> list:
 # Single-series fill (difference KDE / histogram): a mid-viridis tone.
 DIFF_COLOR = plt.get_cmap("viridis")(0.3)
 
+# Native vs redesign: a cividis blue / yellow pair -- colorblind-friendly and
+# far apart in both hue and lightness so the two groups are easy to tell apart
+# (and distinct from the purple/green group_colors(2) pair used elsewhere).
+NATIVE_REDESIGN_COLORS = [plt.get_cmap("cividis")(0.15),
+                          plt.get_cmap("cividis")(0.95)]
+
 
 def _grid(all_vals: np.ndarray, xlim: tuple[float, float] | None = None) -> np.ndarray:
     if xlim is not None:
