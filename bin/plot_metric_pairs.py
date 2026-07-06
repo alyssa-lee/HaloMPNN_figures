@@ -70,7 +70,7 @@ def nice_ticks(lim, nbins: int = 6, integer: bool = False) -> list:
     return [t for t in ticks if lim[0] <= t <= lim[1]]
 
 
-def match_axis_ticks(ax, lim, nbins: int = 6, integer: bool = False) -> None:
+def match_axis_ticks(ax, lim, nbins: int = 6, integer: bool = True) -> None:
     """Give a square scatter identical x and y tick locations.
 
     ``lim`` is the shared (min, max) applied to both axes; a single set of

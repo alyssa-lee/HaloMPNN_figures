@@ -8,13 +8,13 @@ METRICS="$(dirname "$0")/bin"
 
 # Histogram comparing ecoli redesign between ProteinMPNN, SolubleMPNN, HaloMPNN
 # pI, surf GRAVY, surf pos%, surf neg%, surf large hydrophobic%
-python3 $METRICS/hist_grid_surface.py fig3/ecoli/HaloMPNN fig3/ecoli/SolubleMPNN fig3/ecoli/ProteinMPNN --labels HaloMPNN SolubleMPNN ProteinMPNN --name1 native --name2 redesign  --histogram --bins "30" -o "fig3/histogram_ecoli_redesigns.png" --title "E. coli redesign"
+# python3 $METRICS/hist_grid_surface.py fig3/ecoli/HaloMPNN fig3/ecoli/SolubleMPNN fig3/ecoli/ProteinMPNN --labels HaloMPNN SolubleMPNN ProteinMPNN --name1 native --name2 redesign  --histogram --bins "30" -o "fig3/histogram_ecoli_redesigns.png" --title "E. coli redesign"
 
-# # histograms (top row) over joint scatters (bottom row)
-# # pI, surf neg%, surf pos%, surf large hydrophobic%, surf hydrophobicity
-python3 $METRICS/hist_joint_grid.py fig3/ecoli/HaloMPNN --name1 native --name2 redesign --bins "30" --alt-colors -o "fig3/hist_joint_grid_ecoli_HaloMPNN.png" --title "HaloMPNN E. coli redesign" --highlight-groups
-python3 $METRICS/hist_joint_grid.py fig3/ecoli/SolubleMPNN --name1 native --name2 redesign --bins "30" --alt-colors -o "fig3/hist_joint_grid_ecoli_SolubleMPNN.png" --title "SolubleMPNN E. coli redesign" --highlight-groups
-python3 $METRICS/hist_joint_grid.py fig3/ecoli/ProteinMPNN --name1 native --name2 redesign --bins "30" --alt-colors -o "fig3/hist_joint_grid_ecoli_ProteinMPNN.png" --title "ProteinMPNN E. coli redesign" --highlight-groups
+# # # histograms (top row) over joint scatters (bottom row)
+# # # pI, surf neg%, surf pos%, surf large hydrophobic%, surf hydrophobicity
+# python3 $METRICS/hist_joint_grid.py fig3/ecoli/HaloMPNN --name1 native --name2 redesign --bins "30" --alt-colors -o "fig3/hist_joint_grid_ecoli_HaloMPNN.png" --title "HaloMPNN E. coli redesign" --highlight-groups
+# python3 $METRICS/hist_joint_grid.py fig3/ecoli/SolubleMPNN --name1 native --name2 redesign --bins "30" --alt-colors -o "fig3/hist_joint_grid_ecoli_SolubleMPNN.png" --title "SolubleMPNN E. coli redesign" --highlight-groups
+# python3 $METRICS/hist_joint_grid.py fig3/ecoli/ProteinMPNN --name1 native --name2 redesign --bins "30" --alt-colors -o "fig3/hist_joint_grid_ecoli_ProteinMPNN.png" --title "ProteinMPNN E. coli redesign" --highlight-groups
 
 # scatter plots
 python3 $METRICS/scatter_grid.py fig3/ecoli/HaloMPNN fig3/ecoli/SolubleMPNN fig3/ecoli/ProteinMPNN \

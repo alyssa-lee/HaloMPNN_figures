@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Compile per-set joint scatters into one grid image (metrics x sets).
+"""Compile per-set joint scatters into one grid image (sets x metrics).
 
 Given one output directory per ortholog set (each holding the
 ``metric_<key>.csv`` files written by ``spast_compare.py``), this draws a single
-figure with one **row per metric** and one **column per set**.  Each cell is the
+figure with one **row per set** and one **column per metric**.  Each cell is the
 group-1-vs-group-2 joint scatter (``value1`` on x, ``value2`` on y) with the
 ``y = x`` diagonal, points coloured by direction of change, in the
 ``plot_metric_joint.py`` style (reused from ``hist_joint_grid.py``).  The x/y
-range is shared along each metric row so the sets are directly comparable and
-``y = x`` reads at 45 degrees, and the metric labels each row.  A
+range is shared down each metric column so the sets are directly comparable and
+``y = x`` reads at 45 degrees, and the metric is labelled under every cell.  A
 single legend labels the direction of change.  This is the scatter counterpart
 of ``hist_grid_surface.py``.
 """
@@ -17,8 +17,8 @@ from __future__ import annotations
 
 import argparse
 import os
-import textwrap
 
+import textwrap
 import matplotlib
 
 matplotlib.use("Agg")  # headless
@@ -30,8 +30,7 @@ import kde_metrics as km  # reuse read_metric_values / style helpers
 from plot_metric_pairs import (
     INC_COLOR, DEC_COLOR, FLAT_COLOR, match_axis_ticks, category_axis_label,
 )
-
-# Canonical metric order (matches hist_grid_surface) + short header labels.
+# Canonical column order (matches hist_grid_surface) + short header labels.
 METRIC_ORDER = [
     "isoelectric_point", "negative_pct", "positive_pct",
     "large_hydrophobic_pct", "hydrophobicity_score",
@@ -44,15 +43,14 @@ METRIC_LABELS = {
     "hydrophobicity_score": "surface hydrophobicity",
 }
 
+FONTSIZE=15
 
 def metric_label(key: str) -> str:
     return METRIC_LABELS.get(key, key.replace("_", " "))
 
-
 def wrap(text: str, width: int = 14) -> str:
     """Soft-wrap a long label so it doesn't overrun a cell or a row header."""
     return "\n".join(textwrap.wrap(text, width=width)) or text
-
 
 def discover_metrics(dirs: list[str], explicit: list[str] | None) -> list[str]:
     """Ordered list of metric keys present in any set directory."""
@@ -87,8 +85,8 @@ def _padded_lim(vals: np.ndarray) -> tuple[float, float]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Grid of joint scatters: one row per metric, one column per "
-                    "set (value1 on x, value2 on y)."
+        description="Grid of joint scatters: one row per set, one column per "
+                    "metric (value1 on x, value2 on y)."
     )
     parser.add_argument("dirs", nargs="+",
                         help="one output directory per set (with metric_<key>.csv)")
@@ -99,15 +97,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--name2", default="value2",
                         help="display name for group 2 / value2 (y-axis)")
     parser.add_argument("--metrics", nargs="+", default=None,
-                        help="explicit metric-key order (default: auto)")
+                        help="explicit metric-key column order (default: auto)")
     parser.add_argument("--title", default=None,
                         help="overall figure title")
     parser.add_argument("-o", "--out", default="scatter_grid.png",
                         help="output image path (default: scatter_grid.png)")
-    parser.add_argument("--dpi", type=int, default=150, help="output DPI (default: 150)")
     parser.add_argument("--highlight-groups", action="store_true",
                         help="give the group tags a coloured background highlight "
                              "matching the histogram fills")
+    parser.add_argument("--dpi", type=int, default=150, help="output DPI (default: 150)")
     args = parser.parse_args(argv)
 
     labels = args.labels or [os.path.basename(os.path.normpath(d)) for d in args.dirs]
@@ -118,24 +116,23 @@ def main(argv: list[str] | None = None) -> int:
     if not metrics:
         raise SystemExit("no metric_<key>.csv files found in the given directories")
 
-    # One row per metric (top to bottom), one column per set (left to right).
-    n_rows, n_cols = len(metrics), len(args.dirs)
+    n_rows, n_cols = len(args.dirs), len(metrics)
     mcol = km.NATIVE_REDESIGN_COLORS  # highlight colours (match the histogram grid)
 
     with plt.rc_context(km._kde_plot_style()):
         fig, axes = plt.subplots(
             n_rows, n_cols, squeeze=False,
-            # Per-cell size matched to hist_joint_grid (4.75 wide x 4.4 tall).
-            figsize=(max(4.75 * n_cols, 4.0), max(4.4 * n_rows, 3.4)),
+            figsize=(max(5 * n_cols, 5), max(5 * n_rows, 5)),
             constrained_layout=True,
         )
-        # Reserve outer margins so the bold row headers (left) and the wide
-        # metric x-labels (right column) are not clipped at the figure edge.
-        fig.get_layout_engine().set(rect=(0.075, 0.0, 0.905, 1.0))
 
-        for r, key in enumerate(metrics):
+        # Reserve outer margins so the bold headers are not clipped at the figure edge.
+        fig.get_layout_engine().set(rect=(0.009, 0.0, 0.905, 1.0))
+
+
+        for j, key in enumerate(metrics):
             # Gather every set's value1/value2 for this metric to fix a shared
-            # x/y range along the row (so y = x reads at 45 degrees).
+            # x/y range down the column (so y = x reads at 45 degrees).
             per_set: list[tuple[np.ndarray, np.ndarray] | None] = []
             pooled: list[np.ndarray] = []
             for d in args.dirs:
@@ -149,9 +146,9 @@ def main(argv: list[str] | None = None) -> int:
             all_vals = np.concatenate(pooled) if pooled else None
             lim = _padded_lim(all_vals) if all_vals is not None else (0.0, 1.0)
 
-            for c, vals in enumerate(per_set):
-                ax = axes[r][c]
-                ax.tick_params(labelsize=14)
+            for i, vals in enumerate(per_set):
+                ax = axes[i][j]
+                ax.tick_params(labelsize=FONTSIZE)
                 if vals is not None and len(vals[0]):
                     v1, v2 = vals
                     n = len(v1)
@@ -166,49 +163,44 @@ def main(argv: list[str] | None = None) -> int:
                                edgecolors="none", zorder=3)
                     ax.set_xlim(lim)
                     ax.set_ylim(lim)
-                    # Fewer ticks: the square cells are narrow with the larger
-                    # tick font, so 6 ticks would collide.
-                    match_axis_ticks(ax, lim, nbins=4)
+                    match_axis_ticks(ax, lim)
                     ax.set_box_aspect(1)
                 else:
                     ax.text(0.5, 0.5, "no data", ha="center", va="center",
-                            transform=ax.transAxes, fontsize=15, color="0.6")
+                            transform=ax.transAxes, fontsize=FONTSIZE, color="0.6")
                     ax.set_xticks([])
                     ax.set_yticks([])
 
-                if r == 0:
-                    # Set name as a bold column header along the top row.
-                    ax.set_title(labels[c], fontsize=19, fontweight="bold")
+                if i == 0:
+                    ax.set_title(metric_label(key), fontsize=FONTSIZE, fontweight="bold")
                 # Repeat the metric x/y labels under every cell so each panel is
                 # self-labelled, with a highlighted group tag matching the
                 # histogram-figure colours.
                 category_axis_label(ax, wrap(metric_label(key)), args.name1,
-                                    mcol[0], axis="x", fontsize=15,
+                                    mcol[0], axis="x", fontsize=FONTSIZE,
                                     highlight=args.highlight_groups)
                 category_axis_label(ax, wrap(metric_label(key)), args.name2,
-                                    mcol[1], axis="y", fontsize=15,
+                                    mcol[1], axis="y", fontsize=FONTSIZE,
                                     highlight=args.highlight_groups)
-                if c == 0:
-                    # Metric as a bold row header, anchored to the y-axis label
-                    # and pushed further left so it clears the group tag/label.
-                    ax.annotate(wrap(metric_label(key)), xy=(0.0, 0.5),
-                                xycoords=ax.yaxis.label,
-                                xytext=(-58, 0), textcoords="offset points",
-                                rotation=90, ha="center", va="center",
-                                fontsize=19, fontweight="bold",
-                                annotation_clip=False)
+                if j == 0:
+                    # Set name as a bold row header, left of the y-axis label.
+                    ax.annotate(labels[i], xy=(0, 0.5), xycoords="axes fraction",
+                                xytext=(-200, 0), textcoords="offset points",
+                                rotation=0, ha="center", va="center",
+                                fontsize=20, fontweight="bold")
 
         handles = [
             Line2D([0], [0], marker="o", linestyle="none", color=INC_COLOR,
                    markersize=8, label=f"{args.name2} > {args.name1}"),
             Line2D([0], [0], marker="o", linestyle="none", color=DEC_COLOR,
                    markersize=8, label=f"{args.name2} < {args.name1}"),
+            Line2D([0], [0], linestyle="--", color="0.4", label="y = x"),
         ]
-        legend = fig.legend(handles=handles, loc="outside upper center", ncol=2,
-                            frameon=False, fontsize=18,
+        legend = fig.legend(handles=handles, loc="outside upper center", ncol=3,
+                            frameon=False, fontsize=FONTSIZE,
                             title=args.title or None)
         if args.title:
-            legend.get_title().set_fontsize(21)
+            legend.get_title().set_fontsize(20)
             legend.get_title().set_fontweight("bold")
 
         out_dir = os.path.dirname(args.out)
@@ -217,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         fig.savefig(args.out, dpi=args.dpi)
         plt.close(fig)
 
-    print(f"# {n_rows} metrics x {n_cols} sets -> {args.out}")
+    print(f"# {n_rows} sets x {n_cols} metrics -> {args.out}")
     return 0
 
 
