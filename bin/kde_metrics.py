@@ -87,10 +87,6 @@ def _kde_plot_style() -> dict:
 
 def group_colors(n: int) -> list:
     """``n`` distinct, colorblind-friendly colors sampled from viridis.
-
-    Sampled within ``[0.15, 0.75]`` so neither the near-black nor the pale-yellow
-    extreme of the map is used -- both groups stay legible (and distinguishable
-    under common color-vision deficiencies) as filled curves or bars on white.
     """
     cmap = plt.get_cmap("viridis")
     if n <= 1:
@@ -99,14 +95,10 @@ def group_colors(n: int) -> list:
     return [cmap(lo + (hi - lo) * i / (n - 1)) for i in range(n)]
 
 
-# Single-series fill (difference KDE / histogram): a mid-viridis tone.
 DIFF_COLOR = plt.get_cmap("viridis")(0.3)
 
-# Native vs redesign: a cividis blue / yellow pair -- colorblind-friendly and
-# far apart in both hue and lightness so the two groups are easy to tell apart
-# (and distinct from the purple/green group_colors(2) pair used elsewhere).
 NATIVE_REDESIGN_COLORS = [plt.get_cmap("cividis")(0.15),
-                          plt.get_cmap("cividis")(0.95)]
+                          plt.get_cmap("turbo")(0.8)]
 
 
 def _grid(all_vals: np.ndarray, xlim: tuple[float, float] | None = None) -> np.ndarray:
