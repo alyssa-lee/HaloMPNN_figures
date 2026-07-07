@@ -6,17 +6,17 @@ METRICS="bin"
 # Figure: Molecular signature of proteins redesigned with HaloMPNN
 
 # scatter plots
-python3 $METRICS/scatter_grid.py figC/redesign_vs_nonhalo/HaloMPNN figC/redesign_vs_nonhalo/HyperMPNN figC/redesign_vs_nonhalo/SolubleMPNN figC/redesign_vs_nonhalo/ProteinMPNN \
-  --labels HaloMPNN HyperMPNN SolubleMPNN ProteinMPNN --name1 nonhalo_native --name2 nonhalo_redesign \
+python3 $METRICS/scatter_grid.py figC/redesign_vs_nonhalo/HaloMPNN figC/redesign_vs_nonhalo/SolubleMPNN figC/redesign_vs_nonhalo/ProteinMPNN figC/redesign_vs_nonhalo/HyperMPNN \
+  --labels HaloMPNN SolubleMPNN ProteinMPNN HyperMPNN --name1 native --name2 redesign --highlight-groups \
   -o "figC/scatter_grid_redesign_vs_nonhalo.png" --title "nonhalo redesign vs nonhalo native"
 
 # Histogram comparing ecoli redesign between ProteinMPNN, SolubleMPNN, HaloMPNN
 # pI, surf GRAVY, surf pos%, surf neg%, surf large hydrophobic%
-python3 $METRICS/hist_grid_surface.py figC/redesign_vs_nonhalo/HaloMPNN figC/redesign_vs_nonhalo/HyperMPNN figC/redesign_vs_nonhalo/SolubleMPNN figC/redesign_vs_nonhalo/ProteinMPNN --labels HaloMPNN HyperMPNN SolubleMPNN ProteinMPNN --name1 nonhalo_native --name2 nonhalo_redesign  --histogram --bins "30" -o "figC/histogram_redesign_vs_nonhalo.png" --title "nonhalo redesign vs nonhalo native"
+python3 $METRICS/hist_grid_surface.py figC/redesign_vs_nonhalo/HaloMPNN figC/redesign_vs_nonhalo/SolubleMPNN figC/redesign_vs_nonhalo/ProteinMPNN figC/redesign_vs_nonhalo/HyperMPNN --labels  HaloMPNN SolubleMPNN ProteinMPNN HyperMPNN --name1 native --name2 redesign  --histogram --bins "30" -o "figC/histogram_redesign_vs_nonhalo.png" --title "nonhalo redesign vs nonhalo native"
 
 # # histograms (top row) over joint scatters (bottom row)
 # # pI, surf neg%, surf pos%, surf large hydrophobic%, surf hydrophobicity
 names=(ProteinMPNN SolubleMPNN HaloMPNN HyperMPNN)
 for name in "${names[@]}"; do
-  python3 $METRICS/hist_joint_grid.py figC/redesign_vs_nonhalo/${name} --name1 nonhalo_native --name2 nonhalo_redesign --bins "30" -o "figC/hist_joint_grid_redesign_vs_nonhalo_${name}.png" --title "${name} nonhalo redesign vs nonhalo native"
+  python3 $METRICS/hist_joint_grid.py figC/redesign_vs_nonhalo/${name} --name1 native --name2 redesign --highlight-groups --bins "30" -o "figC/hist_joint_grid_redesign_vs_nonhalo_${name}.png" --title "${name} nonhalo redesign vs nonhalo native"
 done
