@@ -98,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("no metric_<key>.csv files found in the given directories")
 
     n_rows, n_cols = len(args.dirs), len(metrics)
-    colors = km.group_colors(2)  # colorblind-friendly viridis, group1 vs group2
+    colors = km.NATIVE_REDESIGN_COLORS
     # Raw-count histograms share a single y-axis across the whole grid (every
     # panel counts the same proteins, so the scale is comparable); density/KDE
     # panels stay shared only down each column (metric scales differ).

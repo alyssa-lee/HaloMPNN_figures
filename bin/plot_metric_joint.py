@@ -31,6 +31,7 @@ import matplotlib
 
 matplotlib.use("Agg")  # headless: write files, never open a window
 import matplotlib.pyplot as plt
+from matplotlib import colors as mcolors
 from matplotlib.lines import Line2D
 import numpy as np
 
@@ -40,6 +41,7 @@ from plot_metric_pairs import (  # reuse the metric reader + viridis palette
     INC_COLOR,
     DEC_COLOR,
     FLAT_COLOR,
+    match_axis_ticks,
 )
 
 # Enlarged default fonts for every figure this module draws.
@@ -52,8 +54,9 @@ plt.rcParams.update({
     "legend.fontsize": 12,
 })
 
-# Neutral point colour for the cross-metric scatter (mid-viridis).
-CROSS_COLOR = km.DIFF_COLOR
+# Neutral point colour for the cross-metric scatter (mid-magma, kept distinct
+# from the viridis histogram fills).
+CROSS_COLOR = mcolors.to_hex(plt.get_cmap("magma")(0.50))
 
 
 def _point_style(n: int) -> tuple[float, float]:
@@ -173,6 +176,7 @@ def plot_joint_single(
                    zorder=3)
         ax.set_xlim(lim)
         ax.set_ylim(lim)
+        match_axis_ticks(ax, lim)
         ax.set_box_aspect(1)
         ax.grid(color="0.9", linewidth=0.6)
         ax.set_axisbelow(True)
@@ -274,6 +278,9 @@ def plot_joint_cross(
 
         ax.set_xlim(xlim)
         ax.set_ylim(ylim)
+        if diagonal:
+            # Same-scale y = x comparison: keep x and y ticks identical.
+            match_axis_ticks(ax, xlim)
         ax.set_box_aspect(1)
         ax.grid(color="0.9", linewidth=0.6)
         ax.set_axisbelow(True)

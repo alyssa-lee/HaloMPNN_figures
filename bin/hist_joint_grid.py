@@ -36,7 +36,10 @@ from matplotlib.lines import Line2D
 import numpy as np
 
 import kde_metrics as km  # read_metric_values / hist_edges / style / group_colors
-from plot_metric_pairs import INC_COLOR, DEC_COLOR, FLAT_COLOR
+from plot_metric_pairs import INC_COLOR, DEC_COLOR, FLAT_COLOR #, match_axis_ticks
+from plot_metric_pairs import (
+    INC_COLOR, DEC_COLOR, FLAT_COLOR, nice_ticks, category_axis_label,
+)
 
 # Canonical column order + short header labels (matches hist_grid_surface.py).
 METRIC_ORDER = [
@@ -52,6 +55,7 @@ METRIC_LABELS = {
     "hydrophobicity_score": "surface hydrophobicity",
 }
 
+FONTSIZE = 15
 
 def metric_label(key: str) -> str:
     return METRIC_LABELS.get(key, key.replace("_", " "))
@@ -124,15 +128,24 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--bins", type=int, default=30,
                         help="number of histogram bins (default: 30)")
     parser.add_argument("--density", action="store_true",
-                        help="normalise the top row to a density instead of raw counts")
+                        help="normalise the top row to a density instead of raw counts"),
+    parser.add_argument("--highlight-groups", action="store_true",
+                        help="give the scatter group tags a coloured background "
+                             "highlight matching the histogram fills")
+    parser.add_argument("--alt-colors", action="store_true",
+                        help="use the native/redesign teal/yellow-green viridis "
+                             "pair instead of the default purple/green")
+    
     args = parser.parse_args(argv)
 
     metrics = discover_metrics(args.dir, args.metrics)
     if not metrics:
         raise SystemExit("no metric_<key>.csv files found in the given directory")
 
+
+    hist_colors = (km.NATIVE_REDESIGN_COLORS if args.alt_colors
+                   else km.group_colors(2))
     n_cols = len(metrics)
-    hist_colors = km.group_colors(2)  # group1 vs group2
     # Raw-count histograms share one y-axis across the whole top row (every
     # panel counts the same proteins); densities keep their own per-metric scale.
     share_y_global = not args.density
@@ -155,18 +168,24 @@ def main(argv: list[str] | None = None) -> int:
             if not os.path.exists(path):
                 for ax in (ax_hist, ax_scatter):
                     ax.text(0.5, 0.5, "no data", ha="center", va="center",
-                            transform=ax.transAxes, fontsize=11, color="0.6")
+                            transform=ax.transAxes, fontsize=FONTSIZE, color="0.6")
                     ax.set_xticks([])
                     ax.set_yticks([])
-                ax_hist.set_title(label, fontsize=13, fontweight="bold")
+                ax_hist.set_title(label, fontsize=FONTSIZE, fontweight="bold")
                 continue
 
             v1, v2 = km.read_metric_values(path)
             pooled = np.concatenate([v1, v2]) if v1.size or v2.size else np.array([])
             wrapped = wrap(label)
+            # Shared x-range and whole-number tick positions for this metric row,
+            # applied to both the histogram (left) and the scatter (right) so
+            # their x-axes carry the same ticks (e.g. pI at 4, 5, 6 ...).
+            lim = _padded_lim(pooled) if pooled.size else (0.0, 1.0)
+            ticks = nice_ticks(lim, nbins=8, integer=True)
 
-            # ---- top: overlaid histograms, shared bin edges ----
-            ax_hist.tick_params(labelsize=12)
+
+            # ---- overlaid histograms, shared bin edges ----
+            ax_hist.tick_params(labelsize=16)
             if pooled.size:
                 edges = km.hist_edges(pooled, args.bins)
                 for idx, arr in enumerate((v1, v2)):
@@ -177,21 +196,22 @@ def main(argv: list[str] | None = None) -> int:
                         color=hist_colors[idx], edgecolor="white", linewidth=0.4)
                     if len(heights):
                         hist_ymax = max(hist_ymax, float(np.max(heights)))
-                ax_hist.set_xlim(edges[0], edges[-1])
                 hist_axes.append(ax_hist)
-            ax_hist.set_title(wrapped, fontsize=15, fontweight="bold")
-            ax_hist.set_xlabel(wrapped, fontsize=13)
+            ax_hist.set_xlim(lim)
+            ax_hist.set_xticks(ticks)
+            ax_hist.set_xlabel(wrapped, fontsize=FONTSIZE)
+            ax_hist.set_title(wrapped, fontsize=18, fontweight="bold")
+            ax_hist.set_xlabel(wrapped, fontsize=FONTSIZE)
             if j == 0:
                 ax_hist.set_ylabel("density" if args.density else "count",
-                                   fontsize=15, fontweight="bold")
+                                   fontsize=FONTSIZE, fontweight="bold")
 
-            # ---- bottom: value1-vs-value2 joint scatter with y = x ----
+            # ---- value1-vs-value2 joint scatter with y = x ----
             n = len(v1)
             inc = v2 > v1
             dec = v2 < v1
             colors = np.where(inc, INC_COLOR, np.where(dec, DEC_COLOR, FLAT_COLOR))
             size, alpha = _point_style(n)
-            lim = _padded_lim(pooled) if pooled.size else (0.0, 1.0)
 
             ax_scatter.plot(lim, lim, linestyle="--", color="0.4",
                             linewidth=1.2, zorder=1)
@@ -199,10 +219,14 @@ def main(argv: list[str] | None = None) -> int:
                                edgecolors="none", zorder=3)
             ax_scatter.set_xlim(lim)
             ax_scatter.set_ylim(lim)
+            ax_scatter.set_xticks(ticks)
+            ax_scatter.set_yticks(ticks)
             ax_scatter.set_box_aspect(1)
-            ax_scatter.tick_params(labelsize=12)
-            ax_scatter.set_xlabel(f"{wrapped}\n({args.name1})", fontsize=13)
-            ax_scatter.set_ylabel(f"{wrapped}\n({args.name2})", fontsize=13)
+            ax_scatter.tick_params(labelsize=16)
+            category_axis_label(ax_scatter, wrapped, args.name1, hist_colors[0],
+                                axis="x", highlight=args.highlight_groups)
+            category_axis_label(ax_scatter, wrapped, args.name2, hist_colors[1],
+                                axis="y", highlight=args.highlight_groups)
 
         # Match the count y-axis across every top-row histogram (raw counts only).
         if share_y_global and hist_ymax > 0:
@@ -215,10 +239,10 @@ def main(argv: list[str] | None = None) -> int:
             Patch(facecolor=hist_colors[1], alpha=0.5, label=args.name2),
         ]
         hist_legend = fig.legend(handles=hist_handles, loc="outside upper center",
-                                 ncol=2, frameon=False, fontsize=15,
+                                 ncol=2, frameon=False, fontsize=FONTSIZE,
                                  title=args.title or None)
         if args.title:
-            hist_legend.get_title().set_fontsize(18)
+            hist_legend.get_title().set_fontsize(20)
             hist_legend.get_title().set_fontweight("bold")
 
         # Bottom legend: scatter direction-of-change.
@@ -230,7 +254,7 @@ def main(argv: list[str] | None = None) -> int:
             Line2D([0], [0], linestyle="--", color="0.4", label="y = x"),
         ]
         fig.legend(handles=scatter_handles, loc="outside lower center", ncol=3,
-                   frameon=False, fontsize=15)
+                   frameon=False, fontsize=FONTSIZE)
 
         out_dir = os.path.dirname(args.out)
         if out_dir:
