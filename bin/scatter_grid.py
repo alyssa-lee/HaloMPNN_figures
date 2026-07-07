@@ -31,16 +31,16 @@ from plot_metric_pairs import INC_COLOR, DEC_COLOR, FLAT_COLOR
 # Canonical column order (matches hist_grid_surface) + short header labels.
 METRIC_ORDER = [
     "isoelectric_point", "negative_pct", "positive_pct",
-    "large_hydrophobic_pct", "hydrophobicity_score",
+    "large_hydrophobic_pct", "core_large_hydrophobic_pct", "hydrophobicity_score"
 ]
 METRIC_LABELS = {
     "isoelectric_point": "pI",
     "negative_pct": "surface negative %",
     "positive_pct": "surface positive %",
     "large_hydrophobic_pct": "surface large hydrophobic %",
+    "core_large_hydrophobic_pct": "core large hydrophobic %",
     "hydrophobicity_score": "surface hydrophobicity",
 }
-
 
 def metric_label(key: str) -> str:
     return METRIC_LABELS.get(key, key.replace("_", " "))
