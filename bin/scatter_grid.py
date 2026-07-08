@@ -119,10 +119,13 @@ def main(argv: list[str] | None = None) -> int:
     n_rows, n_cols = len(args.dirs), len(metrics)
     mcol = km.NATIVE_REDESIGN_COLORS  # highlight colours (match the histogram grid)
 
+    WIDTH_MULTIPLIER = 4.8
+    HEIGHT_MULTIPLIER = 4.4
+
     with plt.rc_context(km._kde_plot_style()):
         fig, axes = plt.subplots(
             n_rows, n_cols, squeeze=False,
-            figsize=(max(5 * n_cols, 5), max(5 * n_rows, 5)),
+            figsize=(max(WIDTH_MULTIPLIER * n_cols, WIDTH_MULTIPLIER), max(HEIGHT_MULTIPLIER * n_rows, HEIGHT_MULTIPLIER)),
             constrained_layout=True,
         )
 

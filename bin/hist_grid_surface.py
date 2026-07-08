@@ -106,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
     with plt.rc_context(km._kde_plot_style()):
         fig, axes = plt.subplots(
             n_rows, n_cols, squeeze=False,
-            figsize=(max(3.0 * n_cols, 4.0), max(2.4 * n_rows, 3.0)),
+            figsize=(max(3.0 * n_cols, 4.0), max(3.0 * n_rows, 3.0)),
             constrained_layout=True,
         )
 

@@ -8,7 +8,7 @@ METRICS="$(dirname "$0")/bin"
 
 # Histogram comparing ecoli redesign between ProteinMPNN, SolubleMPNN, HaloMPNN
 # pI, surf GRAVY, surf pos%, surf neg%, surf large hydrophobic%
-# python3 $METRICS/hist_grid_surface.py fig3/ecoli/HaloMPNN fig3/ecoli/SolubleMPNN fig3/ecoli/ProteinMPNN --labels HaloMPNN SolubleMPNN ProteinMPNN --name1 native --name2 redesign  --histogram --bins "30" -o "fig3/histogram_ecoli_redesigns.png" --title "E. coli redesign"
+python3 $METRICS/hist_grid_surface.py fig3/ecoli/HaloMPNN fig3/ecoli/SolubleMPNN fig3/ecoli/ProteinMPNN --labels HaloMPNN SolubleMPNN ProteinMPNN --name1 native --name2 redesign  --histogram --bins "30" -o "fig3/histogram_ecoli_redesigns.png" --title "E. coli redesign"
 
 # # # histograms (top row) over joint scatters (bottom row)
 # # # pI, surf neg%, surf pos%, surf large hydrophobic%, surf hydrophobicity
