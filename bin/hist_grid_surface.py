@@ -29,16 +29,17 @@ import kde_metrics as km  # reuse kde_curve / read_metric_values / style helpers
 
 # Canonical column order (matches spast_compare) + short header labels.
 METRIC_ORDER = [
-    "isoelectric_point", "negative_pct", "positive_pct", "large_hydrophobic_pct", "hydrophobicity_score",
+    "isoelectric_point", "negative_pct", "positive_pct",
+    "large_hydrophobic_pct", "core_large_hydrophobic_pct", "hydrophobicity_score"
 ]
 METRIC_LABELS = {
     "isoelectric_point": "pI",
     "negative_pct": "surface negative %",
     "positive_pct": "surface positive %",
     "large_hydrophobic_pct": "surface large hydrophobic %",
+    "core_large_hydrophobic_pct": "core large hydrophobic %",
     "hydrophobicity_score": "surface hydrophobicity",
 }
-
 
 def metric_label(key: str) -> str:
     return METRIC_LABELS.get(key, key.replace("_", " "))
