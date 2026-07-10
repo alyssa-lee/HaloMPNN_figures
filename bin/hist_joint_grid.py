@@ -120,6 +120,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="display name for group 2 / value2")
     parser.add_argument("--metrics", nargs="+", default=None,
                         help="explicit metric-key column order (default: auto)")
+    parser.add_argument("--limits-from", nargs="+", default=None, metavar="DIR",
+                        help="widen each metric's shared x/y range to also cover "
+                             "the metric_<key>.csv files in these other set "
+                             "directories (e.g. fig2/Paul2008), so the panels "
+                             "line up with those figures; the range never "
+                             "shrinks below this set's own data")
     parser.add_argument("--title", default=None,
                         help="overall figure title (suptitle)")
     parser.add_argument("-o", "--out", default="hist_joint_grid.png",
@@ -180,7 +186,16 @@ def main(argv: list[str] | None = None) -> int:
             # Shared x-range and whole-number tick positions for this metric row,
             # applied to both the histogram (left) and the scatter (right) so
             # their x-axes carry the same ticks (e.g. pI at 4, 5, 6 ...).
-            lim = _padded_lim(pooled) if pooled.size else (0.0, 1.0)
+            # The range spans this set's own values together with those of any
+            # reference set, so shared axes never crop a point off a panel.
+            span = [pooled]
+            for ref_dir in args.limits_from or []:
+                ref = os.path.join(ref_dir, f"metric_{key}.csv")
+                if os.path.exists(ref):
+                    span.extend(km.read_metric_values(ref))
+            span_vals = np.concatenate([a for a in span if np.asarray(a).size])  \
+                if any(np.asarray(a).size for a in span) else np.array([])
+            lim = _padded_lim(span_vals) if span_vals.size else (0.0, 1.0)
             ticks = nice_ticks(lim, nbins=8, integer=True)
 
 
@@ -255,6 +270,16 @@ def main(argv: list[str] | None = None) -> int:
         ]
         fig.legend(handles=scatter_handles, loc="outside lower center", ncol=3,
                    frameon=False, fontsize=FONTSIZE)
+
+        # The scatters are square (set_box_aspect), so they occupy less width
+        # than their subplot cell.  Freeze the layout and shrink each histogram
+        # onto its scatter's horizontal extent so the two x-axes line up.
+        fig.canvas.draw()
+        fig.set_layout_engine("none")
+        for j in range(n_cols):
+            hb = axes[0][j].get_position()
+            sb = axes[1][j].get_position()
+            axes[0][j].set_position([sb.x0, hb.y0, sb.width, hb.height])
 
         out_dir = os.path.dirname(args.out)
         if out_dir:
