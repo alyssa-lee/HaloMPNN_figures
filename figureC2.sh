@@ -16,8 +16,13 @@ python3 $METRICS/hist_grid_surface.py figC/redesign_vs_halo/HaloMPNN figC/redesi
 
 # # histograms (top row) over joint scatters (bottom row)
 # # pI, surf neg%, surf pos%, surf large hydrophobic%, surf hydrophobicity
+# Shared axis ranges: union of fig2 and every figC set (keep in sync with
+# figure2.sh and figureC.sh) so all hist_joint_grids share identical limits.
+LIMITS="fig2/Paul2008 \
+  figC/redesign_vs_nonhalo/HaloMPNN figC/redesign_vs_nonhalo/SolubleMPNN figC/redesign_vs_nonhalo/ProteinMPNN figC/redesign_vs_nonhalo/HyperMPNN \
+  figC/redesign_vs_halo/HaloMPNN figC/redesign_vs_halo/SolubleMPNN figC/redesign_vs_halo/ProteinMPNN figC/redesign_vs_halo/HyperMPNN"
 names=(ProteinMPNN SolubleMPNN HaloMPNN HyperMPNN)
 for name in "${names[@]}"; do
   python3 $METRICS/hist_joint_grid.py figC/redesign_vs_halo/${name} --name1 native --name2 redesign --highlight-groups --alt-colors --bins "30" \
-    --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct hydrophobicity_score --limits-from fig2/Paul2008 -o "figC/hist_joint_grid_redesign_vs_halo_${name}.png" --title "${name} nonhalo redesign vs halo native"
+    --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct hydrophobicity_score --limits-from $LIMITS -o "figC/hist_joint_grid_redesign_vs_halo_${name}.png" --title "${name} nonhalo redesign vs halo native"
 done
