@@ -133,6 +133,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dpi", type=int, default=200, help="output DPI (default: 200)")
     parser.add_argument("--bins", type=int, default=30,
                         help="number of histogram bins (default: 30)")
+    parser.add_argument("--hist-ymax", type=float, default=None,
+                        help="fixed y-axis ceiling for every top-row histogram "
+                             "(raw-count mode); ticks are drawn every 100 up to "
+                             "it.  Pass the same value across figures to make "
+                             "their count axes identical.")
     parser.add_argument("--density", action="store_true",
                         help="normalise the top row to a density instead of raw counts"),
     parser.add_argument("--highlight-groups", action="store_true",
@@ -244,9 +249,17 @@ def main(argv: list[str] | None = None) -> int:
                                 axis="y", highlight=args.highlight_groups)
 
         # Match the count y-axis across every top-row histogram (raw counts only).
-        if share_y_global and hist_ymax > 0:
-            for ax in hist_axes:
-                ax.set_ylim(0, hist_ymax * 1.05)
+        # A fixed --hist-ymax makes the ceiling and 0,100,200,... ticks identical
+        # across figures; otherwise fall back to this figure's own peak count.
+        if share_y_global and (args.hist_ymax or hist_ymax > 0):
+            if args.hist_ymax:
+                yticks = np.arange(0, args.hist_ymax + 1, 100)
+                for ax in hist_axes:
+                    ax.set_ylim(0, args.hist_ymax)
+                    ax.set_yticks(yticks)
+            else:
+                for ax in hist_axes:
+                    ax.set_ylim(0, hist_ymax * 1.05)
 
         # Top legend: histogram groups.
         hist_handles = [
