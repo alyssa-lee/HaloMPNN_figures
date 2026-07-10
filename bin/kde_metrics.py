@@ -100,6 +100,11 @@ DIFF_COLOR = plt.get_cmap("viridis")(0.3)
 NATIVE_REDESIGN_COLORS = [plt.get_cmap("cividis")(0.15),
                           plt.get_cmap("turbo")(0.8)]
 
+# native keeps the figB "non-halophile" viridis purple; redesign is the
+# Okabe-Ito colorblind-safe sky blue (#56B4E9), which reads clearly against it.
+NATIVE_REDESIGN_BLUE_COLORS = [group_colors(2)[0],
+                               (0.337, 0.706, 0.914, 1.0)]
+
 
 def _grid(all_vals: np.ndarray, xlim: tuple[float, float] | None = None) -> np.ndarray:
     if xlim is not None:

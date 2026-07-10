@@ -146,6 +146,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--alt-colors", action="store_true",
                         help="use the native/redesign teal/yellow-green viridis "
                              "pair instead of the default purple/green")
+    parser.add_argument("--nonhalo-colors", action="store_true",
+                        help="native = figB non-halophile viridis purple, "
+                             "redesign = colorblind-safe sky blue")
     
     args = parser.parse_args(argv)
 
@@ -154,8 +157,12 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("no metric_<key>.csv files found in the given directory")
 
 
-    hist_colors = (km.NATIVE_REDESIGN_COLORS if args.alt_colors
-                   else km.group_colors(2))
+    if args.nonhalo_colors:
+        hist_colors = km.NATIVE_REDESIGN_BLUE_COLORS
+    elif args.alt_colors:
+        hist_colors = km.NATIVE_REDESIGN_COLORS
+    else:
+        hist_colors = km.group_colors(2)
     n_cols = len(metrics)
     # Raw-count histograms share one y-axis across the whole top row (every
     # panel counts the same proteins); densities keep their own per-metric scale.
@@ -202,12 +209,18 @@ def main(argv: list[str] | None = None) -> int:
                 if any(np.asarray(a).size for a in span) else np.array([])
             lim = _padded_lim(span_vals) if span_vals.size else (0.0, 1.0)
             ticks = nice_ticks(lim, nbins=8, integer=True)
+            # Bin edges span the shared data range (this set + any reference set),
+            # so histograms of the same values line up bar-for-bar across figures
+            # that pass the same --limits-from.  Without a reference this reduces
+            # to the panel's own pooled range (the previous behaviour).
+            edge_lim = (float(span_vals.min()), float(span_vals.max())) \
+                if span_vals.size else None
 
 
             # ---- overlaid histograms, shared bin edges ----
             ax_hist.tick_params(labelsize=16)
             if pooled.size:
-                edges = km.hist_edges(pooled, args.bins)
+                edges = km.hist_edges(pooled, args.bins, xlim=edge_lim)
                 for idx, arr in enumerate((v1, v2)):
                     if np.asarray(arr).size == 0:
                         continue

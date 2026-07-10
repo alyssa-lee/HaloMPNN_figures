@@ -32,6 +32,6 @@ LIMITS="fig2/Paul2008 \
   figC/redesign_vs_halo/HaloMPNN figC/redesign_vs_halo/SolubleMPNN figC/redesign_vs_halo/ProteinMPNN figC/redesign_vs_halo/HyperMPNN"
 names=(ProteinMPNN SolubleMPNN HaloMPNN HyperMPNN)
 for name in "${names[@]}"; do
-  python3 $METRICS/hist_joint_grid.py figC/redesign_vs_nonhalo/${name} --name1 native --name2 redesign --highlight-groups --alt-colors --bins "30" --hist-ymax 600 \
+  python3 $METRICS/hist_joint_grid.py figC/redesign_vs_nonhalo/${name} --name1 native --name2 redesign --highlight-groups --nonhalo-colors --bins "30" --hist-ymax 600 \
     --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct hydrophobicity_score --limits-from $LIMITS -o "figC/hist_joint_grid_redesign_vs_nonhalo_${name}.png" --title "${name} nonhalo redesign vs nonhalo native"
 done
