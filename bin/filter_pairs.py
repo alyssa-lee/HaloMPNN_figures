@@ -74,11 +74,17 @@ def main(argv: list[str] | None = None) -> int:
             w.writerows(kept)
         print(f"# {name}: {len(kept)}/{len(rows)} rows -> {out_path}")
 
-    if args.excluded_out:
+    # Only (over)write the excluded list when this run actually excluded
+    # something.  Filtering is done in place, so a rerun sees already-filtered
+    # data with nothing left to exclude -- writing then would clobber the real
+    # list computed from the original data with an empty file.
+    if args.excluded_out and excluded:
         with open(args.excluded_out, "w") as f:
             for k in sorted(excluded):
                 f.write(k + "\n")
         print(f"# {len(excluded)} excluded keys -> {args.excluded_out}")
+    elif args.excluded_out:
+        print(f"# nothing excluded this run; kept {args.excluded_out} as-is")
     return 0
 
 

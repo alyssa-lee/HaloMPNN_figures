@@ -149,6 +149,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--nonhalo-colors", action="store_true",
                         help="native = figB non-halophile viridis purple, "
                              "redesign = colorblind-safe sky blue")
+    parser.add_argument("--overlay-dir", default=None, metavar="DIR",
+                        help="draw a dashed histogram outline of this set's "
+                             "values on top of each top-row histogram (shares "
+                             "the panel's bin edges)")
+    parser.add_argument("--overlay-col", type=int, default=1, choices=(1, 2),
+                        help="which value column of --overlay-dir to outline "
+                             "(1=value1 default, 2=value2)")
+    parser.add_argument("--overlay-name", default="overlay",
+                        help="legend label for the dashed overlay histogram")
     
     args = parser.parse_args(argv)
 
@@ -205,6 +214,17 @@ def main(argv: list[str] | None = None) -> int:
                 ref = os.path.join(ref_dir, f"metric_{key}.csv")
                 if os.path.exists(ref):
                     span.extend(km.read_metric_values(ref))
+
+            # Optional dashed overlay histogram (e.g. the halophile-native
+            # distribution) drawn on top of every top-row panel.
+            overlay_vals = None
+            if args.overlay_dir:
+                op = os.path.join(args.overlay_dir, f"metric_{key}.csv")
+                if os.path.exists(op):
+                    ov = km.read_metric_values(op)
+                    overlay_vals = ov[args.overlay_col - 1] if len(ov) >= args.overlay_col else None
+                    if overlay_vals is not None and overlay_vals.size:
+                        span.append(overlay_vals)
             span_vals = np.concatenate([a for a in span if np.asarray(a).size])  \
                 if any(np.asarray(a).size for a in span) else np.array([])
             lim = _padded_lim(span_vals) if span_vals.size else (0.0, 1.0)
@@ -227,6 +247,14 @@ def main(argv: list[str] | None = None) -> int:
                     heights, _, _ = ax_hist.hist(
                         arr, bins=edges, density=args.density, alpha=0.5,
                         color=hist_colors[idx], edgecolor="white", linewidth=0.4)
+                    if len(heights):
+                        hist_ymax = max(hist_ymax, float(np.max(heights)))
+                # Dashed step outline of the overlay set on the same bin edges.
+                if overlay_vals is not None and overlay_vals.size:
+                    heights, _, _ = ax_hist.hist(
+                        overlay_vals, bins=edges, density=args.density,
+                        histtype="step", linestyle=":", linewidth=1.5,
+                        color="0.25")
                     if len(heights):
                         hist_ymax = max(hist_ymax, float(np.max(heights)))
                 hist_axes.append(ax_hist)
@@ -274,14 +302,18 @@ def main(argv: list[str] | None = None) -> int:
                 for ax in hist_axes:
                     ax.set_ylim(0, hist_ymax * 1.05)
 
-        # Top legend: histogram groups.
+        # Top legend: histogram groups (plus the dashed overlay, if any).
         hist_handles = [
             Patch(facecolor=hist_colors[0], alpha=0.5, label=args.name1),
             Patch(facecolor=hist_colors[1], alpha=0.5, label=args.name2),
         ]
+        if args.overlay_dir:
+            hist_handles.append(
+                Line2D([0], [0], linestyle=":", color="0.25", linewidth=1.5,
+                       label=args.overlay_name))
         hist_legend = fig.legend(handles=hist_handles, loc="outside upper center",
-                                 ncol=2, frameon=False, fontsize=FONTSIZE,
-                                 title=args.title or None)
+                                 ncol=len(hist_handles), frameon=False,
+                                 fontsize=FONTSIZE, title=args.title or None)
         if args.title:
             hist_legend.get_title().set_fontsize(20)
             hist_legend.get_title().set_fontweight("bold")
