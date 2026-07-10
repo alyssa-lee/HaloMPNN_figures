@@ -1,8 +1,3 @@
-Figures to use for the paper:
-FigB (Fig2 in the paper, nonhalophile vs halophile homologs)
-FigC (Fig3 in the paper, nonhalophile homolog redesigns)
-
-
-old versions:
-Fig2
-Fig3 (E. coli redesigns)
+# Main figures to use for the paper:
+- figB/ (nonhalophile vs halophile homologs)
+- figC/hist_joint_grid_redesign_vs_halo_HaloMPNN.png (nonhalophile homolog redesigns)
