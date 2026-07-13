@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Nonparametric paired sign test on metric_<key>.csv source data.
+
+For each metric file (paired ``value1``/``value2`` columns) this counts how many
+pairs increase vs decrease from value1 to value2, drops ties, and runs a
+two-sided binomial test against p = 0.5 (the sign test).  Reports the natural
+homolog comparison and every figC redesign set, applies a Benjamini-Hochberg
+FDR correction *within each set* (the metrics of one comparison are one family),
+and writes the full table to CSV and a plain-text report.  It also writes a
+separate CSV of the mean and standard deviation of each set of values.
+"""
+import csv, os, argparse
+from itertools import groupby
+import numpy as np
+from scipy.stats import binomtest
+
+# Canonical metric order (matches hist_joint_grid METRIC_ORDER).
+METRICS = ["isoelectric_point", "negative_pct", "positive_pct",
+           "large_hydrophobic_pct", "core_large_hydrophobic_pct",
+           "hydrophobicity_score"]
+
+
+def build_jobs():
+    """(comparison, group, dir, name1, name2) for every set, in report order."""
+    jobs = [("non-halophile vs halophile homologs", "", "figB/data",
+             "non-halophile", "halophile")]
+    for s in ("nonhalo", "halo"):
+        comparison = ("redesign of non-halophilic protein vs native"
+                      if s == "nonhalo" else
+                      "redesign of non-halophilic protein vs native halophilic homolog")
+        n1 = "native" if s == "nonhalo" else "halophilic native"
+        for name in ("HaloMPNN", "SolubleMPNN", "ProteinMPNN", "HyperMPNN"):
+            jobs.append((comparison, name, f"figC/redesign_vs_{s}/{name}",
+                         n1, "redesign"))
+    return jobs
+
+
+def read_pairs(path):
+    with open(path) as f:
+        r = csv.reader(f); next(r)
+        v1, v2 = [], []
+        for row in r:
+            v1.append(float(row[2])); v2.append(float(row[3]))
+    return np.array(v1), np.array(v2)
+
+
+def sign_test(v1, v2):
+    d = v2 - v1
+    pos = int(np.sum(d > 0)); neg = int(np.sum(d < 0))
+    tie = int(np.sum(d == 0)); n = pos + neg
+    p = binomtest(pos, n, 0.5).pvalue if n else float("nan")
+    return pos, neg, tie, n, p
+
+
+def bh_qvalues(pvals):
+    """Benjamini-Hochberg FDR q-values for a list of p-values."""
+    m = len(pvals)
+    order = sorted(range(m), key=lambda i: pvals[i])
+    q = [0.0] * m
+    prev = 1.0
+    for rank, i in enumerate(reversed(order), start=1):
+        k = m - rank + 1                     # 1-based rank ascending
+        val = min(prev, pvals[i] * m / k)
+        q[i] = prev = val
+    return q
+
+
+def stars(q):
+    return ("***" if q < 1e-3 else "**" if q < 1e-2
+            else "*" if q < 0.05 else "ns")
+
+
+def level(q):
+    return ("p<0.001" if q < 1e-3 else "p<0.01" if q < 1e-2
+            else "p<0.05" if q < 0.05 else "ns")
+
+
+def collect(jobs):
+    """Sign-test result dicts (BH-corrected within each set)."""
+    rows = []
+    for comparison, group, d, n1, n2 in jobs:
+        for m in METRICS:
+            p = os.path.join(d, f"metric_{m}.csv")
+            if not os.path.exists(p):
+                continue
+            v1, v2 = read_pairs(p)
+            pos, neg, tie, n, pv = sign_test(v1, v2)
+            rows.append(dict(comparison=comparison, group=group, metric=m,
+                             n=n, pos=pos, neg=neg, ties=tie, p_value=pv,
+                             direction=(f"{n2}>{n1}" if pos > neg else f"{n2}<{n1}"),
+                             name1=n1, name2=n2, set_key=(comparison, group)))
+    # BH-FDR within each set: the metrics of one comparison form one family,
+    # matching how the figures are read (one multi-metric claim each).
+    for _, grp in groupby(rows, key=lambda r: r["set_key"]):
+        grp = list(grp)
+        for r, q in zip(grp, bh_qvalues([r["p_value"] for r in grp])):
+            r["q_value"] = q
+            r["sig"] = stars(q)          # significance judged on the FDR q-value
+            r["level"] = level(q)
+    return rows
+
+
+def value_summary(jobs):
+    """Mean/SD of each set of values (value1 and value2) per metric."""
+    rows = []
+    for comparison, group, d, n1, n2 in jobs:
+        for m in METRICS:
+            p = os.path.join(d, f"metric_{m}.csv")
+            if not os.path.exists(p):
+                continue
+            v1, v2 = read_pairs(p)
+            for series, v in ((n1, v1), (n2, v2)):
+                rows.append(dict(
+                    comparison=comparison, group=group, metric=m,
+                    series=series, n=len(v),
+                    mean=float(np.mean(v)),
+                    median=float(np.median(v)),
+                    sd=float(np.std(v, ddof=1)) if len(v) > 1 else float("nan")))
+    return rows
+
+
+def diff_summary(jobs):
+    """Difference in mean and median between the two series of each set,
+    always value2 - value1 (redesign - native, or halophile - non-halophile)."""
+    rows = []
+    for comparison, group, d, n1, n2 in jobs:
+        for m in METRICS:
+            p = os.path.join(d, f"metric_{m}.csv")
+            if not os.path.exists(p):
+                continue
+            v1, v2 = read_pairs(p)
+            rows.append(dict(
+                comparison=comparison, group=group, metric=m,
+                difference=f"{n2} - {n1}", n=len(v1),
+                mean_diff=float(np.mean(v2) - np.mean(v1))))
+    return rows
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--csv", default="stats/sign_tests.csv",
+                    help="sign-test CSV path (default: stats/sign_tests.csv)")
+    ap.add_argument("--txt", default="stats/sign_tests.txt",
+                    help="text-report path (default: stats/sign_tests.txt)")
+    ap.add_argument("--summary-csv", default="stats/value_summary.csv",
+                    help="mean/SD CSV path (default: stats/value_summary.csv)")
+    ap.add_argument("--diff-csv", default="stats/value_diffs.csv",
+                    help="mean/median difference CSV path "
+                         "(default: stats/value_diffs.csv)")
+    args = ap.parse_args(argv)
+
+    jobs = build_jobs()
+    rows = collect(jobs)
+    summary = value_summary(jobs)
+    diffs = diff_summary(jobs)
+
+    os.makedirs(os.path.dirname(args.csv) or ".", exist_ok=True)
+    cols = ["comparison", "group", "metric", "n", "pos", "neg", "ties",
+            "p_value", "q_value", "direction", "sig", "level"]
+    with open(args.csv, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader(); w.writerows(rows)
+
+    with open(args.summary_csv, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["comparison", "group", "metric",
+                                          "series", "n", "mean", "median", "sd"])
+        w.writeheader(); w.writerows(summary)
+
+    with open(args.diff_csv, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["comparison", "group", "metric",
+                                          "difference", "n", "mean_diff"])
+        w.writeheader(); w.writerows(diffs)
+
+    # Grouped text report + stdout.
+    lines = []
+    last = None
+    for r in rows:
+        if r["set_key"] != last:
+            last = r["set_key"]
+            head = f"{r['comparison']}" + (f"  [{r['group']}]" if r["group"] else "")
+            lines.append(f"\n=== {head}  ({r['name1']} vs {r['name2']}) ===")
+            lines.append(f"{'metric':<28}{'n':>6}{'+':>7}{'-':>7}{'ties':>6}"
+                         f"{'p-value':>13}{'q(BH)':>13}{'sig':>5}{'level':>10}   dir")
+        lines.append(f"{r['metric']:<28}{r['n']:>6}{r['pos']:>7}{r['neg']:>7}"
+                     f"{r['ties']:>6}{r['p_value']:>13.3e}{r['q_value']:>13.3e}"
+                     f"{r['sig']:>5}{r['level']:>10}   {r['direction']}")
+    report = "\n".join(lines)
+    print(report)
+    print(f"\n# {len(rows)} tests, BH-FDR within each set -> {args.csv}, {args.txt}")
+    print(f"# {len(summary)} value-set summaries -> {args.summary_csv}")
+    print(f"# {len(diffs)} mean/median differences -> {args.diff_csv}")
+    with open(args.txt, "w") as f:
+        f.write("Paired sign test (two-sided binomial on sign of value2-value1, "
+                "ties dropped); q = Benjamini-Hochberg FDR within each set "
+                "(one family per comparison).\n")
+        f.write(report + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
