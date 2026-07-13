@@ -1,0 +1,81 @@
+Paired sign test (two-sided binomial on sign of value2-value1, ties dropped); q = Benjamini-Hochberg FDR within each set (one family per comparison).
+
+=== non-halophile vs halophile homologs  (non-halophile vs halophile) ===
+metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
+isoelectric_point             1433     66   1367     0   7.289e-317   3.644e-316  ***   p<0.001   halophile<non-halophile
+negative_pct                  1433   1353     80     0   4.174e-299   1.043e-298  ***   p<0.001   halophile>non-halophile
+positive_pct                  1431    142   1289     2   1.271e-231   2.119e-231  ***   p<0.001   halophile<non-halophile
+large_hydrophobic_pct         1431    156   1275     2   1.514e-218   1.893e-218  ***   p<0.001   halophile<non-halophile
+hydrophobicity_score          1433    321   1112     0   3.306e-102   3.306e-102  ***   p<0.001   halophile<non-halophile
+
+=== redesign of non-halophilic protein vs native  [HaloMPNN]  (native vs redesign) ===
+metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
+isoelectric_point             1433     25   1408     0    0.000e+00    0.000e+00  ***   p<0.001   redesign<native
+negative_pct                  1431   1430      1     2    0.000e+00    0.000e+00  ***   p<0.001   redesign>native
+positive_pct                  1362    182   1180    71   2.938e-179   2.938e-179  ***   p<0.001   redesign<native
+large_hydrophobic_pct         1385     62   1323    48   1.162e-308   2.325e-308  ***   p<0.001   redesign<native
+core_large_hydrophobic_pct    1318    145   1173   115   3.233e-200   3.879e-200  ***   p<0.001   redesign<native
+hydrophobicity_score          1432    168   1264     1   4.500e-208   6.749e-208  ***   p<0.001   redesign<native
+
+=== redesign of non-halophilic protein vs native  [SolubleMPNN]  (native vs redesign) ===
+metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
+isoelectric_point             1433    169   1264     0   1.909e-207   2.864e-207  ***   p<0.001   redesign<native
+negative_pct                  1413   1383     30    20    0.000e+00    0.000e+00  ***   p<0.001   redesign>native
+positive_pct                  1315    801    514   118    2.414e-15    2.897e-15  ***   p<0.001   redesign>native
+large_hydrophobic_pct         1332    113   1219   101   9.285e-235   2.786e-234  ***   p<0.001   redesign<native
+core_large_hydrophobic_pct    1242    669    573   191    7.001e-03    7.001e-03   **    p<0.01   redesign>native
+hydrophobicity_score          1433    153   1280     0   8.459e-222   1.692e-221  ***   p<0.001   redesign<native
+
+=== redesign of non-halophilic protein vs native  [ProteinMPNN]  (native vs redesign) ===
+metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
+isoelectric_point             1433    479    954     0    1.276e-36    2.553e-36  ***   p<0.001   redesign<native
+negative_pct                  1356   1101    255    77   2.137e-125   1.282e-124  ***   p<0.001   redesign>native
+positive_pct                  1321    625    696   112    5.407e-02    6.488e-02   ns        ns   redesign<native
+large_hydrophobic_pct         1320    251   1069   113   2.325e-120   6.974e-120  ***   p<0.001   redesign<native
+core_large_hydrophobic_pct    1249    652    597   184    1.265e-01    1.265e-01   ns        ns   redesign>native
+hydrophobicity_score          1429    629    800     4    6.726e-06    1.009e-05  ***   p<0.001   redesign<native
+
+=== redesign of non-halophilic protein vs native  [HyperMPNN]  (native vs redesign) ===
+metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
+isoelectric_point             1433    728    705     0    5.611e-01    5.611e-01   ns        ns   redesign>native
+negative_pct                  1371   1279     92    62   5.990e-268   3.594e-267  ***   p<0.001   redesign>native
+positive_pct                  1357   1168    189    76   1.825e-172   3.649e-172  ***   p<0.001   redesign>native
+large_hydrophobic_pct         1299    203   1096   134   2.290e-148   3.436e-148  ***   p<0.001   redesign<native
+core_large_hydrophobic_pct    1232    585    647   201    8.219e-02    9.862e-02   ns        ns   redesign<native
+hydrophobicity_score          1433    164   1269     0   7.556e-212   2.267e-211  ***   p<0.001   redesign<native
+
+=== redesign of non-halophilic protein vs native halophilic homolog  [HaloMPNN]  (halophilic native vs redesign) ===
+metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
+isoelectric_point             1432    759    673     1    2.466e-02    2.466e-02    *    p<0.05   redesign>halophilic native
+negative_pct                  1426   1059    367     7    5.979e-78    3.588e-77  ***   p<0.001   redesign>halophilic native
+positive_pct                  1426    899    527     7    5.042e-23    1.008e-22  ***   p<0.001   redesign>halophilic native
+large_hydrophobic_pct         1424    651    773     9    1.336e-03    1.603e-03   **    p<0.01   redesign<halophilic native
+core_large_hydrophobic_pct    1427    998    429     6    1.749e-52    5.248e-52  ***   p<0.001   redesign>halophilic native
+hydrophobicity_score          1433    562    871     0    3.144e-16    4.715e-16  ***   p<0.001   redesign<halophilic native
+
+=== redesign of non-halophilic protein vs native halophilic homolog  [SolubleMPNN]  (halophilic native vs redesign) ===
+metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
+isoelectric_point             1433   1205    228     0   1.505e-160   3.010e-160  ***   p<0.001   redesign>halophilic native
+negative_pct                  1429    666    763     4    1.107e-02    1.107e-02    *    p<0.05   redesign<halophilic native
+positive_pct                  1432   1311    121     1   9.177e-253   5.506e-252  ***   p<0.001   redesign>halophilic native
+large_hydrophobic_pct         1426    790    636     7    5.007e-05    6.008e-05  ***   p<0.001   redesign>halophilic native
+core_large_hydrophobic_pct    1425   1251    174     8   3.704e-201   1.111e-200  ***   p<0.001   redesign>halophilic native
+hydrophobicity_score          1433    497    936     0    1.969e-31    2.954e-31  ***   p<0.001   redesign<halophilic native
+
+=== redesign of non-halophilic protein vs native halophilic homolog  [ProteinMPNN]  (halophilic native vs redesign) ===
+metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
+isoelectric_point             1433   1319    114     0   2.318e-260   1.391e-259  ***   p<0.001   redesign>halophilic native
+negative_pct                  1431    266   1165     2   3.195e-134   4.792e-134  ***   p<0.001   redesign<halophilic native
+positive_pct                  1432   1246    186     1   9.075e-193   1.815e-192  ***   p<0.001   redesign>halophilic native
+large_hydrophobic_pct         1428    970    458     5    1.471e-42    1.765e-42  ***   p<0.001   redesign>halophilic native
+core_large_hydrophobic_pct    1424   1270    154     9   1.292e-218   3.877e-218  ***   p<0.001   redesign>halophilic native
+hydrophobicity_score          1433    970    463     0    1.337e-41    1.337e-41  ***   p<0.001   redesign>halophilic native
+
+=== redesign of non-halophilic protein vs native halophilic homolog  [HyperMPNN]  (halophilic native vs redesign) ===
+metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
+isoelectric_point             1433   1346     87     0   1.165e-290   3.495e-290  ***   p<0.001   redesign>halophilic native
+negative_pct                  1430    359   1071     3    2.178e-82    3.266e-82  ***   p<0.001   redesign<halophilic native
+positive_pct                  1432   1373     59     1    0.000e+00    0.000e+00  ***   p<0.001   redesign>halophilic native
+large_hydrophobic_pct         1421    956    465    12    2.143e-39    2.572e-39  ***   p<0.001   redesign>halophilic native
+core_large_hydrophobic_pct    1425   1250    175     8   2.650e-200   5.301e-200  ***   p<0.001   redesign>halophilic native
+hydrophobicity_score          1433    483    950     0    1.980e-35    1.980e-35  ***   p<0.001   redesign<halophilic native

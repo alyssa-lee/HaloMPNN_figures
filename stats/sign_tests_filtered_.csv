@@ -1,0 +1,54 @@
+figure,group,metric,n,pos,neg,ties,p_value,q_value,direction,sig
+figB,non-halophile vs halophile,isoelectric_point,1433,66,1367,0,7.288912e-317,3.64445597e-316,halo<non-halo,***
+figB,non-halophile vs halophile,negative_pct,1433,1353,80,0,4.17E-299,1.04E-298,halo>non-halo,***
+figB,non-halophile vs halophile,positive_pct,1431,142,1289,2,1.27E-231,2.12E-231,halo<non-halo,***
+figB,non-halophile vs halophile,large_hydrophobic_pct,1431,156,1275,2,1.51E-218,1.89E-218,halo<non-halo,***
+figB,non-halophile vs halophile,hydrophobicity_score,1433,321,1112,0,3.31E-102,3.31E-102,halo<non-halo,***
+figC/redesign_vs_nonhalo,HaloMPNN,isoelectric_point,1433,25,1408,0,0,0,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,HaloMPNN,negative_pct,1431,1430,1,2,0,0,redesign>nonhalo-native,***
+figC/redesign_vs_nonhalo,HaloMPNN,positive_pct,1362,182,1180,71,2.94E-179,2.94E-179,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,HaloMPNN,large_hydrophobic_pct,1385,62,1323,48,0.00E+00,2.32E-308,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,HaloMPNN,core_large_hydrophobic_pct,1318,145,1173,115,3.23E-200,3.88E-200,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,HaloMPNN,hydrophobicity_score,1432,168,1264,1,4.50E-208,6.75E-208,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,SolubleMPNN,isoelectric_point,1433,169,1264,0,1.91E-207,2.86E-207,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,SolubleMPNN,negative_pct,1413,1383,30,20,0,0,redesign>nonhalo-native,***
+figC/redesign_vs_nonhalo,SolubleMPNN,positive_pct,1315,801,514,118,2.41E-15,2.90E-15,redesign>nonhalo-native,***
+figC/redesign_vs_nonhalo,SolubleMPNN,large_hydrophobic_pct,1332,113,1219,101,9.29E-235,2.79E-234,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,SolubleMPNN,core_large_hydrophobic_pct,1242,669,573,191,0.007001322,0.007001322,redesign>nonhalo-native,**
+figC/redesign_vs_nonhalo,SolubleMPNN,hydrophobicity_score,1433,153,1280,0,8.46E-222,1.69E-221,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,ProteinMPNN,isoelectric_point,1433,479,954,0,1.28E-36,2.55E-36,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,ProteinMPNN,negative_pct,1356,1101,255,77,2.14E-125,1.28E-124,redesign>nonhalo-native,***
+figC/redesign_vs_nonhalo,ProteinMPNN,positive_pct,1321,625,696,112,0.054068596,0.064882315,redesign<nonhalo-native,ns
+figC/redesign_vs_nonhalo,ProteinMPNN,large_hydrophobic_pct,1320,251,1069,113,2.32E-120,6.97E-120,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,ProteinMPNN,core_large_hydrophobic_pct,1249,652,597,184,0.126488204,0.126488204,redesign>nonhalo-native,ns
+figC/redesign_vs_nonhalo,ProteinMPNN,hydrophobicity_score,1429,629,800,4,6.73E-06,1.01E-05,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,HyperMPNN,isoelectric_point,1433,728,705,0,0.56114424,0.56114424,redesign>nonhalo-native,ns
+figC/redesign_vs_nonhalo,HyperMPNN,negative_pct,1371,1279,92,62,5.99E-268,3.59E-267,redesign>nonhalo-native,***
+figC/redesign_vs_nonhalo,HyperMPNN,positive_pct,1357,1168,189,76,1.82E-172,3.65E-172,redesign>nonhalo-native,***
+figC/redesign_vs_nonhalo,HyperMPNN,large_hydrophobic_pct,1299,203,1096,134,2.29E-148,3.44E-148,redesign<nonhalo-native,***
+figC/redesign_vs_nonhalo,HyperMPNN,core_large_hydrophobic_pct,1232,585,647,201,0.082186784,0.098624141,redesign<nonhalo-native,ns
+figC/redesign_vs_nonhalo,HyperMPNN,hydrophobicity_score,1433,164,1269,0,7.56E-212,2.27E-211,redesign<nonhalo-native,***
+figC/redesign_vs_halo,HaloMPNN,isoelectric_point,1432,759,673,1,0.02465766,0.02465766,redesign>halo-native,*
+figC/redesign_vs_halo,HaloMPNN,negative_pct,1426,1059,367,7,5.98E-78,3.59E-77,redesign>halo-native,***
+figC/redesign_vs_halo,HaloMPNN,positive_pct,1426,899,527,7,5.04E-23,1.01E-22,redesign>halo-native,***
+figC/redesign_vs_halo,HaloMPNN,large_hydrophobic_pct,1424,651,773,9,0.001335501,0.001602601,redesign<halo-native,**
+figC/redesign_vs_halo,HaloMPNN,core_large_hydrophobic_pct,1427,998,429,6,1.75E-52,5.25E-52,redesign>halo-native,***
+figC/redesign_vs_halo,HaloMPNN,hydrophobicity_score,1433,562,871,0,3.14E-16,4.72E-16,redesign<halo-native,***
+figC/redesign_vs_halo,SolubleMPNN,isoelectric_point,1433,1205,228,0,1.51E-160,3.01E-160,redesign>halo-native,***
+figC/redesign_vs_halo,SolubleMPNN,negative_pct,1429,666,763,4,0.011074202,0.011074202,redesign<halo-native,*
+figC/redesign_vs_halo,SolubleMPNN,positive_pct,1432,1311,121,1,9.18E-253,5.51E-252,redesign>halo-native,***
+figC/redesign_vs_halo,SolubleMPNN,large_hydrophobic_pct,1426,790,636,7,5.01E-05,6.01E-05,redesign>halo-native,***
+figC/redesign_vs_halo,SolubleMPNN,core_large_hydrophobic_pct,1425,1251,174,8,3.70E-201,1.11E-200,redesign>halo-native,***
+figC/redesign_vs_halo,SolubleMPNN,hydrophobicity_score,1433,497,936,0,1.97E-31,2.95E-31,redesign<halo-native,***
+figC/redesign_vs_halo,ProteinMPNN,isoelectric_point,1433,1319,114,0,2.32E-260,1.39E-259,redesign>halo-native,***
+figC/redesign_vs_halo,ProteinMPNN,negative_pct,1431,266,1165,2,3.19E-134,4.79E-134,redesign<halo-native,***
+figC/redesign_vs_halo,ProteinMPNN,positive_pct,1432,1246,186,1,9.07E-193,1.81E-192,redesign>halo-native,***
+figC/redesign_vs_halo,ProteinMPNN,large_hydrophobic_pct,1428,970,458,5,1.47E-42,1.76E-42,redesign>halo-native,***
+figC/redesign_vs_halo,ProteinMPNN,core_large_hydrophobic_pct,1424,1270,154,9,1.29E-218,3.88E-218,redesign>halo-native,***
+figC/redesign_vs_halo,ProteinMPNN,hydrophobicity_score,1433,970,463,0,1.34E-41,1.34E-41,redesign>halo-native,***
+figC/redesign_vs_halo,HyperMPNN,isoelectric_point,1433,1346,87,0,1.16E-290,3.49E-290,redesign>halo-native,***
+figC/redesign_vs_halo,HyperMPNN,negative_pct,1430,359,1071,3,2.18E-82,3.27E-82,redesign<halo-native,***
+figC/redesign_vs_halo,HyperMPNN,positive_pct,1432,1373,59,1,0,0,redesign>halo-native,***
+figC/redesign_vs_halo,HyperMPNN,large_hydrophobic_pct,1421,956,465,12,2.14E-39,2.57E-39,redesign>halo-native,***
+figC/redesign_vs_halo,HyperMPNN,core_large_hydrophobic_pct,1425,1250,175,8,2.65E-200,5.30E-200,redesign>halo-native,***
+figC/redesign_vs_halo,HyperMPNN,hydrophobicity_score,1433,483,950,0,1.98E-35,1.98E-35,redesign<halo-native,***
