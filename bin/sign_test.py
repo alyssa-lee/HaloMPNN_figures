@@ -4,7 +4,7 @@
 For each metric file (paired ``value1``/``value2`` columns) this counts how many
 pairs increase vs decrease from value1 to value2, drops ties, and runs a
 two-sided binomial test against p = 0.5 (the sign test).  Reports the natural
-homolog comparison and every figC redesign set, applies a Benjamini-Hochberg
+homolog comparison and every fig3 redesign set, applies a Benjamini-Hochberg
 FDR correction *within each set* (the metrics of one comparison are one family),
 and writes the full table to CSV and a plain-text report.  It also writes a
 separate CSV of the mean and standard deviation of each set of values.
@@ -22,7 +22,7 @@ METRICS = ["isoelectric_point", "negative_pct", "positive_pct",
 
 def build_jobs():
     """(comparison, group, dir, name1, name2) for every set, in report order."""
-    jobs = [("non-halophile vs halophile homologs", "", "figB/data",
+    jobs = [("non-halophile vs halophile homologs", "", "fig2/data",
              "non-halophile", "halophile")]
     for s in ("nonhalo", "halo"):
         comparison = ("redesign of non-halophilic protein vs native"
@@ -30,7 +30,7 @@ def build_jobs():
                       "redesign of non-halophilic protein vs native halophilic homolog")
         n1 = "native" if s == "nonhalo" else "halophilic native"
         for name in ("HaloMPNN", "SolubleMPNN", "ProteinMPNN", "HyperMPNN"):
-            jobs.append((comparison, name, f"figC/redesign_vs_{s}/{name}",
+            jobs.append((comparison, name, f"fig3/redesign_vs_{s}/{name}",
                          n1, "redesign"))
     return jobs
 

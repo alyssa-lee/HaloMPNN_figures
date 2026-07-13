@@ -6,4 +6,4 @@ METRICS="$(dirname "$0")/bin"
 # comparison (non-halophile vs halophile; redesign vs non-halophile native;
 # redesign vs halophilic native) and one column per metric, y-axis centred on
 # zero with limits shared down each metric column.
-python3 $METRICS/delta_boxplots.py figD/delta_boxplots.png
+python3 $METRICS/delta_boxplots.py fig4/delta_boxplots.png

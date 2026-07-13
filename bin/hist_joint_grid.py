@@ -123,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limits-from", nargs="+", default=None, metavar="DIR",
                         help="widen each metric's shared x/y range to also cover "
                              "the metric_<key>.csv files in these other set "
-                             "directories (e.g. fig2/Paul2008), so the panels "
+                             "directories (e.g. figA2/Paul2008), so the panels "
                              "line up with those figures; the range never "
                              "shrinks below this set's own data")
     parser.add_argument("--title", default=None,
@@ -147,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="use the native/redesign teal/yellow-green viridis "
                              "pair instead of the default purple/green")
     parser.add_argument("--nonhalo-colors", action="store_true",
-                        help="native = figB non-halophile viridis purple, "
+                        help="native = fig2 non-halophile viridis purple, "
                              "redesign = colorblind-safe sky blue")
     parser.add_argument("--overlay-dir", default=None, metavar="DIR",
                         help="draw a dashed histogram outline of this set's "

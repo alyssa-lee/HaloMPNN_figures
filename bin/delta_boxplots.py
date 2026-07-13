@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""figD: boxplots of per-pair deltas (value2 - value1) by comparison.
+"""fig4: boxplots of per-pair deltas (value2 - value1) by comparison.
 
 One row per metric, one column per comparison:
 
-* col 1 -- non-halophile vs halophile natural homologs (figB), a single box;
-* col 2 -- redesign vs non-halophile native (figC/redesign_vs_nonhalo), four
+* col 1 -- non-halophile vs halophile natural homologs (fig2), a single box;
+* col 2 -- redesign vs non-halophile native (fig3/redesign_vs_nonhalo), four
   boxes: HaloMPNN, SolubleMPNN, ProteinMPNN, HyperMPNN;
-* col 3 -- redesign vs halophilic native (figC/redesign_vs_halo), same four.
+* col 3 -- redesign vs halophilic native (fig3/redesign_vs_halo), same four.
 
 Each panel's y-axis is centred on zero, and the y-limits are shared along every
 metric row (one shared y-axis per row) so boxes are comparable across the three
@@ -45,11 +45,11 @@ NATURAL_COLOR = "#7A7A7A"
 # (column label, list of (box label, color, directory)).
 COMPARISONS = [
     ("halophile\nvs non-halophile",
-     [("halophile", NATURAL_COLOR, "figB/data")]),
+     [("halophile", NATURAL_COLOR, "fig2/data")]),
     ("redesign vs\nnon-halophile native",
-     [(t, TOOL_COLORS[t], f"figC/redesign_vs_nonhalo/{t}") for t in TOOLS]),
+     [(t, TOOL_COLORS[t], f"fig3/redesign_vs_nonhalo/{t}") for t in TOOLS]),
     ("redesign vs\nhalophilic native",
-     [(t, TOOL_COLORS[t], f"figC/redesign_vs_halo/{t}") for t in TOOLS]),
+     [(t, TOOL_COLORS[t], f"fig3/redesign_vs_halo/{t}") for t in TOOLS]),
 ]
 
 
@@ -67,7 +67,7 @@ def wrap(text: str, width: int = 16) -> str:
 
 
 def main(argv=None) -> int:
-    out = argv[0] if argv else "figD/delta_boxplots.png"
+    out = argv[0] if argv else "fig4/delta_boxplots.png"
 
     # Per-metric symmetric y-limit from the full delta range of every box.
     ylim = {}

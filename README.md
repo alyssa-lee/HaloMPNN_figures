@@ -1,3 +1,3 @@
 # Main figures to use for the paper:
-- figB/ (nonhalophile vs halophile homologs)
-- figC/hist_joint_grid_redesign_vs_halo_HaloMPNN.png (nonhalophile homolog redesigns)
+- fig2/ (nonhalophile vs halophile homologs)
+- fig3/hist_joint_grid_redesign_vs_halo_HaloMPNN.png (nonhalophile homolog redesigns)
