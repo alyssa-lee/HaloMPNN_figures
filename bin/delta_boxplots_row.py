@@ -41,7 +41,7 @@ TOOL_COLORS = {"HaloMPNN": "#0072B2", "SolubleMPNN": "#E69F00",
 NATURAL_COLOR = "#7A7A7A"
 
 # The five boxes per subplot: (label, color, directory).
-BOXES = [("halophile vs non-halophile", NATURAL_COLOR, "fig2/data")]
+BOXES = [("halophile vs.\nnon-halophile", NATURAL_COLOR, "fig2/data")]
 BOXES += [(t, TOOL_COLORS[t], f"fig3/redesign_vs_nonhalo/{t}") for t in TOOLS]
 
 
@@ -55,7 +55,15 @@ def deltas(d: str, metric: str) -> np.ndarray:
 
 
 def wrap(text: str, width: int = 16) -> str:
-    return "\n".join(textwrap.fill(text, width=width).split("\n"))
+    lines = textwrap.fill(text, width=width).split("\n")
+    # Never leave a trailing "%" stranded on its own line.
+    merged: list[str] = []
+    for ln in lines:
+        if merged and ln.strip() == "%":
+            merged[-1] = merged[-1] + " " + ln.strip()
+        else:
+            merged.append(ln)
+    return "\n".join(merged)
 
 
 def main(argv=None) -> int:
@@ -65,7 +73,7 @@ def main(argv=None) -> int:
     with plt.rc_context(km._kde_plot_style()):
         fig, axes = plt.subplots(
             1, len(METRICS), squeeze=False,
-            figsize=(4.4 * len(METRICS), 5.0), constrained_layout=True)
+            figsize=(4.4 * len(METRICS), 6.8), constrained_layout=True)
 
         for j, m in enumerate(METRICS):
             ax = axes[0][j]
@@ -92,14 +100,14 @@ def main(argv=None) -> int:
             ax.yaxis.set_major_locator(MaxNLocator(nbins=12, symmetric=True))
             ax.set_xticks(list(positions))
             ax.set_xticklabels([lbl for lbl, _, _ in BOXES], rotation=45,
-                               ha="right", fontsize=10)
-            ax.tick_params(labelsize=11)
-            ax.set_title("Δ " + wrap(METRIC_LABELS[m]), fontsize=13,
+                               ha="right", fontsize=14)
+            ax.tick_params(labelsize=15)
+            ax.set_title("Δ " + wrap(METRIC_LABELS[m]), fontsize=18,
                          fontweight="bold")
-            ax.set_ylabel("Δ " + METRIC_LABELS[m], fontsize=11)
+            ax.set_ylabel("Δ " + METRIC_LABELS[m], fontsize=15)
 
         os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-        fig.savefig(out, dpi=200)
+        fig.savefig(out, dpi=200, bbox_inches="tight", pad_inches=0.2)
         plt.close(fig)
     print(f"# 1 row x {len(METRICS)} metrics -> {out}")
     return 0
