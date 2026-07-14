@@ -2,7 +2,7 @@
 # conda activate /projects/f_sdk94_1/conda/envs/biopython
 METRICS="$(dirname "$0")/bin"
 
-# Figure B: same as Figure 2 (halophile vs. non-halophile homologs), but the
+# Figure 2: same as Figure A2 (halophile vs. non-halophile homologs), but the
 # pairs are filtered to those also present in the HaloMPNN nonhalo redesign set
 # (fig3/redesign_vs_nonhalo/HaloMPNN), in that set's row order.
 
@@ -10,9 +10,7 @@ METRICS="$(dirname "$0")/bin"
 python3 $METRICS/filter_pairs.py figA2/Paul2008 \
   fig3/redesign_vs_nonhalo/HaloMPNN/metric_isoelectric_point.csv fig2/data
 
-# Shared axis ranges: union of figA2 and every fig3 set so all hist_joint_grids
-# line up on identical x/y limits.  Keep this list in sync with figureA2.sh,
-# figure3.sh, and figure3_2.sh.
+# Shared axis ranges so all hist_joint_grids line up on identical x/y limits
 LIMITS="figA2/Paul2008 \
   fig3/redesign_vs_nonhalo/HaloMPNN fig3/redesign_vs_nonhalo/SolubleMPNN fig3/redesign_vs_nonhalo/ProteinMPNN fig3/redesign_vs_nonhalo/HyperMPNN \
   fig3/redesign_vs_halo/HaloMPNN fig3/redesign_vs_halo/SolubleMPNN fig3/redesign_vs_halo/ProteinMPNN fig3/redesign_vs_halo/HyperMPNN"
