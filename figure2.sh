@@ -18,11 +18,11 @@ LIMITS="figA2/Paul2008 \
 # Combined single figure: histograms (top row) over joint scatters (bottom row)
 # pI, surf neg%, surf pos%, surf large hydrophobic%, surf hydrophobicity
 python3 $METRICS/hist_joint_grid.py fig2/data --name1 "non-halophile" --name2 halophile --bins "30" --hist-ymax 600 --highlight-groups \
-  --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct hydrophobicity_score --limits-from $LIMITS \
+  --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct core_large_hydrophobic_pct --limits-from $LIMITS \
   -o "fig2/hist_joint_grid_Paul2008_homologs.png" --title "halophile vs. non-halophile homologs"
 
 # Combined single figure: histograms (top row) over joint scatters (bottom row)
 # pI, surf neg%, surf pos%, surf large hydrophobic%, surf hydrophobicity with core
 python3 $METRICS/hist_joint_grid.py fig2/data --name1 "non-halophile" --name2 halophile --bins "30" --hist-ymax 600 --highlight-groups \
-  --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct core_large_hydrophobic_pct hydrophobicity_score --limits-from $LIMITS \
+  --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct core_large_hydrophobic_pct --limits-from $LIMITS \
   -o "fig2/hist_joint_grid_Paul2008_homologs_with_core.png" --title "halophile vs. non-halophile homologs"

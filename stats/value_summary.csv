@@ -7,6 +7,8 @@ non-halophile vs halophile homologs,,positive_pct,non-halophile,1433,19.50891402
 non-halophile vs halophile homologs,,positive_pct,halophile,1433,13.800393928820657,13.4615,4.705038148588893
 non-halophile vs halophile homologs,,large_hydrophobic_pct,non-halophile,1433,12.239923866015353,10.6796,6.380117501765109
 non-halophile vs halophile homologs,,large_hydrophobic_pct,halophile,1433,8.50964919748779,7.0352,5.740211725767193
+non-halophile vs halophile homologs,,core_large_hydrophobic_pct,non-halophile,1433,31.175163991625954,30.6452,5.403242481419665
+non-halophile vs halophile homologs,,core_large_hydrophobic_pct,halophile,1433,26.624777669225402,25.6983,5.684455651808543
 non-halophile vs halophile homologs,,hydrophobicity_score,non-halophile,1433,-1.2924900209351013,-1.4212,0.5830294399669933
 non-halophile vs halophile homologs,,hydrophobicity_score,halophile,1433,-1.5084840893230982,-1.6437,0.6134622657787381
 redesign of non-halophilic protein vs native,HaloMPNN,isoelectric_point,native,1433,6.245233845080251,5.7084,1.3545995605054608

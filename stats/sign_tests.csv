@@ -1,9 +1,10 @@
 comparison,group,metric,n,pos,neg,ties,p_value,q_value,direction,sig,level
-non-halophile vs halophile homologs,,isoelectric_point,1433,66,1367,0,7.288912e-317,3.64445597e-316,halophile<non-halophile,***,p<0.001
-non-halophile vs halophile homologs,,negative_pct,1433,1353,80,0,4.1737968377972605e-299,1.043449209449315e-298,halophile>non-halophile,***,p<0.001
-non-halophile vs halophile homologs,,positive_pct,1431,142,1289,2,1.2713478154430074e-231,2.1189130257383457e-231,halophile<non-halophile,***,p<0.001
-non-halophile vs halophile homologs,,large_hydrophobic_pct,1431,156,1275,2,1.5144286916157373e-218,1.8930358645196716e-218,halophile<non-halophile,***,p<0.001
-non-halophile vs halophile homologs,,hydrophobicity_score,1433,321,1112,0,3.30591687682833e-102,3.3059168768283303e-102,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,isoelectric_point,1433,66,1367,0,7.288912e-317,4.37334716e-316,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,negative_pct,1433,1353,80,0,4.1737968377972605e-299,1.2521390513391781e-298,halophile>non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,positive_pct,1431,142,1289,2,1.2713478154430074e-231,2.5426956308860148e-231,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,large_hydrophobic_pct,1431,156,1275,2,1.5144286916157373e-218,2.271643037423606e-218,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,core_large_hydrophobic_pct,1426,164,1262,7,4.126065349788649e-210,4.951278419746379e-210,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,hydrophobicity_score,1433,321,1112,0,3.30591687682833e-102,3.30591687682833e-102,halophile<non-halophile,***,p<0.001
 redesign of non-halophilic protein vs native,HaloMPNN,isoelectric_point,1433,25,1408,0,0.0,0.0,redesign<native,***,p<0.001
 redesign of non-halophilic protein vs native,HaloMPNN,negative_pct,1431,1430,1,2,0.0,0.0,redesign>native,***,p<0.001
 redesign of non-halophilic protein vs native,HaloMPNN,positive_pct,1362,182,1180,71,2.9379711320428268e-179,2.9379711320428268e-179,redesign<native,***,p<0.001

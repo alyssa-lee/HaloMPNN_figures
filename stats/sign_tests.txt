@@ -2,10 +2,11 @@ Paired sign test (two-sided binomial on sign of value2-value1, ties dropped); q 
 
 === non-halophile vs halophile homologs  (non-halophile vs halophile) ===
 metric                           n      +      -  ties      p-value        q(BH)  sig     level   dir
-isoelectric_point             1433     66   1367     0   7.289e-317   3.644e-316  ***   p<0.001   halophile<non-halophile
-negative_pct                  1433   1353     80     0   4.174e-299   1.043e-298  ***   p<0.001   halophile>non-halophile
-positive_pct                  1431    142   1289     2   1.271e-231   2.119e-231  ***   p<0.001   halophile<non-halophile
-large_hydrophobic_pct         1431    156   1275     2   1.514e-218   1.893e-218  ***   p<0.001   halophile<non-halophile
+isoelectric_point             1433     66   1367     0   7.289e-317   4.373e-316  ***   p<0.001   halophile<non-halophile
+negative_pct                  1433   1353     80     0   4.174e-299   1.252e-298  ***   p<0.001   halophile>non-halophile
+positive_pct                  1431    142   1289     2   1.271e-231   2.543e-231  ***   p<0.001   halophile<non-halophile
+large_hydrophobic_pct         1431    156   1275     2   1.514e-218   2.272e-218  ***   p<0.001   halophile<non-halophile
+core_large_hydrophobic_pct    1426    164   1262     7   4.126e-210   4.951e-210  ***   p<0.001   halophile<non-halophile
 hydrophobicity_score          1433    321   1112     0   3.306e-102   3.306e-102  ***   p<0.001   halophile<non-halophile
 
 === redesign of non-halophilic protein vs native  [HaloMPNN]  (native vs redesign) ===

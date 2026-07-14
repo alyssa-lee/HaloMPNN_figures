@@ -14,5 +14,5 @@ LIMITS="figA2/Paul2008 \
 
 python3 $METRICS/hist_joint_grid.py fig3/redesign_vs_nonhalo/HaloMPNN --name1 native --name2 redesign --highlight-groups --nonhalo-colors --bins "30" --hist-ymax 600 \
   --overlay-dir fig3/redesign_vs_halo/HaloMPNN --overlay-col 1 --overlay-name "halophile native" \
-  --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct core_large_hydrophobic_pct hydrophobicity_score --limits-from $LIMITS \
+  --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct core_large_hydrophobic_pct --limits-from $LIMITS \
   -o "fig3/hist_joint_grid_with_overlay_HaloMPNN.png" --title "HaloMPNN redesign vs non-halophile native"

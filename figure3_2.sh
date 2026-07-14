@@ -33,5 +33,5 @@ LIMITS="figA2/Paul2008 \
 names=(ProteinMPNN SolubleMPNN HaloMPNN HyperMPNN)
 for name in "${names[@]}"; do
   python3 $METRICS/hist_joint_grid.py fig3/redesign_vs_halo/${name} --name1 native --name2 redesign --highlight-groups --alt-colors --bins "30" --hist-ymax 600 \
-    --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct hydrophobicity_score --limits-from $LIMITS -o "fig3/hist_joint_grid_redesign_vs_halo_${name}.png" --title "${name} redesign of non-halophile protein vs. native halophilic homolog"
+    --metrics isoelectric_point negative_pct positive_pct large_hydrophobic_pct core_large_hydrophobic_pct --limits-from $LIMITS -o "fig3/hist_joint_grid_redesign_vs_halo_${name}.png" --title "${name} redesign of non-halophile protein vs. native halophilic homolog"
 done
