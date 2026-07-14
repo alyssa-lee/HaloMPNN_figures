@@ -55,8 +55,8 @@ bash combine_csvs.sh figA2/data/Paul2008_all_core_large_hydrophobic_pct.csv figA
 
 cp figA2/data/Paul2008_all_core_large_hydrophobic_pct.csv figA2/Paul2008/metric_core_large_hydrophobic_pct.csv
 
-# . /home/all239/conda_init.sh
-# conda activate /projects/f_sdk94_1/conda/envs/biopython
+. /home/all239/conda_init.sh
+conda activate /projects/f_sdk94_1/conda/envs/biopython
 METRICS="$(dirname "$0")/bin"
 
 python3 $METRICS/filter_pairs.py figA2/Paul2008 \

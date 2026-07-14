@@ -26,9 +26,12 @@ OUTLIER_CUTOFF = 100.0
 TOOLS = ["HaloMPNN", "SolubleMPNN", "ProteinMPNN", "HyperMPNN"]
 TOOL_COLORS = {"HaloMPNN": "#0072B2", "SolubleMPNN": "#E69F00",
                "ProteinMPNN": "#009E73", "HyperMPNN": "#D55E00"}
+NATURAL_COLOR = "#7A7A7A"
 
-# The four boxes: (label, color, directory).
-BOXES = [(t, TOOL_COLORS[t], f"fig3/redesign_vs_nonhalo/{t}") for t in TOOLS]
+# The five boxes per subplot: (label, color, directory).
+BOXES = [("halophile vs.\nnon-halophile", NATURAL_COLOR, "fig2/data")]
+BOXES += [(t, TOOL_COLORS[t], f"fig3/redesign_vs_nonhalo/{t}") for t in TOOLS]
+
 
 
 def deltas(d: str, metric: str) -> np.ndarray:
