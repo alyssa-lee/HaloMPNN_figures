@@ -249,12 +249,13 @@ def main(argv: list[str] | None = None) -> int:
                         color=hist_colors[idx], edgecolor="white", linewidth=0.4)
                     if len(heights):
                         hist_ymax = max(hist_ymax, float(np.max(heights)))
-                # Dashed step outline of the overlay set on the same bin edges.
+                # Solid step outline of the overlay set on the same bin edges,
+                # drawn in the fig2 "halophile" viridis color.
                 if overlay_vals is not None and overlay_vals.size:
                     heights, _, _ = ax_hist.hist(
                         overlay_vals, bins=edges, density=args.density,
-                        histtype="step", linestyle=":", linewidth=1.5,
-                        color="0.25")
+                        histtype="step", linestyle="-", linewidth=1.5,
+                        color=km.group_colors(2)[1])
                     if len(heights):
                         hist_ymax = max(hist_ymax, float(np.max(heights)))
                 hist_axes.append(ax_hist)
@@ -302,15 +303,15 @@ def main(argv: list[str] | None = None) -> int:
                 for ax in hist_axes:
                     ax.set_ylim(0, hist_ymax * 1.05)
 
-        # Top legend: histogram groups (plus the dashed overlay, if any).
+        # Top legend: histogram groups (plus the solid overlay outline, if any).
         hist_handles = [
             Patch(facecolor=hist_colors[0], alpha=0.5, label=args.name1),
             Patch(facecolor=hist_colors[1], alpha=0.5, label=args.name2),
         ]
         if args.overlay_dir:
             hist_handles.append(
-                Line2D([0], [0], linestyle=":", color="0.25", linewidth=1.5,
-                       label=args.overlay_name))
+                Line2D([0], [0], linestyle="-", color=km.group_colors(2)[1],
+                       linewidth=1.5, label=args.overlay_name))
         hist_legend = fig.legend(handles=hist_handles, loc="outside upper center",
                                  ncol=len(hist_handles), frameon=False,
                                  fontsize=FONTSIZE, title=args.title or None)
