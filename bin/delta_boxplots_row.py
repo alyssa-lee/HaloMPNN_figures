@@ -27,13 +27,13 @@ import numpy as np
 import kde_metrics as km
 
 METRICS = ["isoelectric_point", "negative_pct", "positive_pct",
-           "large_hydrophobic_pct", "hydrophobicity_score"]
+           "large_hydrophobic_pct", "core_large_hydrophobic_pct"]
 METRIC_LABELS = {
     "isoelectric_point": "pI",
     "negative_pct": "surface negative %",
     "positive_pct": "surface positive %",
     "large_hydrophobic_pct": "surface large hydrophobic %",
-    "hydrophobicity_score": "surface hydrophobicity",
+    "core_large_hydrophobic_pct": "core large hydrophobic %",
 }
 TOOLS = ["HaloMPNN", "SolubleMPNN", "ProteinMPNN", "HyperMPNN"]
 TOOL_COLORS = {"HaloMPNN": "#0072B2", "SolubleMPNN": "#E69F00",
@@ -44,6 +44,8 @@ NATURAL_COLOR = "#7A7A7A"
 BOXES = [("halophile vs.\nnon-halophile", NATURAL_COLOR, "fig2/data")]
 BOXES += [(t, TOOL_COLORS[t], f"fig3/redesign_vs_nonhalo/{t}") for t in TOOLS]
 
+# Drop degenerate ±100-point deltas (0%<->100% jumps) that dwarf the axis.
+OUTLIER_CUTOFF = 100.0
 
 def deltas(d: str, metric: str) -> np.ndarray:
     p = os.path.join(d, f"metric_{metric}.csv")
@@ -51,6 +53,11 @@ def deltas(d: str, metric: str) -> np.ndarray:
         return np.array([])
     with open(p) as f:
         r = csv.reader(f); next(r)
+
+        if metric == "core_large_hydrophobic_pct":
+            vals = np.array([float(x[3]) - float(x[2]) for x in r])
+            return vals[np.abs(vals) < OUTLIER_CUTOFF]
+
         return np.array([float(x[3]) - float(x[2]) for x in r])
 
 
@@ -79,8 +86,12 @@ def main(argv=None) -> int:
             ax = axes[0][j]
             data = [deltas(d, m) for _, _, d in BOXES]
             positions = range(1, len(data) + 1)
-            ylim = max((float(np.max(np.abs(dl))) for dl in data if dl.size),
-                       default=1.0) * 1.05
+            # Percentage metrics share a fixed ±36 y-axis; pI stays auto-scaled.
+            if m == "isoelectric_point":
+                ylim = max((float(np.max(np.abs(dl))) for dl in data if dl.size),
+                           default=1.0) * 1.05
+            else:
+                ylim = 36.0
 
             ax.axhline(0.0, color="black", linestyle="--", linewidth=1.8,
                        zorder=1.5)
