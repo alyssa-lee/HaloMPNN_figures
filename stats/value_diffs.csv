@@ -53,3 +53,39 @@ redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,positi
 redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,large_hydrophobic_pct,redesign - halophilic native,1433,1.6353546406140946
 redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,core_large_hydrophobic_pct,redesign - halophilic native,1433,4.5012752965806015
 redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,hydrophobicity_score,redesign - halophilic native,1433,-0.13938401953942803
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,isoelectric_point,SolubleMPNN - HaloMPNN,1433,0.5765905094207948
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,negative_pct,SolubleMPNN - HaloMPNN,1433,-4.26099169574319
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,positive_pct,SolubleMPNN - HaloMPNN,1433,5.571079413817166
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,large_hydrophobic_pct,SolubleMPNN - HaloMPNN,1433,0.4832478018143753
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,core_large_hydrophobic_pct,SolubleMPNN - HaloMPNN,1433,2.62268506629448
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,hydrophobicity_score,SolubleMPNN - HaloMPNN,1433,-0.09968827634333532
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,isoelectric_point,ProteinMPNN - HaloMPNN,1433,1.1964431960921145
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,negative_pct,ProteinMPNN - HaloMPNN,1433,-10.089322609909274
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,positive_pct,ProteinMPNN - HaloMPNN,1433,4.235076552686671
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,large_hydrophobic_pct,ProteinMPNN - HaloMPNN,1433,2.0474724354501035
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,core_large_hydrophobic_pct,ProteinMPNN - HaloMPNN,1433,2.5828809490579197
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,hydrophobicity_score,ProteinMPNN - HaloMPNN,1433,0.25538450802512225
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,isoelectric_point,HyperMPNN - HaloMPNN,1433,1.4959383112351707
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,negative_pct,HyperMPNN - HaloMPNN,1433,-8.428074947662246
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,positive_pct,HyperMPNN - HaloMPNN,1433,8.04924256803908
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,large_hydrophobic_pct,HyperMPNN - HaloMPNN,1433,1.9204702721563152
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,core_large_hydrophobic_pct,HyperMPNN - HaloMPNN,1433,2.2997748778785727
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,hydrophobicity_score,HyperMPNN - HaloMPNN,1433,-0.043802930914166094
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,isoelectric_point,ProteinMPNN - SolubleMPNN,1433,0.6198526866713197
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,negative_pct,ProteinMPNN - SolubleMPNN,1433,-5.828330914166084
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,positive_pct,ProteinMPNN - SolubleMPNN,1433,-1.3360028611304955
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,large_hydrophobic_pct,ProteinMPNN - SolubleMPNN,1433,1.5642246336357282
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,core_large_hydrophobic_pct,ProteinMPNN - SolubleMPNN,1433,-0.03980411723656019
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,hydrophobicity_score,ProteinMPNN - SolubleMPNN,1433,0.3550727843684576
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,isoelectric_point,HyperMPNN - SolubleMPNN,1433,0.9193478018143759
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,negative_pct,HyperMPNN - SolubleMPNN,1433,-4.167083251919056
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,positive_pct,HyperMPNN - SolubleMPNN,1433,2.478163154221914
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,large_hydrophobic_pct,HyperMPNN - SolubleMPNN,1433,1.4372224703419398
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,core_large_hydrophobic_pct,HyperMPNN - SolubleMPNN,1433,-0.32291018841590713
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,hydrophobicity_score,HyperMPNN - SolubleMPNN,1433,0.05588534542916923
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,isoelectric_point,HyperMPNN - ProteinMPNN,1433,0.29949511514305627
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,negative_pct,HyperMPNN - ProteinMPNN,1433,1.6612476622470282
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,positive_pct,HyperMPNN - ProteinMPNN,1433,3.8141660153524093
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,large_hydrophobic_pct,HyperMPNN - ProteinMPNN,1433,-0.12700216329378833
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,core_large_hydrophobic_pct,HyperMPNN - ProteinMPNN,1433,-0.28310607117934694
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,hydrophobicity_score,HyperMPNN - ProteinMPNN,1433,-0.29918743893928834

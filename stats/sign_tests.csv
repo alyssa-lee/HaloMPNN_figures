@@ -1,55 +1,91 @@
 comparison,group,metric,n,pos,neg,ties,p_value,q_value,direction,sig,level
-non-halophile vs halophile homologs,,isoelectric_point,1433,66,1367,0,7.288912e-317,4.37334716e-316,halophile<non-halophile,***,p<0.001
-non-halophile vs halophile homologs,,negative_pct,1433,1353,80,0,4.1737968377972605e-299,1.2521390513391781e-298,halophile>non-halophile,***,p<0.001
-non-halophile vs halophile homologs,,positive_pct,1431,142,1289,2,1.2713478154430074e-231,2.5426956308860148e-231,halophile<non-halophile,***,p<0.001
-non-halophile vs halophile homologs,,large_hydrophobic_pct,1431,156,1275,2,1.5144286916157373e-218,2.271643037423606e-218,halophile<non-halophile,***,p<0.001
-non-halophile vs halophile homologs,,core_large_hydrophobic_pct,1426,164,1262,7,4.126065349788649e-210,4.951278419746379e-210,halophile<non-halophile,***,p<0.001
-non-halophile vs halophile homologs,,hydrophobicity_score,1433,321,1112,0,3.30591687682833e-102,3.30591687682833e-102,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,isoelectric_point,1433,66,1367,0,7.288912e-317,7.28891194e-316,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,negative_pct,1433,1353,80,0,4.1737968377972605e-299,3.130347628347946e-298,halophile>non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,positive_pct,1431,142,1289,2,1.2713478154430074e-231,4.7675543079112773e-231,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,large_hydrophobic_pct,1431,156,1275,2,1.5144286916157373e-218,5.048095638719124e-218,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,core_large_hydrophobic_pct,1426,164,1262,7,4.126065349788649e-210,1.2378196049365947e-209,halophile<non-halophile,***,p<0.001
+non-halophile vs halophile homologs,,hydrophobicity_score,1433,321,1112,0,3.30591687682833e-102,5.50986146138055e-102,halophile<non-halophile,***,p<0.001
 redesign of non-halophilic protein vs native,HaloMPNN,isoelectric_point,1433,25,1408,0,0.0,0.0,redesign<native,***,p<0.001
 redesign of non-halophilic protein vs native,HaloMPNN,negative_pct,1431,1430,1,2,0.0,0.0,redesign>native,***,p<0.001
-redesign of non-halophilic protein vs native,HaloMPNN,positive_pct,1362,182,1180,71,2.9379711320428268e-179,2.9379711320428268e-179,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native,HaloMPNN,large_hydrophobic_pct,1385,62,1323,48,1.162381706095788e-308,2.3247634121915763e-308,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native,HaloMPNN,core_large_hydrophobic_pct,1318,145,1173,115,3.2325542109226145e-200,3.8790650531071377e-200,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native,HaloMPNN,hydrophobicity_score,1432,168,1264,1,4.499530627200415e-208,6.7492959408006235e-208,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native,SolubleMPNN,isoelectric_point,1433,169,1264,0,1.9093792350160175e-207,2.8640688525240263e-207,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,HaloMPNN,positive_pct,1362,182,1180,71,2.9379711320428268e-179,6.958352681154064e-179,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,HaloMPNN,large_hydrophobic_pct,1385,62,1323,48,1.162381706095788e-308,1.0461435354862094e-307,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,HaloMPNN,core_large_hydrophobic_pct,1318,145,1173,115,3.2325542109226145e-200,8.312282256658151e-200,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,HaloMPNN,hydrophobicity_score,1432,168,1264,1,4.499530627200415e-208,1.3063153433807658e-207,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,SolubleMPNN,isoelectric_point,1433,169,1264,0,1.9093792350160175e-207,5.370129098482549e-207,redesign<native,***,p<0.001
 redesign of non-halophilic protein vs native,SolubleMPNN,negative_pct,1413,1383,30,20,0.0,0.0,redesign>native,***,p<0.001
-redesign of non-halophilic protein vs native,SolubleMPNN,positive_pct,1315,801,514,118,2.4142903075787906e-15,2.897148369094549e-15,redesign>native,***,p<0.001
-redesign of non-halophilic protein vs native,SolubleMPNN,large_hydrophobic_pct,1332,113,1219,101,9.285149301553565e-235,2.78554479046607e-234,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native,SolubleMPNN,core_large_hydrophobic_pct,1242,669,573,191,0.007001321586158936,0.007001321586158936,redesign>native,**,p<0.01
-redesign of non-halophilic protein vs native,SolubleMPNN,hydrophobicity_score,1433,153,1280,0,8.458856270568398e-222,1.6917712541136796e-221,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native,ProteinMPNN,isoelectric_point,1433,479,954,0,1.2764996295297641e-36,2.5529992590595282e-36,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native,ProteinMPNN,negative_pct,1356,1101,255,77,2.1367211931109507e-125,1.2820327158665704e-124,redesign>native,***,p<0.001
-redesign of non-halophilic protein vs native,ProteinMPNN,positive_pct,1321,625,696,112,0.054068596206704886,0.06488231544804586,redesign<native,ns,ns
-redesign of non-halophilic protein vs native,ProteinMPNN,large_hydrophobic_pct,1320,251,1069,113,2.3247433381337867e-120,6.97423001440136e-120,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native,ProteinMPNN,core_large_hydrophobic_pct,1249,652,597,184,0.12648820385580278,0.12648820385580278,redesign>native,ns,ns
-redesign of non-halophilic protein vs native,ProteinMPNN,hydrophobicity_score,1429,629,800,4,6.726308378890885e-06,1.0089462568336327e-05,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,SolubleMPNN,positive_pct,1315,801,514,118,2.4142903075787906e-15,2.9362990227309617e-15,redesign>native,***,p<0.001
+redesign of non-halophilic protein vs native,SolubleMPNN,large_hydrophobic_pct,1332,113,1219,101,9.285149301553565e-235,3.633319291912265e-234,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,SolubleMPNN,core_large_hydrophobic_pct,1242,669,573,191,0.007001321586158936,0.007591794491015714,redesign>native,**,p<0.01
+redesign of non-halophilic protein vs native,SolubleMPNN,hydrophobicity_score,1433,153,1280,0,8.458856270568398e-222,3.045188257404623e-221,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,ProteinMPNN,isoelectric_point,1433,479,954,0,1.2764996295297641e-36,1.7674610255027505e-36,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,ProteinMPNN,negative_pct,1356,1101,255,77,2.1367211931109507e-125,3.698171295768953e-125,redesign>native,***,p<0.001
+redesign of non-halophilic protein vs native,ProteinMPNN,positive_pct,1321,625,696,112,0.054068596206704886,0.05593303055866023,redesign<native,ns,ns
+redesign of non-halophilic protein vs native,ProteinMPNN,large_hydrophobic_pct,1320,251,1069,113,2.3247433381337867e-120,3.94767736664228e-120,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,ProteinMPNN,core_large_hydrophobic_pct,1249,652,597,184,0.12648820385580278,0.12790941962946348,redesign>native,ns,ns
+redesign of non-halophilic protein vs native,ProteinMPNN,hydrophobicity_score,1429,629,800,4,6.726308378890885e-06,7.761125052566405e-06,redesign<native,***,p<0.001
 redesign of non-halophilic protein vs native,HyperMPNN,isoelectric_point,1433,728,705,0,0.5611442395688927,0.5611442395688927,redesign>native,ns,ns
-redesign of non-halophilic protein vs native,HyperMPNN,negative_pct,1371,1279,92,62,5.989872132130976e-268,3.5939232792785854e-267,redesign>native,***,p<0.001
-redesign of non-halophilic protein vs native,HyperMPNN,positive_pct,1357,1168,189,76,1.824732569755088e-172,3.649465139510176e-172,redesign>native,***,p<0.001
-redesign of non-halophilic protein vs native,HyperMPNN,large_hydrophobic_pct,1299,203,1096,134,2.290375738831514e-148,3.435563608247271e-148,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native,HyperMPNN,core_large_hydrophobic_pct,1232,585,647,201,0.08218678409361628,0.09862414091233954,redesign<native,ns,ns
-redesign of non-halophilic protein vs native,HyperMPNN,hydrophobicity_score,1433,164,1269,0,7.555915435343997e-212,2.2667746306031992e-211,redesign<native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,isoelectric_point,1432,759,673,1,0.024657659783448707,0.024657659783448707,redesign>halophilic native,*,p<0.05
-redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,negative_pct,1426,1059,367,7,5.979201372709976e-78,3.587520823625986e-77,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,positive_pct,1426,899,527,7,5.042408304419472e-23,1.0084816608838943e-22,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,large_hydrophobic_pct,1424,651,773,9,0.0013355011938363402,0.0016026014326036083,redesign<halophilic native,**,p<0.01
-redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,core_large_hydrophobic_pct,1427,998,429,6,1.7494071555593003e-52,5.248221466677901e-52,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,hydrophobicity_score,1433,562,871,0,3.1435753096106233e-16,4.715362964415935e-16,redesign<halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,isoelectric_point,1433,1205,228,0,1.5052027278518465e-160,3.010405455703693e-160,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,negative_pct,1429,666,763,4,0.01107420249874365,0.01107420249874365,redesign<halophilic native,*,p<0.05
-redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,positive_pct,1432,1311,121,1,9.176713397014134e-253,5.50602803820848e-252,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,large_hydrophobic_pct,1426,790,636,7,5.0067229395761996e-05,6.00806752749144e-05,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,core_large_hydrophobic_pct,1425,1251,174,8,3.7035541363711414e-201,1.1110662409113425e-200,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,hydrophobicity_score,1433,497,936,0,1.9690750740915457e-31,2.953612611137319e-31,redesign<halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,isoelectric_point,1433,1319,114,0,2.3180730074563238e-260,1.3908438044737942e-259,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,negative_pct,1431,266,1165,2,3.1949918988113566e-134,4.792487848217035e-134,redesign<halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,positive_pct,1432,1246,186,1,9.074573618947004e-193,1.8149147237894008e-192,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,large_hydrophobic_pct,1428,970,458,5,1.47053594704164e-42,1.7646431364499678e-42,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,core_large_hydrophobic_pct,1424,1270,154,9,1.2924731832602602e-218,3.8774195497807806e-218,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,hydrophobicity_score,1433,970,463,0,1.3373483555859106e-41,1.3373483555859106e-41,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,isoelectric_point,1433,1346,87,0,1.1649750566607896e-290,3.494925169982369e-290,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,negative_pct,1430,359,1071,3,2.177536185630012e-82,3.2663042784450176e-82,redesign<halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native,HyperMPNN,negative_pct,1371,1279,92,62,5.989872132130976e-268,2.994936066065488e-267,redesign>native,***,p<0.001
+redesign of non-halophilic protein vs native,HyperMPNN,positive_pct,1357,1168,189,76,1.824732569755088e-172,4.005510518974583e-172,redesign>native,***,p<0.001
+redesign of non-halophilic protein vs native,HyperMPNN,large_hydrophobic_pct,1299,203,1096,134,2.290375738831514e-148,4.481169923800789e-148,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native,HyperMPNN,core_large_hydrophobic_pct,1232,585,647,201,0.08218678409361628,0.08405466555028938,redesign<native,ns,ns
+redesign of non-halophilic protein vs native,HyperMPNN,hydrophobicity_score,1433,164,1269,0,7.555915435343997e-212,2.3449392730377924e-211,redesign<native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,isoelectric_point,1432,759,673,1,0.024657659783448707,0.0258045276803533,redesign>halophilic native,*,p<0.05
+redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,negative_pct,1426,1059,367,7,5.979201372709976e-78,9.440844272699961e-78,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,positive_pct,1426,899,527,7,5.042408304419472e-23,6.483096391396464e-23,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,large_hydrophobic_pct,1424,651,773,9,0.0013355011938363402,0.0014838902153737113,redesign<halophilic native,**,p<0.01
+redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,core_large_hydrophobic_pct,1427,998,429,6,1.7494071555593003e-52,2.66858718644639e-52,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,HaloMPNN,hydrophobicity_score,1433,562,871,0,3.1435753096106233e-16,3.9294691370132794e-16,redesign<halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,isoelectric_point,1433,1205,228,0,1.5052027278518465e-160,3.0788237615151407e-160,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,negative_pct,1429,666,763,4,0.01107420249874365,0.011865216962939625,redesign<halophilic native,*,p<0.05
+redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,positive_pct,1432,1311,121,1,9.176713397014134e-253,3.9328771701489145e-252,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,large_hydrophobic_pct,1426,790,636,7,5.0067229395761996e-05,5.7038615767323793e-05,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,core_large_hydrophobic_pct,1425,1251,174,8,3.7035541363711414e-201,1.0100602190103114e-200,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,SolubleMPNN,hydrophobicity_score,1433,497,936,0,1.9690750740915457e-31,2.606128774532928e-31,redesign<halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,isoelectric_point,1433,1319,114,0,2.3180730074563238e-260,1.0431328533553458e-259,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,negative_pct,1431,266,1165,2,3.1949918988113566e-134,5.750985417860443e-134,redesign<halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,positive_pct,1432,1246,186,1,9.074573618947004e-193,2.268643404736751e-192,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,large_hydrophobic_pct,1428,970,458,5,1.47053594704164e-42,2.1696432005532392e-42,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,core_large_hydrophobic_pct,1424,1270,154,9,1.2924731832602602e-218,4.4739456343624393e-218,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,ProteinMPNN,hydrophobicity_score,1433,970,463,0,1.3373483555859106e-41,1.9413121290763219e-41,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,isoelectric_point,1433,1346,87,0,1.1649750566607896e-290,7.489125364247933e-290,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,negative_pct,1430,359,1071,3,2.177536185630012e-82,3.499611726905376e-82,redesign<halophilic native,***,p<0.001
 redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,positive_pct,1432,1373,59,1,0.0,0.0,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,large_hydrophobic_pct,1421,956,465,12,2.1434382205722186e-39,2.5721258646866626e-39,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,core_large_hydrophobic_pct,1425,1250,175,8,2.650309966387543e-200,5.300619932775086e-200,redesign>halophilic native,***,p<0.001
-redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,hydrophobicity_score,1433,483,950,0,1.979582445938082e-35,1.979582445938082e-35,redesign<halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,large_hydrophobic_pct,1421,956,465,12,2.1434382205722186e-39,3.062054600817455e-39,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,core_large_hydrophobic_pct,1425,1250,175,8,2.650309966387543e-200,7.015526381614084e-200,redesign>halophilic native,***,p<0.001
+redesign of non-halophilic protein vs native halophilic homolog,HyperMPNN,hydrophobicity_score,1433,483,950,0,1.979582445938082e-35,2.699430608097385e-35,redesign<halophilic native,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,isoelectric_point,1433,1338,95,0,2.525265508937247e-281,1.515159305362348e-280,SolubleMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,negative_pct,1377,248,1129,56,2.1546603452060303e-134,3.957539409562096e-134,SolubleMPNN<HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,positive_pct,1394,1319,75,39,1.719211928300373e-294,1.190223642669489e-293,SolubleMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,large_hydrophobic_pct,1240,901,339,193,3.397015569649818e-59,5.271231056353166e-59,SolubleMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,core_large_hydrophobic_pct,1335,1251,84,98,2.0782787985103877e-267,9.84447851925973e-267,SolubleMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs SolubleMPNN,hydrophobicity_score,1431,620,811,2,4.910127361459727e-07,5.739109903004876e-07,SolubleMPNN<HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,isoelectric_point,1432,1406,26,1,0.0,0.0,ProteinMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,negative_pct,1422,23,1399,11,0.0,0.0,ProteinMPNN<HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,positive_pct,1368,1196,172,65,5.75164108112283e-189,1.399047830543391e-188,ProteinMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,large_hydrophobic_pct,1265,1100,165,168,6.58426012382752e-170,1.4109128836773257e-169,ProteinMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,core_large_hydrophobic_pct,1326,1245,81,107,1.7535181106849512e-268,9.283331174214448e-268,ProteinMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs ProteinMPNN,hydrophobicity_score,1432,1172,260,1,2.5450447965064244e-138,4.771958993449546e-138,ProteinMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,isoelectric_point,1433,1413,20,0,0.0,0.0,HyperMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,negative_pct,1414,31,1383,19,0.0,0.0,HyperMPNN<HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,positive_pct,1417,1341,76,16,1.2766536655581866e-299,1.04453481727488e-298,HyperMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,large_hydrophobic_pct,1254,1099,155,179,1.308220083537703e-175,2.9434951879598325e-175,HyperMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,core_large_hydrophobic_pct,1317,1224,93,116,3.1049677954168904e-252,1.2702140981250918e-251,HyperMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,HaloMPNN vs HyperMPNN,hydrophobicity_score,1428,557,871,5,9.089314049907408e-17,1.1521665697065729e-16,HyperMPNN<HaloMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,isoelectric_point,1432,1157,275,1,9.733321393599679e-129,1.717644951811708e-128,ProteinMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,negative_pct,1394,87,1307,39,5.391953762060566e-280,3.0329739911590684e-279,ProteinMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,positive_pct,1288,423,865,145,2.2333384899616436e-35,3.000006926814148e-35,ProteinMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,large_hydrophobic_pct,1143,763,380,290,3.822838826093953e-30,4.986311512296461e-30,ProteinMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,core_large_hydrophobic_pct,1199,538,661,234,0.00042171113470452186,0.0004744250265425871,ProteinMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs ProteinMPNN,hydrophobicity_score,1433,1227,206,0,5.176740274796175e-177,1.1946323711068096e-176,ProteinMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,isoelectric_point,1433,1269,164,0,7.555915435343997e-212,2.3449392730377924e-211,HyperMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,negative_pct,1355,226,1129,78,1.672025188833209e-144,3.2017503615955067e-144,HyperMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,positive_pct,1360,1032,328,73,5.720096908693145e-85,9.36015857786151e-85,HyperMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,large_hydrophobic_pct,1196,736,460,237,1.3827907005703123e-15,1.7048104527579192e-15,HyperMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,core_large_hydrophobic_pct,1204,500,704,229,4.51964142089022e-09,5.4235697050682634e-09,HyperMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,SolubleMPNN vs HyperMPNN,hydrophobicity_score,1433,617,816,0,1.6183461676000378e-07,1.9164625668947817e-07,HyperMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,isoelectric_point,1433,955,478,0,6.382660710280975e-37,8.975616623832621e-37,HyperMPNN>ProteinMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,negative_pct,1320,918,402,113,8.650267544603369e-47,1.2975401316905054e-46,HyperMPNN>ProteinMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,positive_pct,1368,1158,210,65,6.021763051360657e-159,1.2043526102721314e-158,HyperMPNN>ProteinMPNN,***,p<0.001
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,large_hydrophobic_pct,1160,538,622,273,0.014775719727088242,0.015644879711034607,HyperMPNN<ProteinMPNN,*,p<0.05
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,core_large_hydrophobic_pct,1205,552,653,228,0.003948919139789334,0.0043341795436712205,HyperMPNN<ProteinMPNN,**,p<0.01
+pairwise redesign of non-halophilic protein,ProteinMPNN vs HyperMPNN,hydrophobicity_score,1433,221,1212,0,1.1537746399260782e-165,2.4148771533336516e-165,HyperMPNN<ProteinMPNN,***,p<0.001
