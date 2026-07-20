@@ -36,6 +36,8 @@ matplotlib.use("Agg")  # headless: write files, never open a window
 import matplotlib.pyplot as plt
 import numpy as np
 
+import mpl_font  # noqa: F401 -- registers Myriad Pro as the default font
+
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 

@@ -39,6 +39,8 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 
+import mpl_font  # noqa: F401 -- registers Myriad Pro as the default font
+
 # Enlarged default fonts for every figure this module draws.
 plt.rcParams.update({
     "font.size": 13,
@@ -60,13 +62,17 @@ FLAT_COLOR = "#999999"  # no change
 START_COLOR = "#cfcfcf"  # group-1 (origin) marker
 
 
-def nice_ticks(lim, nbins: int = 6, integer: bool = False) -> list:
+def nice_ticks(lim, nbins: int = 6, integer: bool = False, steps=None) -> list:
     """"Nice" tick positions within ``lim`` (min, max).
 
     ``integer=True`` restricts ticks to whole numbers (e.g. pI at 4, 5, 6 ...
-    rather than 4.5, 6.0 ...).
+    rather than 4.5, 6.0 ...). ``steps`` restricts the allowed tick spacing
+    (e.g. ``[1, 2, 5, 10]`` to force multiples of 10 rather than e.g. 15).
     """
-    ticks = MaxNLocator(nbins=nbins, integer=integer).tick_values(lim[0], lim[1])
+    kwargs = dict(nbins=nbins, integer=integer)
+    if steps is not None:
+        kwargs["steps"] = steps
+    ticks = MaxNLocator(**kwargs).tick_values(lim[0], lim[1])
     return [t for t in ticks if lim[0] <= t <= lim[1]]
 
 
@@ -84,7 +90,7 @@ def match_axis_ticks(ax, lim, nbins: int = 6, integer: bool = True) -> None:
 
 def category_axis_label(ax, metric: str, category: str, color: str, *,
                         axis: str, fontsize: int = 17,
-                        highlight: bool = True) -> None:
+                        highlight: bool = True, gap: float = 6.0) -> None:
     """Label an axis with the metric name plus a group ``category`` tag.
 
     The metric name is the normal axis label; the group ``category`` (e.g.
@@ -92,21 +98,23 @@ def category_axis_label(ax, metric: str, category: str, color: str, *,
     gets a coloured background highlight matching that group's histogram fill
     (the text itself keeps the default colour); otherwise it is plain text. The
     tag is anchored to the axis label's bounding box, so it self-positions
-    regardless of how many lines the metric name occupies.
+    regardless of how many lines the metric name occupies. ``gap`` is the
+    offset (in points) between the axis label and the tag; increase it (e.g.
+    for large fonts) so the tag's highlight box doesn't overlap the label.
     """
     box = (dict(boxstyle="round,pad=0.25", facecolor=color, edgecolor="none",
                 alpha=0.5) if highlight else None)
     if axis == "x":
         ax.set_xlabel(metric, fontsize=fontsize)
         ax.annotate(category, xy=(0.5, 0.0), xycoords=ax.xaxis.label,
-                    xytext=(0, -6), textcoords="offset points",
+                    xytext=(0, -gap), textcoords="offset points",
                     ha="center", va="top",
                     fontsize=fontsize, fontweight="bold", bbox=box,
                     annotation_clip=False)
     else:
         ax.set_ylabel(metric, fontsize=fontsize)
         ax.annotate(category, xy=(0.0, 0.5), xycoords=ax.yaxis.label,
-                    xytext=(-6, 0), textcoords="offset points",
+                    xytext=(-gap, 0), textcoords="offset points",
                     rotation=90, rotation_mode="anchor",
                     ha="center", va="bottom",
                     fontsize=fontsize, fontweight="bold", bbox=box,

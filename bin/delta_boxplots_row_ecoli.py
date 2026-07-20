@@ -28,7 +28,7 @@ import kde_metrics as km
 METRICS = ["isoelectric_point", "negative_pct", "positive_pct",
            "large_hydrophobic_pct", "hydrophobicity_score"]
 METRIC_LABELS = {
-    "isoelectric_point": "isoelectric point (pI)",
+    "isoelectric_point": "predicted pI",
     "negative_pct": "surface negative %",
     "positive_pct": "surface positive %",
     "large_hydrophobic_pct": "surface large hydrophobic %",

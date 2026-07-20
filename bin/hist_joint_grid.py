@@ -47,7 +47,7 @@ METRIC_ORDER = [
     "large_hydrophobic_pct", "core_large_hydrophobic_pct", "hydrophobicity_score"
 ]
 METRIC_LABELS = {
-    "isoelectric_point": "pI",
+    "isoelectric_point": "predicted pI",
     "negative_pct": "surface negative %",
     "positive_pct": "surface positive %",
     "large_hydrophobic_pct": "surface large hydrophobic %",
