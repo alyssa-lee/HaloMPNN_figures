@@ -15,8 +15,7 @@ from scipy.stats import binomtest
 
 # Canonical metric order (matches hist_joint_grid METRIC_ORDER).
 METRICS = ["isoelectric_point", "negative_pct", "positive_pct",
-           "large_hydrophobic_pct", "core_large_hydrophobic_pct",
-           "hydrophobicity_score"]
+           "large_hydrophobic_pct", "core_large_hydrophobic_pct"]
 
 
 MODELS = ("HaloMPNN", "SolubleMPNN", "ProteinMPNN", "HyperMPNN")
@@ -30,14 +29,10 @@ def build_jobs():
     """
     jobs = [("non-halophile vs halophile homologs", "", within("fig2/data"),
              "non-halophile", "halophile")]
-    for s in ("nonhalo", "halo"):
-        comparison = ("redesign of non-halophilic protein vs native"
-                      if s == "nonhalo" else
-                      "redesign of non-halophilic protein vs native halophilic homolog")
-        n1 = "native" if s == "nonhalo" else "halophilic native"
-        for name in MODELS:
-            jobs.append((comparison, name, within(f"fig3/redesign_vs_{s}/{name}"),
-                         n1, "redesign"))
+    for name in MODELS:
+        jobs.append(("redesign of non-halophilic protein vs native", name,
+                     within(f"fig3/redesign_vs_nonhalo/{name}"),
+                     "native", "redesign"))
     # Pairwise between the redesign_vs_nonhalo models: the native side is shared,
     # so this compares the redesigns themselves, paired on the same protein.
     for i, a in enumerate(MODELS):
