@@ -418,15 +418,17 @@ def main() -> None:
     for n in (10, 15):
         prefix = f"top{n}_substitutions"
         for by, tag in [("difference", "by_difference"), ("ratio", "by_ratio")]:
-            write_topn_csv(os.path.join(OUT_DIR, f"{prefix}_{tag}.csv"), n, by)
-            fig_topn_table(os.path.join(OUT_DIR, f"{prefix}_table_{tag}.png"), n, by)
+            sub_dir = os.path.join(OUT_DIR, tag)
+            os.makedirs(sub_dir, exist_ok=True)
+            write_topn_csv(os.path.join(sub_dir, f"{prefix}.csv"), n, by)
+            fig_topn_table(os.path.join(sub_dir, f"{prefix}_table.png"), n, by)
             for region in ("surface", "core"):
                 write_topn_csv(
-                    os.path.join(OUT_DIR, f"{prefix}_{region}_{tag}.csv"),
+                    os.path.join(sub_dir, f"{prefix}_{region}.csv"),
                     n, by, region=region,
                 )
                 fig_topn_table(
-                    os.path.join(OUT_DIR, f"{prefix}_{region}_table_{tag}.png"),
+                    os.path.join(sub_dir, f"{prefix}_{region}_table.png"),
                     n, by, region=region,
                 )
 
