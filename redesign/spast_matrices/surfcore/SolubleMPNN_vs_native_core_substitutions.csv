@@ -1,5 +1,5 @@
 rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> SolubleMPNN,SolubleMPNN -> native,difference,ratio
-1,12,M,L,1468,247,1221,5.9433
+1,12,M,L,1467,247,1220,5.9393
 2,59,S,A,1573,582,991,2.7027
 3,52,T,V,986,350,636,2.8171
 4,114,I,L,1698,1090,608,1.5578
@@ -15,7 +15,7 @@ rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> SolubleMPNN,Solub
 14,44,T,L,435,143,292,3.042
 15,55,G,A,455,164,291,2.7744
 16,65,A,L,497,208,289,2.3894
-17,30,M,I,392,105,287,3.7333
+17,31,M,I,391,105,286,3.7238
 18,103,A,E,567,308,259,1.8409
 19,83,S,T,493,237,256,2.0802
 20,29,Q,K,338,89,249,3.7978

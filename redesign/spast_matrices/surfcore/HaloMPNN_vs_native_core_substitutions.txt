@@ -1,6 +1,6 @@
 Substitution table: native -> HaloMPNN
 Top amino-acid pairs by forward-vs-backward replacement difference and ratio
-(forward = native -> HaloMPNN; backward = HaloMPNN -> native; 60088 substitutions over 285620 columns).
+(forward = native -> HaloMPNN; backward = HaloMPNN -> native; 60088 substitutions over 285283 columns).
 
 rank  by DIFFERENCE                by RATIO                  
       pair    fwd  bwd   diff      pair    fwd  bwd  ratio   

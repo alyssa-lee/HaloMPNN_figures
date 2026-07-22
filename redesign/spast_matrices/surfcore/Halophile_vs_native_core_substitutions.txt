@@ -1,0 +1,30 @@
+Substitution table: native -> Halophile
+Top amino-acid pairs by forward-vs-backward replacement difference and ratio
+(forward = native -> Halophile; backward = Halophile -> native; 179736 substitutions over 375522 columns).
+
+rank  by DIFFERENCE                by RATIO                  
+      pair    fwd  bwd   diff      pair    fwd  bwd  ratio   
+   1  I->V  9790 4722  +5068       K->D   502   94   5.34    
+   2  I->L  6310 3903  +2407       M->D   116   22   5.27    
+   3  L->V  5750 3953  +1797       I->D   171   33   5.18    
+   4  S->A  3376 2233  +1143       F->D   128   26   4.92    
+   5  L->A  2243 1320   +923       I->E   293   69   4.25    
+   6  M->L  2678 1784   +894       C->E    62   15   4.13    
+   7  I->A  1626  759   +867       M->R   354   86   4.12    
+   8  I->T  1160  442   +718       L->D   325   79   4.11    
+   9  L->R  1019  352   +667       C->D    98   24   4.08    
+  10  L->T  1284  633   +651       I->R   416  103   4.04    
+  11  K->R  1542  898   +644       C->P    82   21   3.90    
+  12  V->A  3629 3008   +621       C->W    25    7   3.57    
+  13  S->T  1936 1317   +619       K->E   728  204   3.57    
+  14  C->A  1020  464   +556       Y->D   161   46   3.50    
+  15  K->E   728  204   +524       L->E   583  178   3.28    
+  16  M->V  1162  682   +480       W->D    49   15   3.27    
+  17  V->T  1905 1441   +464       C->H    65   20   3.25    
+  18  M->A   784  351   +433       I->H   193   60   3.22    
+  19  S->D   702  279   +423       M->E   196   61   3.21    
+  20  K->A   711  291   +420       C->Q    51   16   3.19    
+
+Appendix: substitutions with infinite ratio (no Halophile -> native replacement observed)
+-----------------------------------------------------------------------------------------
+(none)
