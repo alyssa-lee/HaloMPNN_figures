@@ -15,6 +15,10 @@ before classifying.
 Surface/core designations always come from the non-halophile (native)
 protein's classification, and position 1 (its starting methionine) is
 excluded from the analysis.
+
+Proteins with no ``{protein_id}.surfcore.json`` file are skipped entirely
+(not an error); their IDs are written to
+``{OUT_DIR}/{LABEL}_missing_surfcore.txt``.
 """
 
 from __future__ import annotations
@@ -58,9 +62,13 @@ def read_fasta(path: str) -> list[tuple[str, str]]:
     return records
 
 
-def load_classification(protein_id: str, seq_length: int) -> list[str]:
-    """Return a length-``seq_length`` list of "surface"/"core" labels, 1-indexed."""
+def load_classification(protein_id: str, seq_length: int) -> list[str] | None:
+    """Return a length-``seq_length`` list of "surface"/"core" labels, 1-indexed.
+
+    Returns ``None`` if the protein has no surfcore JSON (caller should skip it)."""
     path = os.path.join(SURFCORE_DIR, f"{protein_id}.surfcore.json")
+    if not os.path.exists(path):
+        return None
     with open(path) as fh:
         data = json.load(fh)
 
@@ -118,10 +126,16 @@ def main() -> None:
         "core": SubstitutionMatrix(),
     }
 
+    missing_surfcore: list[str] = []
+
     for protein_id, n_seq, h_seq in pairs:
         pos_to_col = ungapped_position_to_column(n_seq)
         seq_length = len(pos_to_col)
         labels = load_classification(protein_id, seq_length)
+
+        if labels is None:
+            missing_surfcore.append(protein_id)
+            continue
 
         for ungapped_pos, col in pos_to_col.items():
             if ungapped_pos == 1:
@@ -130,6 +144,15 @@ def main() -> None:
             if label in matrices:
                 matrices[label].add_column(n_seq[col], h_seq[col])
             # positions with no classification are silently skipped
+
+    if missing_surfcore:
+        missing_path = os.path.join(OUT_DIR, f"{LABEL}_missing_surfcore.txt")
+        with open(missing_path, "w") as fh:
+            fh.write("\n".join(missing_surfcore) + "\n")
+        print(
+            f"# {len(missing_surfcore)} protein(s) had no surfcore JSON, "
+            f"skipped -> {missing_path}"
+        )
 
     for label, matrix in matrices.items():
         matrix_path = os.path.join(OUT_DIR, f"{LABEL}_vs_native_{label}_matrix.csv")
