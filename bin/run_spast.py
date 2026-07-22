@@ -3,18 +3,29 @@
 For each of HaloMPNN, HyperMPNN, SolubleMPNN, ProteinMPNN, pairs the redesigned
 sequence with the corresponding native (non-halophile) sequence by matching
 FASTA record order/ID, then accumulates a directional 20x20 substitution
-matrix (native -> redesign) and writes it out as TSV.
+matrix (native -> redesign), and writes out the full matrix plus the ranked
+Table-3-style substitution table, both as CSV (with a human-readable TXT
+version of the ranked table).
 """
 
 from __future__ import annotations
 
 import os
 
-from spast import AlignedPair, build_matrix
+from spast import (
+    AlignedPair,
+    build_matrix,
+    rank_substitutions,
+    write_matrix_csv,
+    write_substitution_csv,
+    write_substitution_txt,
+)
 
 NATIVE_FASTA = "redesign/native/setI_II_III_IV_nonhalophile_filtered.fa"
 MODELS = ["HaloMPNN", "HyperMPNN", "SolubleMPNN", "ProteinMPNN"]
 OUT_DIR = "redesign/spast_matrices"
+TOP = 20
+MIN_FORWARD = 1
 
 
 def read_fasta(path: str) -> list[tuple[str, str]]:
@@ -61,14 +72,21 @@ def main() -> None:
             pairs.append(AlignedPair(name=n_name, non_halophile=n_seq, halophile=r_seq))
 
         matrix = build_matrix(pairs)
-        out_path = os.path.join(OUT_DIR, f"{model}_vs_native.tsv")
-        with open(out_path, "w") as fh:
-            fh.write(matrix.to_tsv())
+
+        matrix_path = os.path.join(OUT_DIR, f"{model}_vs_native_matrix.csv")
+        write_matrix_csv(matrix.counts, matrix_path)
+
+        rk = rank_substitutions(matrix.counts, top=TOP, min_forward=MIN_FORWARD)
+        csv_path = os.path.join(OUT_DIR, f"{model}_vs_native_substitutions.csv")
+        txt_path = os.path.join(OUT_DIR, f"{model}_vs_native_substitutions.txt")
+        write_substitution_csv(rk, csv_path, "native", model)
+        write_substitution_txt(rk, txt_path, "native", model, matrix.counts)
 
         print(
             f"{model}: {matrix.columns_counted} columns counted, "
             f"{matrix.columns_skipped} skipped, "
-            f"{matrix.substitutions()} substitutions -> {out_path}"
+            f"{matrix.substitutions()} substitutions -> "
+            f"{matrix_path}, {csv_path}, {txt_path}"
         )
 
 

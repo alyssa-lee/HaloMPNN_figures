@@ -21,12 +21,20 @@ from __future__ import annotations
 import json
 import os
 
-from spast import SubstitutionMatrix
+from spast import (
+    SubstitutionMatrix,
+    rank_substitutions,
+    write_matrix_csv,
+    write_substitution_csv,
+    write_substitution_txt,
+)
 
 NATIVE_FASTA = "redesign/native/setI_II_III_IV_nonhalophile_filtered.fa"
 MODELS = ["HaloMPNN", "HyperMPNN", "SolubleMPNN", "ProteinMPNN"]
 SURFCORE_DIR = "/scratch/all239/shared_HaloMPNN_data/redesign/Paul2008/surfcore"
 OUT_DIR = "redesign/spast_matrices/surfcore"
+TOP = 20
+MIN_FORWARD = 1
 
 
 def read_fasta(path: str) -> list[tuple[str, str]]:
@@ -106,13 +114,20 @@ def main() -> None:
                 # positions with no classification are silently skipped
 
         for label, matrix in matrices.items():
-            out_path = os.path.join(OUT_DIR, f"{model}_vs_native_{label}.tsv")
-            with open(out_path, "w") as fh:
-                fh.write(matrix.to_tsv())
+            matrix_path = os.path.join(OUT_DIR, f"{model}_vs_native_{label}_matrix.csv")
+            write_matrix_csv(matrix.counts, matrix_path)
+
+            rk = rank_substitutions(matrix.counts, top=TOP, min_forward=MIN_FORWARD)
+            csv_path = os.path.join(OUT_DIR, f"{model}_vs_native_{label}_substitutions.csv")
+            txt_path = os.path.join(OUT_DIR, f"{model}_vs_native_{label}_substitutions.txt")
+            write_substitution_csv(rk, csv_path, "native", model)
+            write_substitution_txt(rk, txt_path, "native", model, matrix.counts)
+
             print(
                 f"{model} [{label}]: {matrix.columns_counted} columns counted, "
                 f"{matrix.columns_skipped} skipped, "
-                f"{matrix.substitutions()} substitutions -> {out_path}"
+                f"{matrix.substitutions()} substitutions -> "
+                f"{matrix_path}, {csv_path}, {txt_path}"
             )
 
 

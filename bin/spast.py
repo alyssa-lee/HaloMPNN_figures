@@ -361,3 +361,125 @@ def iter_aligned_pairs_from_dir(
             non_halophile=n_seq,
             halophile=h_seq,
         )
+
+
+# --------------------------------------------------------------------------
+# Output writers
+# --------------------------------------------------------------------------
+
+def write_matrix_csv(counts: list[list[int]], path: str) -> None:
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["src\\dst", *AMINO_ACIDS])
+        for i, aa in enumerate(AMINO_ACIDS):
+            w.writerow([aa, *counts[i]])
+
+
+def rank_substitutions(
+    counts: list[list[int]], top: int, min_forward: int
+) -> dict:
+    """Rank the Table-3 substitution pairs, splitting off infinite-ratio ones.
+
+    Pairs with a finite ratio are ranked two ways (by difference and by ratio).
+    Pairs with an infinite ratio -- the dominant direction was never reversed --
+    are kept separate so callers can place them in an appendix.  ``top`` (when
+    > 0) truncates each ranking; the full-finite rank maps are also returned so
+    the union of both top lists can be re-ordered consistently.
+    """
+    pairs = oriented_pairs(counts, min_forward)
+    finite = [p for p in pairs if p.backward > 0]
+    infinite = sorted((p for p in pairs if p.backward == 0),
+                      key=lambda p: p.forward, reverse=True)
+
+    by_diff = sorted(finite, key=lambda p: (p.difference, p.ratio), reverse=True)
+    by_ratio = sorted(finite, key=lambda p: (p.ratio, p.difference), reverse=True)
+    rank_diff = {id(p): r for r, p in enumerate(by_diff, 1)}
+    rank_ratio = {id(p): r for r, p in enumerate(by_ratio, 1)}
+
+    if top and top > 0:
+        by_diff, by_ratio, infinite = by_diff[:top], by_ratio[:top], infinite[:top]
+    return {
+        "by_diff": by_diff, "by_ratio": by_ratio,
+        "rank_diff": rank_diff, "rank_ratio": rank_ratio, "infinite": infinite,
+    }
+
+
+def write_substitution_csv(rk: dict, path: str, name1: str, name2: str) -> tuple[int, int]:
+    """Write the substitution table as CSV, with an infinite-ratio appendix.
+
+    The main table is the union of the top-by-difference and top-by-ratio pairs,
+    ordered by their difference rank.  Returns ``(n_main, n_appendix)``.
+    """
+    rank_diff, rank_ratio = rk["rank_diff"], rk["rank_ratio"]
+    union: dict[int, PairReplacement] = {id(p): p for p in rk["by_diff"]}
+    for p in rk["by_ratio"]:
+        union.setdefault(id(p), p)
+    main = sorted(union.values(), key=lambda p: rank_diff[id(p)])
+    infinite = rk["infinite"]
+
+    fwd_col = f"{name1} -> {name2}"
+    bwd_col = f"{name2} -> {name1}"
+    header = ["rank_by_difference", "rank_by_ratio", "source_aa", "target_aa",
+              fwd_col, bwd_col, "difference", "ratio"]
+
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(header)
+        for p in main:
+            w.writerow([
+                rank_diff[id(p)], rank_ratio[id(p)], p.src, p.dst,
+                p.forward, p.backward, p.difference, round(p.ratio, 4),
+            ])
+        # Appendix: infinite-ratio pairs (no reverse replacement observed).
+        w.writerow([])
+        w.writerow([f"# APPENDIX: substitutions with infinite ratio "
+                    f"(no {name2} -> {name1} replacement observed); "
+                    f"rank_by_difference column holds the rank by forward count"])
+        w.writerow(header)
+        for rank, p in enumerate(infinite, 1):
+            w.writerow([rank, "", p.src, p.dst,
+                        p.forward, p.backward, p.difference, "inf"])
+    return len(main), len(infinite)
+
+
+def write_substitution_txt(
+    rk: dict, path: str, name1: str, name2: str, counts: list[list[int]]
+) -> None:
+    """Write a human-readable, aligned plain-text version of the table."""
+    by_diff, by_ratio, infinite = rk["by_diff"], rk["by_ratio"], rk["infinite"]
+    n_cols = sum(sum(r) for r in counts)
+
+    title = (f"Substitution table: {name1} -> {name2}\n"
+             f"Top amino-acid pairs by forward-vs-backward replacement "
+             f"difference and ratio\n"
+             f"(forward = {name1} -> {name2}; backward = {name2} -> {name1}; "
+             f"{n_substitutions(counts)} substitutions over {n_cols} columns).")
+    lines = [title, ""]
+    lines.append(f"{'rank':>4}  {'by DIFFERENCE':<26}{'':3}{'by RATIO':<26}")
+    lines.append(f"{'':>4}  {'pair    fwd  bwd   diff':<26}{'':3}"
+                 f"{'pair    fwd  bwd  ratio':<26}")
+    for k in range(max(len(by_diff), len(by_ratio))):
+        left = right = ""
+        if k < len(by_diff):
+            p = by_diff[k]
+            left = f"{p.src}->{p.dst}  {p.forward:>4} {p.backward:>4} {p.difference:>+6}"
+        if k < len(by_ratio):
+            p = by_ratio[k]
+            right = f"{p.src}->{p.dst}  {p.forward:>4} {p.backward:>4} {p.ratio:>6.2f}"
+        lines.append(f"{k + 1:>4}  {left:<26}{'':3}{right:<26}")
+
+    lines.append("")
+    head = (f"Appendix: substitutions with infinite ratio "
+            f"(no {name2} -> {name1} replacement observed)")
+    lines.append(head)
+    lines.append("-" * len(head))
+    if infinite:
+        lines.append(f"{'rank':>4}  {'pair':<8}{'fwd':>5}{'bwd':>5}{'ratio':>7}")
+        for rank, p in enumerate(infinite, 1):
+            lines.append(f"{rank:>4}  {p.src + '->' + p.dst:<8}"
+                         f"{p.forward:>5}{p.backward:>5}{'inf':>7}")
+    else:
+        lines.append("(none)")
+
+    with open(path, "w") as fh:
+        fh.write("\n".join(lines) + "\n")
