@@ -27,6 +27,7 @@ Nothing here depends on numpy/pandas so it runs anywhere Python 3 does; a
 
 from __future__ import annotations
 
+import csv
 from dataclasses import dataclass, field
 from typing import Iterable, Iterator, Mapping
 
@@ -246,6 +247,41 @@ class PairReplacement:
         return self.forward / self.backward if self.backward else float("inf")
 
 
+def n_substitutions(counts: list[list[int]]) -> int:
+    """Number of off-diagonal (changed) columns in a raw counts matrix."""
+    return sum(
+        counts[i][j]
+        for i in range(len(counts))
+        for j in range(len(counts[i]))
+        if i != j
+    )
+
+
+def oriented_pairs(counts: list[list[int]], min_forward: int = 1) -> list[PairReplacement]:
+    """Build one :class:`PairReplacement` per unordered amino-acid pair.
+
+    For every unordered pair {X, Y} the dominant direction (larger flow) is
+    reported once as ``forward``, with the mirror count as ``backward``.
+    ``min_forward`` filters out low-count pairs; the diagonal is always
+    excluded.
+    """
+    pairs: list[PairReplacement] = []
+    n_aa = len(AMINO_ACIDS)
+    for i in range(n_aa):
+        for j in range(i + 1, n_aa):
+            fwd_ij = counts[i][j]
+            fwd_ji = counts[j][i]
+            # orient each unordered pair so the larger flow is "forward"
+            if fwd_ij >= fwd_ji:
+                src, dst, fwd, bwd = AMINO_ACIDS[i], AMINO_ACIDS[j], fwd_ij, fwd_ji
+            else:
+                src, dst, fwd, bwd = AMINO_ACIDS[j], AMINO_ACIDS[i], fwd_ji, fwd_ij
+            if fwd < min_forward:
+                continue
+            pairs.append(PairReplacement(src, dst, fwd, bwd))
+    return pairs
+
+
 def top_pairs(
     matrix: SubstitutionMatrix,
     n: int = 20,
@@ -268,20 +304,7 @@ def top_pairs(
     """
     if by not in ("difference", "ratio"):
         raise ValueError("by must be 'difference' or 'ratio'")
-    pairs: list[PairReplacement] = []
-    n_aa = len(AMINO_ACIDS)
-    for i in range(n_aa):
-        for j in range(i + 1, n_aa):
-            fwd_ij = matrix.counts[i][j]
-            fwd_ji = matrix.counts[j][i]
-            # orient each unordered pair so the larger flow is "forward"
-            if fwd_ij >= fwd_ji:
-                src, dst, fwd, bwd = AMINO_ACIDS[i], AMINO_ACIDS[j], fwd_ij, fwd_ji
-            else:
-                src, dst, fwd, bwd = AMINO_ACIDS[j], AMINO_ACIDS[i], fwd_ji, fwd_ij
-            if fwd < min_forward:
-                continue
-            pairs.append(PairReplacement(src, dst, fwd, bwd))
+    pairs = oriented_pairs(matrix.counts, min_forward)
     if by == "difference":
         pairs.sort(key=lambda p: (p.difference, p.ratio), reverse=True)
     else:
