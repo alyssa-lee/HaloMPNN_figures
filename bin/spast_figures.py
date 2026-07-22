@@ -283,20 +283,28 @@ def write_topn_csv(out_path: str, n: int, by: str, region: str | None = None) ->
     print(f"# wrote {out_path}")
 
 
-def _rich_line(ax, xc: float, yc: float,
+def _rich_line(obj, transform, xc: float, yc: float,
                segments: list[tuple[str, str, str]], fontsize: float, renderer) -> None:
     """Draw a sequence of (text, color, fontweight) segments left-to-right,
-    horizontally centered as a whole at axes-fraction ``(xc, yc)``."""
+    horizontally centered as a whole at ``(xc, yc)`` in ``transform`` units.
+
+    ``obj`` is whatever owns ``transform`` (an ``Axes`` or ``Figure``) --
+    both expose a compatible ``.text()`` method. Passing the *final* (post-
+    layout) transform matters: measuring/placing text before a later
+    ``tight_layout()`` moves the axes invalidates these fractional
+    positions and causes visible overlap.
+    """
     texts = [
-        ax.text(0, yc, text, transform=ax.transAxes, fontsize=fontsize,
-                 color=color, fontweight=weight, ha="left", va="center", clip_on=False)
+        obj.text(0, yc, text, transform=transform, fontsize=fontsize,
+                  color=color, fontweight=weight, ha="left", va="center", clip_on=False)
         for text, color, weight in segments
     ]
     widths = []
+    inv = transform.inverted()
     for t in texts:
         bbox = t.get_window_extent(renderer=renderer)
-        bbox_axes = ax.transAxes.inverted().transform(bbox)
-        widths.append(bbox_axes[1][0] - bbox_axes[0][0])
+        bbox_local = inv.transform(bbox)
+        widths.append(bbox_local[1][0] - bbox_local[0][0])
     x = xc - sum(widths) / 2
     for t, w in zip(texts, widths):
         t.set_position((x, yc))
@@ -310,7 +318,7 @@ def _rich_pair_text(ax, xc: float, yc: float, src: str, dst: str,
     segments = [(src, AA_GROUP_COLOR[src], "bold"),
                 (" -> ", "#444444", "normal"),
                 (dst, AA_GROUP_COLOR[dst], "bold")]
-    _rich_line(ax, xc, yc, segments, fontsize, renderer)
+    _rich_line(ax, ax.transAxes, xc, yc, segments, fontsize, renderer)
 
 
 def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None) -> None:
@@ -326,7 +334,15 @@ def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None) ->
     row_h = 1.0 / n_rows
 
     with plt.rc_context(_kde_plot_style()):
-        fig, ax = plt.subplots(figsize=(13, 0.62 * n + 1.4))
+        fig_h = 0.62 * n + 1.8
+        fig, ax = plt.subplots(figsize=(13, fig_h))
+        # Reserve a fixed top margin (in figure fraction) for the title/legend,
+        # set explicitly (no tight_layout()) so the axes position is final
+        # *before* we measure/place any rich (multi-color) text against it --
+        # tight_layout() run afterwards would shift the axes and desync the
+        # fractional positions computed below, causing visible overlap.
+        top_margin = 0.85 / fig_h
+        fig.subplots_adjust(left=0.01, right=0.99, bottom=0.02, top=1 - top_margin)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
         ax.axis("off")
@@ -369,19 +385,23 @@ def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None) ->
                         f"fwd {p.forward}  bwd {p.backward}  {stat_label} {stat}",
                         ha="center", va="center", fontsize=9, color="#555555")
 
+        # Title + property-color legend live in the reserved top margin, placed
+        # in figure-fraction coordinates so they're unaffected by the table's
+        # own (fixed) axes position.
         region_tag = f" ({region} residues)" if region else ""
-        ax.set_title(
+        fig.text(
+            0.5, 1 - 0.35 * top_margin,
             f"Top {n} native->redesign substitution pairs by {stat_label}{region_tag}",
-            fontweight="bold", pad=28,
+            ha="center", va="center", fontsize=17, fontweight="bold",
         )
         legend_segments: list[tuple[str, str, str]] = []
         for i, (name, _, color) in enumerate(PROPERTY_GROUPS):
             if i:
                 legend_segments.append(("   ", "#444444", "normal"))
             legend_segments.append((name, color, "bold"))
-        _rich_line(ax, 0.5, 1.045, legend_segments, 11, renderer)
-        fig.tight_layout()
-        fig.savefig(out_path, dpi=200, bbox_inches="tight")
+        _rich_line(fig, fig.transFigure, 0.5, 1 - 0.82 * top_margin,
+                   legend_segments, 11, renderer)
+        fig.savefig(out_path, dpi=200)
         plt.close(fig)
     print(f"# wrote {out_path}")
 
@@ -395,18 +415,20 @@ def main() -> None:
             model, os.path.join(OUT_DIR, f"{model.lower()}_substitution_heatmap.png")
         )
     fig_top_pairs(os.path.join(OUT_DIR, "top_substitution_pairs.png"))
-    for by, tag in [("difference", "by_difference"), ("ratio", "by_ratio")]:
-        write_topn_csv(os.path.join(OUT_DIR, f"top10_substitutions_{tag}.csv"), 10, by)
-        fig_topn_table(os.path.join(OUT_DIR, f"top10_substitutions_table_{tag}.png"), 10, by)
-        for region in ("surface", "core"):
-            write_topn_csv(
-                os.path.join(OUT_DIR, f"top10_substitutions_{region}_{tag}.csv"),
-                10, by, region=region,
-            )
-            fig_topn_table(
-                os.path.join(OUT_DIR, f"top10_substitutions_{region}_table_{tag}.png"),
-                10, by, region=region,
-            )
+    for n in (10, 15):
+        prefix = f"top{n}_substitutions"
+        for by, tag in [("difference", "by_difference"), ("ratio", "by_ratio")]:
+            write_topn_csv(os.path.join(OUT_DIR, f"{prefix}_{tag}.csv"), n, by)
+            fig_topn_table(os.path.join(OUT_DIR, f"{prefix}_table_{tag}.png"), n, by)
+            for region in ("surface", "core"):
+                write_topn_csv(
+                    os.path.join(OUT_DIR, f"{prefix}_{region}_{tag}.csv"),
+                    n, by, region=region,
+                )
+                fig_topn_table(
+                    os.path.join(OUT_DIR, f"{prefix}_{region}_table_{tag}.png"),
+                    n, by, region=region,
+                )
 
 
 if __name__ == "__main__":
