@@ -19,6 +19,7 @@ from spast import (
     AlignedPair,
     build_matrix,
     rank_substitutions,
+    write_all_pairs_csv,
     write_matrix_csv,
     write_substitution_csv,
     write_substitution_txt,
@@ -83,8 +84,10 @@ def main() -> None:
         rk = rank_substitutions(matrix.counts, top=TOP, min_forward=MIN_FORWARD)
         csv_path = os.path.join(OUT_DIR, f"{model}_vs_native_substitutions.csv")
         txt_path = os.path.join(OUT_DIR, f"{model}_vs_native_substitutions.txt")
+        all_csv_path = os.path.join(OUT_DIR, f"{model}_vs_native_substitutions_all.csv")
         write_substitution_csv(rk, csv_path, "native", model)
         write_substitution_txt(rk, txt_path, "native", model, matrix.counts)
+        write_all_pairs_csv(matrix.counts, all_csv_path, "native", model, MIN_FORWARD)
 
         print(
             f"{model}: {matrix.columns_counted} columns counted, "

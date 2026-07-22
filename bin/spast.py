@@ -442,6 +442,33 @@ def write_substitution_csv(rk: dict, path: str, name1: str, name2: str) -> tuple
     return len(main), len(infinite)
 
 
+def write_all_pairs_csv(
+    counts: list[list[int]], path: str, name1: str, name2: str, min_forward: int
+) -> int:
+    """Write every oriented amino-acid pair (no top-N truncation) as CSV.
+
+    Unlike :func:`write_substitution_csv`, this is a single flat ranking (by
+    difference, ratio as tiebreaker) over *all* pairs, finite and infinite
+    ratio alike -- infinite-ratio pairs sort as if ratio were +inf. Useful as
+    a complete reference alongside the curated top-N table.
+    """
+    pairs = oriented_pairs(counts, min_forward)
+    pairs.sort(key=lambda p: (p.difference, p.ratio), reverse=True)
+
+    fwd_col = f"{name1} -> {name2}"
+    bwd_col = f"{name2} -> {name1}"
+    header = ["rank_by_difference", "source_aa", "target_aa",
+              fwd_col, bwd_col, "difference", "ratio"]
+
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(header)
+        for rank, p in enumerate(pairs, 1):
+            ratio = "inf" if p.backward == 0 else round(p.ratio, 4)
+            w.writerow([rank, p.src, p.dst, p.forward, p.backward, p.difference, ratio])
+    return len(pairs)
+
+
 def write_substitution_txt(
     rk: dict, path: str, name1: str, name2: str, counts: list[list[int]]
 ) -> None:
