@@ -1,6 +1,6 @@
 Substitution table: native -> ProteinMPNN
 Top amino-acid pairs by forward-vs-backward replacement difference and ratio
-(forward = native -> ProteinMPNN; backward = ProteinMPNN -> native; 153405 substitutions over 496388 columns).
+(forward = native -> ProteinMPNN; backward = ProteinMPNN -> native; 153400 substitutions over 494952 columns).
 
 rank  by DIFFERENCE                by RATIO                  
       pair    fwd  bwd   diff      pair    fwd  bwd  ratio   
@@ -8,8 +8,8 @@ rank  by DIFFERENCE                by RATIO
    2  R->K  3918 2056  +1862       G->P   485   12  40.42    
    3  Q->E  2123  329  +1794       S->P  1077   46  23.41    
    4  S->E  2193  414  +1779       H->P   239   11  21.73    
-   5  D->E  3191 1414  +1777       M->P   157    8  19.62    
-   6  M->L  1911  230  +1681       M->K   451   31  14.55    
+   5  D->E  3191 1414  +1777       M->P   156    8  19.50    
+   6  M->L  1910  230  +1680       M->K   451   31  14.55    
    7  A->P  1700  269  +1431       W->P    54    4  13.50    
    8  R->A  2530 1232  +1298       T->P   417   33  12.64    
    9  R->E  2742 1521  +1221       M->E   499   46  10.85    
@@ -17,7 +17,7 @@ rank  by DIFFERENCE                by RATIO
   11  Q->A  1284  172  +1112       F->P   141   14  10.07    
   12  E->P  1526  428  +1098       M->R   509   52   9.79    
   13  S->P  1077   46  +1031       H->E   689   81   8.51    
-  14  G->A  1353  335  +1018       M->L  1911  230   8.31    
+  14  G->A  1353  335  +1018       M->L  1910  230   8.30    
   15  S->K  1219  246   +973       I->P   177   22   8.05    
   16  S->T  1480  678   +802       Q->A  1284  172   7.47    
   17  I->L  2211 1433   +778       Y->P   123   17   7.24    

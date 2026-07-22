@@ -6,6 +6,9 @@ FASTA record order/ID, then accumulates a directional 20x20 substitution
 matrix (native -> redesign), and writes out the full matrix plus the ranked
 Table-3-style substitution table, both as CSV (with a human-readable TXT
 version of the ranked table).
+
+The starting methionine (position 1, universal across these sequences) is
+excluded from the analysis.
 """
 
 from __future__ import annotations
@@ -69,7 +72,8 @@ def main() -> None:
                     f"{model}: length mismatch for {n_name}: "
                     f"{len(n_seq)} vs {len(r_seq)}"
                 )
-            pairs.append(AlignedPair(name=n_name, non_halophile=n_seq, halophile=r_seq))
+            # drop the starting methionine (position 1) from the analysis
+            pairs.append(AlignedPair(name=n_name, non_halophile=n_seq[1:], halophile=r_seq[1:]))
 
         matrix = build_matrix(pairs)
 

@@ -5,7 +5,7 @@ rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> SolubleMPNN,Solub
 4,18,S,E,3207,456,2751,7.0329
 5,58,R,E,3962,1313,2649,3.0175
 6,15,Q,E,2887,350,2537,8.2486
-7,22,M,L,1816,276,1540,6.5797
+7,22,M,L,1815,276,1539,6.5761
 8,83,S,A,2544,1076,1468,2.3643
 9,21,Q,K,1676,254,1422,6.5984
 10,49,L,E,1969,589,1380,3.343
@@ -33,8 +33,8 @@ rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> SolubleMPNN,Solub
 82,1,H,P,171,6,165,28.5
 94,16,I,P,140,17,123,8.2353
 95,11,M,D,135,14,121,9.6429
-101,17,M,P,118,16,102,7.375
-102,12,W,K,112,12,100,9.3333
+101,12,W,K,112,12,100,9.3333
+102,17,M,P,115,16,99,7.1875
 
 # APPENDIX: substitutions with infinite ratio (no SolubleMPNN -> native replacement observed); rank_by_difference column holds the rank by forward count
 rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> SolubleMPNN,SolubleMPNN -> native,difference,ratio

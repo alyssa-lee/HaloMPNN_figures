@@ -14,6 +14,8 @@ final classification is simply:
     core    = core_positions
 
 Positions in the JSON are 1-indexed into the native protein sequence.
+
+Position 1 (the starting methionine) is excluded from the analysis.
 """
 
 from __future__ import annotations
@@ -108,6 +110,8 @@ def main() -> None:
             labels = load_classification(n_name, len(n_seq))
 
             for pos, (src, dst) in enumerate(zip(n_seq, r_seq), start=1):
+                if pos == 1:
+                    continue  # drop the starting methionine from the analysis
                 label = labels[pos]
                 if label in matrices:
                     matrices[label].add_column(src, dst)
