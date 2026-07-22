@@ -1,6 +1,6 @@
 Substitution table: native -> SolubleMPNN
 Top amino-acid pairs by forward-vs-backward replacement difference and ratio
-(forward = native -> SolubleMPNN; backward = SolubleMPNN -> native; 99204 substitutions over 210768 columns).
+(forward = native -> SolubleMPNN; backward = SolubleMPNN -> native; 99200 substitutions over 209669 columns).
 
 rank  by DIFFERENCE                by RATIO                  
       pair    fwd  bwd   diff      pair    fwd  bwd  ratio   
@@ -10,7 +10,7 @@ rank  by DIFFERENCE                by RATIO
    4  R->K  3547 1091  +2456       M->K   374   13  28.77    
    5  S->E  2841  392  +2449       M->V   107    4  26.75    
    6  Q->E  2356  183  +2173       F->E   584   23  25.39    
-   7  L->E  1686  299  +1387       M->P    94    4  23.50    
+   7  L->E  1686  299  +1387       M->P    91    4  22.75    
    8  T->E  1692  454  +1238       H->E   750   36  20.83    
    9  Q->K  1338  165  +1173       Q->P   258   14  18.43    
   10  S->K  1371  241  +1130       W->K    86    5  17.20    
@@ -18,7 +18,7 @@ rank  by DIFFERENCE                by RATIO
   12  G->E  1088  159   +929       M->R   236   14  16.86    
   13  A->K  1621  754   +867       N->P   167   10  16.70    
   14  I->E   944  105   +839       M->G    33    2  16.50    
-  15  N->E  1047  215   +832       M->A   147    9  16.33    
+  15  N->E  1047  215   +832       M->A   146    9  16.22    
   16  A->P   976  192   +784       W->E   204   13  15.69    
   17  H->E   750   36   +714       H->K   474   31  15.29    
   18  T->K   968  311   +657       I->P   103    7  14.71    

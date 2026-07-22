@@ -1,6 +1,6 @@
 rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> ProteinMPNN,ProteinMPNN -> native,difference,ratio
 1,37,S,A,1752,502,1250,3.49
-2,11,M,L,1404,206,1198,6.8155
+2,11,M,L,1403,206,1197,6.8107
 3,73,T,V,919,392,527,2.3444
 4,104,F,Y,997,551,446,1.8094
 5,149,I,V,2289,1885,404,1.2143

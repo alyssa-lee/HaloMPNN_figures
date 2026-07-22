@@ -9,7 +9,7 @@ rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> ProteinMPNN,Prote
 8,33,A,P,1360,184,1176,7.3913
 9,76,E,P,1453,403,1050,3.6055
 10,28,Q,K,1084,136,948,7.9706
-11,20,Q,A,981,81,900,12.1111
+11,19,Q,A,981,81,900,12.1111
 12,5,S,P,901,35,866,25.7429
 13,56,S,K,1009,205,804,4.922
 14,44,D,P,831,141,690,5.8936
@@ -24,7 +24,7 @@ rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> ProteinMPNN,Prote
 31,2,Q,P,395,7,388,56.4286
 34,11,M,E,389,20,369,19.45
 40,12,T,P,348,19,329,18.3158
-45,3,M,A,276,7,269,39.4286
+45,3,M,A,274,7,267,39.1429
 46,10,M,K,276,14,262,19.7143
 49,9,M,R,268,13,255,20.6154
 65,15,N,P,230,14,216,16.4286
@@ -34,12 +34,12 @@ rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> ProteinMPNN,Prote
 90,7,F,P,116,5,111,23.2
 97,17,Y,P,85,6,79,14.1667
 124,16,W,P,43,3,40,14.3333
-129,19,M,G,37,3,34,12.3333
+130,20,M,G,36,3,33,12.0
 135,18,M,Y,26,2,24,13.0
 
 # APPENDIX: substitutions with infinite ratio (no ProteinMPNN -> native replacement observed); rank_by_difference column holds the rank by forward count
 rank_by_difference,rank_by_ratio,source_aa,target_aa,native -> ProteinMPNN,ProteinMPNN -> native,difference,ratio
-1,,M,P,126,0,126,inf
+1,,M,P,125,0,125,inf
 2,,C,E,57,0,57,inf
 3,,C,R,53,0,53,inf
 4,,C,A,45,0,45,inf
