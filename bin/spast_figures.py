@@ -283,10 +283,27 @@ def write_topn_csv(out_path: str, n: int, by: str, region: str | None = None) ->
     print(f"# wrote {out_path}")
 
 
+def _lighten(color: str, amount: float = 0.35) -> tuple[float, float, float]:
+    """Blend ``color`` toward white by ``amount`` (0 = unchanged, 1 = white).
+
+    Used for the amino-acid highlight boxes: the raw property-group colors
+    are saturated enough to work as text color but too strong as a fill
+    behind black text, so cell/legend highlights use this softened version.
+    """
+    import matplotlib.colors as mcolors
+
+    r, g, b = mcolors.to_rgb(color)
+    return (r + (1 - r) * amount, g + (1 - g) * amount, b + (1 - b) * amount)
+
+
 def _rich_line(obj, transform, xc: float, yc: float,
                segments: list[tuple[str, str, str]], fontsize: float, renderer) -> None:
-    """Draw a sequence of (text, color, fontweight) segments left-to-right,
-    horizontally centered as a whole at ``(xc, yc)`` in ``transform`` units.
+    """Draw a sequence of (text, color, fontweight[, fontfamily[, highlight]])
+    segments left-to-right, horizontally centered as a whole at ``(xc, yc)``
+    in ``transform`` units.
+
+    ``highlight``, when given, draws the segment on a colored rounded-box
+    background instead of coloring the text itself.
 
     ``obj`` is whatever owns ``transform`` (an ``Axes`` or ``Figure``) --
     both expose a compatible ``.text()`` method. Passing the *final* (post-
@@ -295,9 +312,13 @@ def _rich_line(obj, transform, xc: float, yc: float,
     positions and causes visible overlap.
     """
     texts = [
-        obj.text(0, yc, text, transform=transform, fontsize=fontsize,
-                  color=color, fontweight=weight, ha="left", va="center", clip_on=False)
-        for text, color, weight in segments
+        obj.text(0, yc, seg[0], transform=transform, fontsize=fontsize,
+                  color=seg[1], fontweight=seg[2], ha="left", va="center", clip_on=False,
+                  **({"fontfamily": seg[3]} if len(seg) > 3 and seg[3] else {}),
+                  **({"bbox": dict(boxstyle="round,pad=0.3", facecolor=seg[4],
+                                    edgecolor="none")}
+                     if len(seg) > 4 and seg[4] else {}))
+        for seg in segments
     ]
     widths = []
     inv = transform.inverted()
@@ -312,16 +333,22 @@ def _rich_line(obj, transform, xc: float, yc: float,
 
 
 def _rich_pair_text(ax, xc: float, yc: float, src: str, dst: str,
-                     fontsize: float, renderer) -> None:
-    """Draw ``src->dst`` centered at axes-fraction ``(xc, yc)``, with each
-    amino-acid letter bolded and colored by its property group."""
-    segments = [(src, AA_GROUP_COLOR[src], "bold"),
-                (" -> ", "#444444", "normal"),
-                (dst, AA_GROUP_COLOR[dst], "bold")]
+                     fontsize: float, renderer, arrow_color: str = "#444444") -> None:
+    """Draw ``src -> dst`` centered at axes-fraction ``(xc, yc)``, with each
+    amino-acid letter bolded, black text, highlighted by its property-group
+    color (rather than coloring the letter itself)."""
+    # Myriad Pro has no arrow glyph; fall back to DejaVu Sans for just that
+    # segment so it doesn't render as a missing-glyph tofu box.
+    segments = [
+        (f" {src} ", "black", "bold", None, _lighten(AA_GROUP_COLOR[src])),
+        (" → ", arrow_color, "normal", "DejaVu Sans"),
+        (f" {dst} ", "black", "bold", None, _lighten(AA_GROUP_COLOR[dst])),
+    ]
     _rich_line(ax, ax.transAxes, xc, yc, segments, fontsize, renderer)
 
 
-def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None) -> None:
+def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None,
+                    shade_max: float | None = None) -> None:
     models = available_models(TABLE_MODELS, region)
     per_model = {m: get_ranked_pairs(m, n, by=by, region=region) for m in models}
     stat_label = "difference" if by == "difference" else "ratio"
@@ -333,34 +360,50 @@ def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None) ->
     n_rows = n + 1
     row_h = 1.0 / n_rows
 
+    shaded = shade_max is not None
+    header_fs = 19 if shaded else 15
+    rank_fs = 15 if shaded else 11
+    pair_fs = 16 if shaded else 12
+    title_fs = 18 if shaded else 17
+    legend_fs = 13 if shaded else 11
+    shade_color = "#888888"
+
     with plt.rc_context(_kde_plot_style()):
-        fig_h = 0.62 * n + 1.8
-        fig, ax = plt.subplots(figsize=(13, fig_h))
+        fig_h = 0.62 * n + 1.8 + (1.3 if shaded else 0.0)
+        fig_w = 11 if shaded else 13
+        fig, ax = plt.subplots(figsize=(fig_w, fig_h))
         # Reserve a fixed top margin (in figure fraction) for the title/legend,
         # set explicitly (no tight_layout()) so the axes position is final
         # *before* we measure/place any rich (multi-color) text against it --
         # tight_layout() run afterwards would shift the axes and desync the
         # fractional positions computed below, causing visible overlap.
         top_margin = 0.85 / fig_h
-        fig.subplots_adjust(left=0.01, right=0.99, bottom=0.02, top=1 - top_margin)
+        bottom_margin = (1.3 / fig_h) if shaded else 0.02
+        fig.subplots_adjust(left=0.01, right=0.99, bottom=bottom_margin, top=1 - top_margin)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
         ax.axis("off")
         fig.canvas.draw()  # populate a renderer we can measure text with
         renderer = fig.canvas.get_renderer()
 
-        # header row
+        # header row (shaded tables: bare text, no cell fill/border)
         y0 = 1 - row_h
-        ax.add_patch(plt.Rectangle((col_edges[0], y0), col_edges[1] - col_edges[0],
-                                    row_h, facecolor="#444444", edgecolor="#dddddd"))
+        header_color = "black" if shaded else "white"
+        if not shaded:
+            ax.add_patch(plt.Rectangle((col_edges[0], y0), col_edges[1] - col_edges[0],
+                                        row_h, facecolor="#444444", edgecolor="#dddddd"))
         ax.text((col_edges[0] + col_edges[1]) / 2, y0 + row_h / 2, "Rank",
-                ha="center", va="center", color="white", fontweight="bold", fontsize=12)
+                ha="center", va="center", color=header_color, fontweight="bold",
+                fontsize=header_fs)
         for c, model in enumerate(models):
             x0, x1 = col_edges[c + 1], col_edges[c + 2]
-            ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, row_h,
-                                        facecolor="#444444", edgecolor="#dddddd"))
-            ax.text((x0 + x1) / 2, y0 + row_h / 2, model, ha="center", va="center",
-                    color="white", fontweight="bold", fontsize=12)
+            if not shaded:
+                ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, row_h,
+                                            facecolor="#444444", edgecolor="#dddddd"))
+            label = "halophile vs.\nnon-halophile" if model == "Halophile" else model
+            label_fs = header_fs - 4 if model == "Halophile" else header_fs
+            ax.text((x0 + x1) / 2, y0 + row_h / 2, label, ha="center", va="center",
+                    color=header_color, fontweight="bold", fontsize=label_fs)
 
         # body rows
         for i in range(n):
@@ -368,39 +411,93 @@ def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None) ->
             yc = y0 + row_h / 2
             bg = "#f7f7f7" if i % 2 == 0 else "white"
 
-            ax.add_patch(plt.Rectangle((col_edges[0], y0), col_edges[1] - col_edges[0],
-                                        row_h, facecolor="#f2f2f2", edgecolor="#dddddd"))
+            if not shaded:
+                ax.add_patch(plt.Rectangle((col_edges[0], y0), col_edges[1] - col_edges[0],
+                                            row_h, facecolor="#f2f2f2", edgecolor="#dddddd"))
             ax.text((col_edges[0] + col_edges[1]) / 2, yc, str(i + 1),
-                    ha="center", va="center", fontweight="bold", fontsize=11)
+                    ha="center", va="center", fontweight="bold", fontsize=rank_fs)
 
             for c, model in enumerate(models):
                 x0, x1 = col_edges[c + 1], col_edges[c + 2]
-                ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, row_h,
-                                            facecolor=bg, edgecolor="#dddddd"))
                 p = per_model[model][i]
                 xc = (x0 + x1) / 2
-                _rich_pair_text(ax, xc, yc + row_h * 0.20, p.src, p.dst, 12, renderer)
-                stat = f"{p.difference:+d}" if by == "difference" else f"{p.ratio:.2f}"
-                ax.text(xc, yc - row_h * 0.24,
-                        f"fwd {p.forward}  bwd {p.backward}  {stat_label} {stat}",
-                        ha="center", va="center", fontsize=9, color="#555555")
+
+                if shade_max is not None:
+                    frac = max(0.0, min(1.0, p.difference / shade_max))
+                    # shade the cell left-to-right with a single color whose
+                    # opacity encodes the magnitude: an inset bar spanning
+                    # `frac` of the cell width, plus a full-width faint track
+                    # so the 0 -> shade_max scale stays visible at a glance.
+                    ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, row_h,
+                                                facecolor="#f2f2f2", edgecolor="#dddddd"))
+                    if frac > 0:
+                        ax.add_patch(plt.Rectangle((x0, y0), (x1 - x0) * frac, row_h,
+                                                    facecolor=shade_color,
+                                                    alpha=0.15 + 0.70 * frac,
+                                                    edgecolor="none"))
+                    ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, row_h,
+                                                facecolor="none", edgecolor="#dddddd"))
+                    _rich_pair_text(ax, xc, yc, p.src, p.dst, pair_fs, renderer)
+                else:
+                    ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, row_h,
+                                                facecolor=bg, edgecolor="#dddddd"))
+                    _rich_pair_text(ax, xc, yc + row_h * 0.20, p.src, p.dst, pair_fs, renderer)
+                    stat = f"{p.difference:+d}" if by == "difference" else f"{p.ratio:.2f}"
+                    ax.text(xc, yc - row_h * 0.24,
+                            f"fwd {p.forward}  bwd {p.backward}  {stat_label} {stat}",
+                            ha="center", va="center", fontsize=9, color="#555555")
 
         # Title + property-color legend live in the reserved top margin, placed
         # in figure-fraction coordinates so they're unaffected by the table's
         # own (fixed) axes position.
-        region_tag = f" ({region} residues)" if region else ""
+        region_tag = f" ({region})" if region else ""
+        title = f"Top residue substitutions{region_tag}"
         fig.text(
             0.5, 1 - 0.35 * top_margin,
-            f"Top {n} native->redesign substitution pairs by {stat_label}{region_tag}",
-            ha="center", va="center", fontsize=17, fontweight="bold",
+            title,
+            ha="center", va="center", fontsize=title_fs, fontweight="bold",
+            fontfamily="DejaVu Sans",
         )
-        legend_segments: list[tuple[str, str, str]] = []
+        legend_segments: list[tuple[str, str, str, str | None, tuple | None]] = []
         for i, (name, _, color) in enumerate(PROPERTY_GROUPS):
             if i:
-                legend_segments.append(("   ", "#444444", "normal"))
-            legend_segments.append((name, color, "bold"))
+                legend_segments.append(("   ", "#444444", "normal", None, None))
+            legend_segments.append((f" {name} ", "black", "bold", None, _lighten(color)))
         _rich_line(fig, fig.transFigure, 0.5, 1 - 0.82 * top_margin,
-                   legend_segments, 11, renderer)
+                   legend_segments, legend_fs, renderer)
+
+        if shaded:
+            # A reference scale bar for the cell shading: same left-to-white
+            # -> shade_color gradient as the cells, with ticks/label reading
+            # off the 0 -> shade_max range it encodes.
+            import matplotlib.colors as mcolors
+
+            left = 0.01 + col_edges[1] * 0.98
+            right = 0.01 + col_edges[2] * 0.98
+            cax = fig.add_axes([left, 0.85 / fig_h, right - left, 0.16 / fig_h])
+            base_rgb = np.array(mcolors.to_rgb(shade_color))
+            fracs = np.linspace(0.0, 1.0, 256)
+            alphas = 0.15 + 0.70 * fracs
+            rgb = base_rgb[None, :] * alphas[:, None] + (1 - alphas[:, None])
+            grad_img = np.concatenate(
+                [rgb, np.ones((256, 1))], axis=1
+            ).reshape(1, 256, 4)
+            cax.imshow(grad_img, aspect="auto", extent=[0, shade_max, 0, 1])
+            cax.set_xlim(0, shade_max)
+            cax.set_ylim(0, 1)
+            cax.set_yticks([])
+            cax.set_xticks([0, shade_max / 2, shade_max])
+            cax.set_xticklabels([f"{0:,.0f}", f"{shade_max / 2:,.0f}", f"{shade_max:,.0f}"],
+                                 fontsize=legend_fs - 1)
+            ticklabels = cax.get_xticklabels()
+            ticklabels[0].set_ha("left")
+            ticklabels[-1].set_ha("right")
+            cax.tick_params(length=3, pad=2)
+            for spine in cax.spines.values():
+                spine.set_visible(False)
+            cax.set_xlabel("(# forward substitutions)\n− (# backward substitutions)",
+                            fontsize=legend_fs - 1, labelpad=4, fontfamily="DejaVu Sans")
+
         fig.savefig(out_path, dpi=200)
         plt.close(fig)
     print(f"# wrote {out_path}")
@@ -415,6 +512,10 @@ def main() -> None:
             model, os.path.join(OUT_DIR, f"{model.lower()}_substitution_heatmap.png")
         )
     fig_top_pairs(os.path.join(OUT_DIR, "top_substitution_pairs.png"))
+    # Upper bound for the shaded-difference tables, chosen per region so the
+    # observed max difference (region=None ~5988, surface ~3730, core ~5068)
+    # sits comfortably inside the scale without wasting most of the gradient.
+    SHADE_MAX = {None: 6000, "surface": 4000, "core": 5500}
     for n in (10, 15):
         prefix = f"top{n}_substitutions"
         for by, tag in [("difference", "by_difference"), ("ratio", "by_ratio")]:
@@ -422,6 +523,11 @@ def main() -> None:
             os.makedirs(sub_dir, exist_ok=True)
             write_topn_csv(os.path.join(sub_dir, f"{prefix}.csv"), n, by)
             fig_topn_table(os.path.join(sub_dir, f"{prefix}_table.png"), n, by)
+            if by == "difference":
+                fig_topn_table(
+                    os.path.join(sub_dir, f"{prefix}_table_shaded.png"),
+                    n, by, shade_max=SHADE_MAX[None],
+                )
             for region in ("surface", "core"):
                 write_topn_csv(
                     os.path.join(sub_dir, f"{prefix}_{region}.csv"),
@@ -431,6 +537,11 @@ def main() -> None:
                     os.path.join(sub_dir, f"{prefix}_{region}_table.png"),
                     n, by, region=region,
                 )
+                if by == "difference":
+                    fig_topn_table(
+                        os.path.join(sub_dir, f"{prefix}_{region}_table_shaded.png"),
+                        n, by, region=region, shade_max=SHADE_MAX[region],
+                    )
 
 
 if __name__ == "__main__":
