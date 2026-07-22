@@ -1,0 +1,49 @@
+Substitution table: native -> HaloMPNN
+Top amino-acid pairs by forward-vs-backward replacement difference and ratio
+(forward = native -> HaloMPNN; backward = HaloMPNN -> native; 449936 substitutions over 1340983 columns).
+
+rank  by DIFFERENCE                by RATIO                  
+      pair    fwd  bwd   diff      pair    fwd  bwd  ratio   
+   1  Q->E  11717  544 +11173      M->P   310    4  77.50    
+   2  N->D  8529  582  +7947       M->E  1849   40  46.23    
+   3  I->V  11014 3158  +7856      Q->P   993   22  45.14    
+   4  S->A  10375 3486  +6889      M->D   619   23  26.91    
+   5  K->E  6697  797  +5900       Q->D  4119  170  24.23    
+   6  Q->A  5734  578  +5156       Q->E  11717  544  21.54   
+   7  K->R  8269 3187  +5082       I->P   485   23  21.09    
+   8  T->E  6568 1525  +5043       N->P   757   37  20.46    
+   9  M->L  5284  424  +4860       M->R  1399   74  18.91    
+  10  Q->R  5533  794  +4739       F->E  1466   85  17.25    
+  11  I->L  7199 2507  +4692       M->A  2761  162  17.04    
+  12  A->E  8317 3877  +4440       I->E  3213  195  16.48    
+  13  S->E  5520 1156  +4364       N->D  8529  582  14.65    
+  14  V->E  4921  900  +4021       M->L  5284  424  12.46    
+  15  Q->D  4119  170  +3949       Y->P   319   26  12.27    
+  16  N->E  4238  361  +3877       N->E  4238  361  11.74    
+  17  K->A  5149 1367  +3782       W->P   174   15  11.60    
+  18  S->D  4865 1096  +3769       W->E   787   70  11.24    
+  19  T->A  5125 1403  +3722       F->P   321   29  11.07    
+  20  L->E  4512 1031  +3481       H->P   482   44  10.95    
+
+Appendix: substitutions with infinite ratio (no HaloMPNN -> native replacement observed)
+----------------------------------------------------------------------------------------
+rank  pair      fwd  bwd  ratio
+   1  C->A     2429    0    inf
+   2  C->V     1000    0    inf
+   3  C->T      798    0    inf
+   4  C->L      662    0    inf
+   5  C->S      471    0    inf
+   6  C->E      443    0    inf
+   7  C->R      336    0    inf
+   8  C->D      250    0    inf
+   9  C->G      174    0    inf
+  10  C->N      163    0    inf
+  11  C->H      131    0    inf
+  12  C->P      129    0    inf
+  13  C->I      128    0    inf
+  14  C->Q      121    0    inf
+  15  C->F      119    0    inf
+  16  C->Y       86    0    inf
+  17  C->K       83    0    inf
+  18  C->M       71    0    inf
+  19  C->W       20    0    inf
