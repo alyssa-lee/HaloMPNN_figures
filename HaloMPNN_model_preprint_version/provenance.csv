@@ -1,0 +1,2 @@
+dataset_id,min_length,min_plddt,seqid,added_seqs_to_cluster,added_seqs_fraction,downsample_to_size,input_fasta,exclude_ids,experiment_id,num_neighbors,backbone_noise,num_epochs,batch_size,num_examples_per_epoch,max_protein_length
+no_membrane,50,80.0,0.2,,,40000,/scratch/all239/shared_HaloMPNN_data/fasta/extreme_halo_afdb_seqs_to_cluster.fasta,/scratch/all239/shared_HaloMPNN_data/fasta/2026-06-30_excluded.txt,epochs1000,48,0.2,1000,5000,1000,5000

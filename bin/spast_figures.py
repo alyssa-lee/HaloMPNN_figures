@@ -45,8 +45,8 @@ TABLE_MODELS = MODELS
 # Amino-acid ordering/grouping matching the reference "E. coli" composition
 # figure: positive, negative, polar, apolar, other.
 PROPERTY_GROUPS: list[tuple[str, str, str]] = [
-    ("Positive", "RK", "#e15759"),
-    ("Negative", "DE", "#3b6fa0"),
+    ("Positive", "RK", "#3b6fa0"),
+    ("Negative", "DE", "#e15759"),
     ("Polar", "NQST", "#1b9e77"),
     ("Apolar", "ILMFWYV", "#d4a83b"),
     ("Other", "ACGHP", "#8ec9c4"),
@@ -365,7 +365,7 @@ def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None,
     rank_fs = 15 if shaded else 11
     pair_fs = 16 if shaded else 12
     title_fs = 18 if shaded else 17
-    legend_fs = 13 if shaded else 11
+    legend_fs = 16 if shaded else 14
     shade_color = "#888888"
 
     with plt.rc_context(_kde_plot_style()):
@@ -401,7 +401,7 @@ def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None,
                 ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, row_h,
                                             facecolor="#444444", edgecolor="#dddddd"))
             label = "halophile vs.\nnon-halophile" if model == "Halophile" else model
-            label_fs = header_fs - 4 if model == "Halophile" else header_fs
+            label_fs = header_fs - 1 if model == "Halophile" else header_fs
             ax.text((x0 + x1) / 2, y0 + row_h / 2, label, ha="center", va="center",
                     color=header_color, fontweight="bold", fontsize=label_fs)
 
@@ -505,13 +505,15 @@ def fig_topn_table(out_path: str, n: int, by: str, region: str | None = None,
 
 def main() -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
-    fig_acidic_basic_net_flux(os.path.join(OUT_DIR, "acidic_basic_net_flux.png"))
-    fig_surface_vs_core_flux(os.path.join(OUT_DIR, "surface_vs_core_flux.png"))
+    other_dir = os.path.join(OUT_DIR, "other")
+    os.makedirs(other_dir, exist_ok=True)
+    fig_acidic_basic_net_flux(os.path.join(other_dir, "acidic_basic_net_flux.png"))
+    fig_surface_vs_core_flux(os.path.join(other_dir, "surface_vs_core_flux.png"))
     for model in MODELS:
         fig_model_heatmap(
-            model, os.path.join(OUT_DIR, f"{model.lower()}_substitution_heatmap.png")
+            model, os.path.join(other_dir, f"{model.lower()}_substitution_heatmap.png")
         )
-    fig_top_pairs(os.path.join(OUT_DIR, "top_substitution_pairs.png"))
+    fig_top_pairs(os.path.join(other_dir, "top_substitution_pairs.png"))
     # Upper bound for the shaded-difference tables, chosen per region so the
     # observed max difference (region=None ~5988, surface ~3730, core ~5068)
     # sits comfortably inside the scale without wasting most of the gradient.

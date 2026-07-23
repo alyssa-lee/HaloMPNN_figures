@@ -31,10 +31,10 @@ from plot_metric_pairs import (
     INC_COLOR, DEC_COLOR, FLAT_COLOR, nice_ticks, category_axis_label,
 )
 
-FONTSIZE = 34
-TITLE_SIZE = 36
-TICK_SIZE = 26
-LEGEND_SIZE = 34
+FONTSIZE = 48
+TITLE_SIZE = 50
+TICK_SIZE = 36
+LEGEND_SIZE = 48
 
 
 def poster_style() -> dict:
@@ -78,12 +78,12 @@ def read_metric_values_with_ids(path: str):
 
 def _point_style(n: int) -> tuple[float, float]:
     if n <= 60:
-        return 70.0, 0.9
+        return 140.0, 0.9
     if n <= 300:
-        return 40.0, 0.75
+        return 80.0, 0.75
     if n <= 1000:
-        return 20.0, 0.55
-    return 11.0, 0.40
+        return 40.0, 0.55
+    return 22.0, 0.40
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -137,11 +137,11 @@ def main(argv: list[str] | None = None) -> int:
     with plt.rc_context(poster_style()):
         fig, axes = plt.subplots(
             2, n_cols, squeeze=False,
-            figsize=(max(8.6 * n_cols, 8.8), 17.0),
+            figsize=(max(9.6 * n_cols, 9.8), 25.5),
             constrained_layout=False,
         )
-        fig.subplots_adjust(left=0.08, right=0.98, top=0.94, bottom=0.17,
-                            wspace=0.75, hspace=0.62)
+        fig.subplots_adjust(left=0.08, right=0.98, top=0.81, bottom=0.23,
+                            wspace=0.85, hspace=1.5)
 
         for j, key in enumerate(metrics):
             wrapped = wrap(METRIC_LABELS.get(key, key.replace("_", " ")))
@@ -180,21 +180,20 @@ def main(argv: list[str] | None = None) -> int:
                             linewidth=1.6, zorder=1)
                     ax.scatter(v1, v2, s=size, c=colors, alpha=alpha,
                                edgecolors="none", zorder=3)
-                    # Mark the highlighted protein pair with a black star,
-                    # only on the surface negative % panels. Top row matches
-                    # on both protein1 and protein2; the bottom (redesign)
-                    # row matches on protein1 only, since protein2 there is
-                    # the redesign of the same protein.
-                    if key == "negative_pct":
-                        star_idx = [
-                            k for k in range(len(v1))
-                            if p1[k] == args.star_protein1
-                            and (i == 1 or p2[k] == args.star_protein2)
-                        ]
-                        if star_idx:
-                            ax.scatter(np.asarray(v1)[star_idx], np.asarray(v2)[star_idx],
-                                       marker="*", s=1400, color="black",
-                                       edgecolors="none", zorder=4)
+                    # Mark the highlighted protein pair with a black star in
+                    # every panel. Top row matches on both protein1 and
+                    # protein2; the bottom (redesign) row matches on
+                    # protein1 only, since protein2 there is the redesign of
+                    # the same protein.
+                    star_idx = [
+                        k for k in range(len(v1))
+                        if p1[k] == args.star_protein1
+                        and (i == 1 or p2[k] == args.star_protein2)
+                    ]
+                    if star_idx:
+                        ax.scatter(np.asarray(v1)[star_idx], np.asarray(v2)[star_idx],
+                                   marker="*", s=1400, color="black",
+                                   edgecolors="none", zorder=4)
                     ax.set_xlim(lim)
                     ax.set_ylim(lim)
                     ax.set_xticks(ticks)
@@ -216,15 +215,23 @@ def main(argv: list[str] | None = None) -> int:
 
         handles = [
             Line2D([0], [0], marker="o", linestyle="none", color=INC_COLOR,
-                   markersize=14, label="increase"),
+                   markersize=32, label="increase"),
             Line2D([0], [0], marker="o", linestyle="none", color=DEC_COLOR,
-                   markersize=14, label="decrease"),
+                   markersize=32, label="decrease"),
             Line2D([0], [0], marker="*", linestyle="none", color="black",
-                   markersize=24, label="Acetyl-CoA synthetase"),
+                   markersize=48, label="Acetyl-CoA synthetase"),
         ]
         fig.legend(handles=handles, loc="lower center",
-                   bbox_to_anchor=(0.5, 0.01), ncol=3, frameon=False,
+                   bbox_to_anchor=(0.5, 0.02), ncol=3, frameon=False,
                    fontsize=LEGEND_SIZE)
+
+        row_titles = ["halophile native vs. non-halophile native",
+                      "HaloMPNN redesign vs. non-halophile native"]
+        ROW_TITLE_SIZE = TITLE_SIZE + 16
+        for i, title in enumerate(row_titles):
+            pos = axes[i][0].get_position()
+            fig.text(0.08, pos.y1 + 0.07, title, ha="left", va="bottom",
+                      fontsize=ROW_TITLE_SIZE, fontweight="bold")
 
         out_dir = os.path.dirname(args.out)
         if out_dir:
