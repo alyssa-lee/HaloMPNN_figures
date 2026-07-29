@@ -57,11 +57,22 @@
 %\usepackage[cmintegrals,cmbraces]{newtxmath} % if you want Garamond-like math symbols
 %\setmainfont[Numbers=Lining]{TeX Gyre Heros} % (sans serif)
 
-% if you want Montserrat
-\usepackage[defaultfam,  light,  tabular,  lining]{montserrat}
-\makeatletter
-\def\bfseries@sf{bold} % if you want a different bold w/montserrat change this
-\makeatother
+% Myriad Pro (requires XeLaTeX or LuaLaTeX; font files bundled in fonts/MyriadPro)
+\usepackage{fontspec}
+\setmainfont{MyriadPro}[
+  Path = fonts/MyriadPro/,
+  UprightFont = MyriadPro-Regular.otf,
+  BoldFont = MyriadPro-Bold.otf,
+  ItalicFont = MyriadPro-It.ttf,
+  BoldItalicFont = MyriadPro-BoldIt.otf
+]
+\setsansfont{MyriadPro}[
+  Path = fonts/MyriadPro/,
+  UprightFont = MyriadPro-Regular.otf,
+  BoldFont = MyriadPro-Bold.otf,
+  ItalicFont = MyriadPro-It.ttf,
+  BoldItalicFont = MyriadPro-BoldIt.otf
+]
 
 %%%%%%%%%%%%% spacing %%%%%%%%%%%%%
 \setlength{\parskip}{.75ex plus 0.25ex minus 0.25ex} % slight space b/w paragraphs

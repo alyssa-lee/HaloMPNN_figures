@@ -9,10 +9,9 @@
 \hline
 median (non-halophile) & 5.71 & 20.74 & 19.39 & 10.68 & 30.65 \\
 median (halophile) & 4.53 & 30.63 & 13.46 & 7.04 & 25.70 \\
-mean $\Delta$ & -1.39 & +9.53 & -5.71 & -3.73 & -4.55 \\
 \hline
 \end{tabular}
-\caption{Comparison of Protein Properties Between Non-Halophiles and Halophiles}
+\caption{Median predicted pI, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \% for 1,433 halophilic proteins and 1,433 non-halophilic homologs. Halophilic and non-halophilic species are listed in \Cref{tab:halophile_sets_filtered}.}
 \label{tab:protein_properties}
 \end{table}
 
@@ -30,7 +29,7 @@ ProteinMPNN vs. native & -0.30 & +3.67 & 0.00 \text{ (ns)} & -1.97 & +0.23 \text
 HyperMPNN vs. native & 0.00 \text{ (ns)} & +5.33 & +3.81 & -2.09 & -0.05 \text{ (ns)} \\
 \hline
 \end{tabular}
-\caption{Mean change in predicted isoelectric point, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \% comparing halophilic to non-halophilic homologs and comparing non-halophilic proteins before/after redesign with HaloMPNN, SolubleMPNN, ProteinMPNN, and HyperMPNN. All differences significant at $p<0.001$ with BH-adjusted sign test unless marked $p<0.01$ or ns (not significant).}
+\caption{Mean change in predicted pI, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \%. The first row compares natural halophilic to non-halophilic homologs; the remaining rows compare each non-halophilic protein before and after redesign with the indicated model. Significance was assessed with a BH-adjusted sign test ($p<0.001$ unless otherwise noted; ns = not significant) (\Cref{tab:sign_tests}).}
 \label{tab:redesign_comparison}
 \end{table}
  
@@ -52,7 +51,7 @@ core large hydrophobic \% & HaloMPNN & $<$ & \small$^{***}$ & HyperMPNN & $<$ & 
 \bottomrule
 \end{tabular}%
 }
-\caption{Relative ordering of values between redesigns with various MPNN models for predicted isoelectric point, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \%. BH-adjusted sign test was used to test significance.\\ \vspace{2mm}
+\caption{Relative ordering of values between redesigns with various MPNN models for predicted isoelectric point, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \%. BH-adjusted sign test was used to test significance (\Cref{tab:sign_tests}).\\ \vspace{2mm}
 \small \textbf{Legend}\\
 \begin{tabular}{@{}r l@{}}
 $*$ & $p<0.05$ \\
