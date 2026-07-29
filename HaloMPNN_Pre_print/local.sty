@@ -1,6 +1,14 @@
 \ProvidesPackage{local}
 
 %%%%%%%%%%%%% general document control %%%%%%%%%%%%%%%%
+\usepackage{microtype} % font expansion/character protrusion; lets ragged-right text
+                       % pack more tightly and reduces "Overfull \hbox" warnings
+                       % without relying on hyphenation
+\setlength{\emergencystretch}{2em} % allow a bit of extra stretch as a last resort
+\hfuzz=2pt      % don't warn about overfull hboxes smaller than this
+\vfuzz=2pt      % don't warn about overfull vboxes smaller than this
+\hbadness=5000  % don't warn about underfull hboxes below this badness
+\vbadness=5000  % don't warn about underfull vboxes below this badness
 \usepackage[document]{ragged2e} % right justify (comment to center justify text
 \usepackage{multicol} % two-column formatting 
 \usepackage{comment}  % for block comments
@@ -17,7 +25,8 @@
 \definecolor{Highlight}{HTML}{CC0033} 
 
 %%%%%%%%%%%%% figures and tables and captions %%%%%%%%%%%%%%%%
-\usepackage{graphicx} 
+\usepackage{graphicx}
+\usepackage{float} % provides the [H] "here, exactly" float placement specifier
 \usepackage[margin=10pt,font=small,labelfont=bf,labelsep=colon,justification=raggedright,singlelinecheck=false,format=plain]{caption}
 \DeclareCaptionFont{Highlight}{\color{Highlight}}
 \captionsetup{labelfont={Highlight,bf}}
@@ -67,6 +76,7 @@
 \usepackage{gensymb} % nice \degree 
 \usepackage[autostyle]{csquotes} % nice quotes using \enquote{}
 \usepackage[english]{babel} % multilingual hyphenation support
+\usepackage[none]{hyphenat} % disable automatic hyphenation (no words broken across lines)
 
 %%%%%%%%%%%%% section / subsection titles %%%%%%%%%%%%%%%%
 \usepackage{titlesec} % change the "sffamily" to "rmfamily" if you switch to serif fonts
@@ -74,11 +84,11 @@
   {\sffamily\normalsize\bfseries\color{Highlight}}
   {\thesection}{1em}
   {\MakeUppercase}
-  
+
 \titleformat{\subsection}
   {\sffamily\normalsize\bfseries\color{Highlight}}
   {\thesection}{1em}{}
-  
+
 \titleformat{\subsubsection}
   {\sffamily\small\bfseries\color{Highlight}}
   {\thesection}{1em}{}
@@ -96,15 +106,15 @@
 
 \begin{flushleft}
     \begin{adjustwidth}{0in}{.5in} % a bit more margin for the title
-        \begin{Huge} 
-            \begin{spacing}{.9} 
+        \begin{Huge}
+            \begin{spacing}{.9}
             \textbf{\@title}
             \end{spacing}
         \end{Huge}
     \end{adjustwidth}
     \bigskip
     \linespread{1}
-    \@author 
+    \@author
 \end{flushleft}\egroup
 }
 \makeatother

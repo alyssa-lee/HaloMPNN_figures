@@ -5,66 +5,90 @@
 \newpage
 
 %%%%%%%%%%%%% Figure: Overview
-\begin{figure}
+\begin{figure}[H]
 \centering
 \begin{subcaptiongroup}
-\phantomcaption\label{fig:1A} % add one of these for each subpanel
-\phantomcaption\label{fig:1B} % add one of these for each subpanel
+\phantomcaption\label{fig:overviewA} % add one of these for each subpanel
+\phantomcaption\label{fig:overviewB} % add one of these for each subpanel
 \end{subcaptiongroup}
 \includegraphics[width=1\textwidth]{figs/fig1.pdf}
 \caption{\textcolor{Highlight}{\textbf{Overview.}}\\
 }
-\label{fig:1}
+\label{fig:overview}
 
 \end{figure}
 
 
 
 %%%%%%%%%%%%% Figure: Halophile vs nonhalophile homologs
-\begin{figure}
+% NOTE: the full caption (image + short title + long panel-by-panel description)
+% no longer fits on one page. LaTeX floats cannot split across a page break, so
+% the descriptive text below is pulled out of \caption{} and placed as ordinary
+% (page-breakable) text right after the figure, styled to match the caption font.
+% Placement is forced to [H] (exactly here) so the figure can't float to a later
+% page while the plain-text description (which isn't a float) stays in place --
+% that reordering previously made the description appear before the figure.
+\begin{figure}[H]
 \centering
 \begin{subcaptiongroup}
-\phantomcaption\label{fig:2A} % add one of these for each subpanel
-\phantomcaption\label{fig:2B} % add one of these for each subpanel
+\phantomcaption\label{fig:natural_propertiesA} % add one of these for each subpanel
+\phantomcaption\label{fig:natural_propertiesB} % add one of these for each subpanel
 \end{subcaptiongroup}
 \includegraphics[width=1\textwidth]{figs/fig2.pdf}
-\caption{\textcolor{Highlight}{\textbf{Natural halophilic proteins have properties distinct from non-halophilic homologs.}}\\
-(A) Halophilic proteins show lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues compared to their non-halophilic homologs (p < 0.001 for all metrics). Paired halophile/non-halophile homologs (N=1433) across sets of species from Paul et al. 2008.\\
-(B) Illustrative example: Acetyl-CoA synthetase from halophile \textit{Haloarcula marismortui} has more negative charges on the surface compared to non-halophile homologs. Structures shown: AlphaFold predicted structure of Q5UXS3 (\textit{Haloarcula marismortui}), AlphaFold predicted structure of Q88EH6 (\textit{Pseudomonas putida}), experimentally determined structure of Q8ZKF6 (PDB:1PG4, \textit{Salmonella typhimurium}).
-}
-\label{fig:2}
-
+\caption{\textcolor{Highlight}{\textbf{Natural halophilic proteins have properties distinct from non-halophilic homologs.}}}
+\label{fig:natural_properties}
 \end{figure}
 
-
-%%%%%%%%%%%%% Figure: Redesign of non-halophilic proteins with HaloMPNN
-\begin{figure}
-\centering
-\begin{subcaptiongroup}
-\phantomcaption\label{fig:3A} % add one of these for each subpanel
-\phantomcaption\label{fig:3B} % add one of these for each subpanel
-\phantomcaption\label{fig:3C} % add one of these for each subpanel
-\end{subcaptiongroup}
-\includegraphics[width=1\textwidth]{figs/fig3.pdf}
-\caption{\textcolor{Highlight}{\textbf{Redesign of non-halophilic proteins with HaloMPNN approximates properties of natural halophilic proteins.}}\\
+{\small\raggedright
+(A) Halophilic proteins show lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues compared to their non-halophilic homologs (p < 0.001 for all metrics). Paired halophile/non-halophile homologs (N=1433) across sets of species from Paul et al. 2008.\\
+(B) Illustrative example: Acetyl-CoA synthetase from halophile \textit{Haloarcula marismortui} has more negative charges on the surface compared to non-halophile homologs. Structures shown: AlphaFold predicted structure of Q5UXS3 (\textit{Haloarcula marismortui}), AlphaFold predicted structure of Q88EH6 (\textit{Pseudomonas putida}), experimentally determined structure of Q8ZKF6 (PDB:1PG4, \textit{Salmonella typhimurium}).
 (A) We redesigned non-halophile proteins (N=1433) from paired homologs across sets of species from Paul et al. 2008. HaloMPNN redesigns show lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues compared to pre-redesign (p < 0.001 for all metrics).\\
 (B) Non-halophile Psuedomonas putida Acetyl-CoA synthetase redesigned with HaloMPNN has lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues after redesign.\\
 (C) Alginate lyase redesigned with HaloMPNN has lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues after redesign.\\
-}
-\label{fig:3}
-\end{figure}
+\par}
 
+\newpage
 
 %%%%%%%%%%%%% Figure: Comparing models
-\begin{figure}
+\begin{figure}[H]
 \centering
-\includegraphics[width=1\textwidth]{figs/fig4.png}
-\caption{\textcolor{Highlight}{\textbf{HaloMPNN designs proteins towards halophilic properties more effectively than SolubleMPNN, ProteinMPNN, or HyperMPNN.}}\\
+\includegraphics[width=1\textwidth]{figs/fig4.pdf}
+\caption{\textcolor{Highlight}{\textbf{HaloMPNN designs proteins towards halophilic properties more effectively\\ than SolubleMPNN, ProteinMPNN, or HyperMPNN.}}\\
 Change in isoelectric point, \% negatively charged surface residues, \% positively charged surface residues, \% large hydrophobic surface residues, and \% large hydrophobic core residues from before to after redesign (N=1433). Change in each metric between non-halophilic and halophilic homologs is also shown for comparison. \\
 Outliers where $|\Delta$ core large hydrophobic \%$| = 100$ were removed for the SolubleMPNN and ProteinMPNN redesigns of Q3B143, a small protein with few core residues.
 }
-\label{fig:4}
+\label{fig:model_comparison}
 \end{figure}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SUPPLEMENTAL Tables
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}} % <- renumbers remaining tables as S1, S2, ...
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{c >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.3cm} c c}
+\toprule
+Set & Halophile & Non-halophile & Reason for pairing & $N$ (pre-filter) & $N$ \\
+\midrule
+I   & \textit{Salinibacter ruber}       & \textit{Pelodictyon luteolum}      & Both bacteria                                          & 589  & 588 \\
+II  & \textit{Haloarcula marismortui}   & \textit{Pseudomonas putida}        & Similar GC content, one archaea, one bacteria          & 324  & 321 \\
+III & \textit{Haloarcula marismortui}   & \textit{Methanosaeta thermophila}  & Both archaea, one thermophilic non-halophile           & 500  & 495 \\
+IV  & \textit{Natronomonas pharaonis}   & \textit{Methanocella arvoryzae}    & Both archaea, one methanogenic non-halophile           & 582  & 29  \\
+\midrule
+\multicolumn{4}{r}{Total} & 1995 & 1433 \\
+\bottomrule
+\end{tabular}
+\caption{Halophile/non-halophile homolog pairs used for redesign, before and after filtering.}
+\label{tab:halophile_sets_filtered}
+\end{table}
+
+\input{stats/sign_tests_table.tex}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % SUPPLEMENTAL Figures
@@ -75,40 +99,22 @@ Outliers where $|\Delta$ core large hydrophobic \%$| = 100$ were removed for the
 
 
 %%%%%%%%%%%%% Figure 
-\begin{figure}
+\begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{figs/pIDistribution.png}
 \caption{\textcolor{Highlight}{\textbf{Predicted isoelectric point of proteins from HaloDom database.}}\\
 The IPC2.0 predicted isoelectric point distribution of the HaloDom "extreme" halophile category is skewed left compared to the "moderate" and "slight" distributions.
 }
-\label{fig:S1}
+\label{fig:S_pI_distribution}
 
 \end{figure}
 
-%%%%%%%%%%%%% Figure 
-\begin{figure}
+\begin{figure}[H]
 \centering
-\includegraphics[width=1\textwidth]{figs/scatter_grid_ecoli_redesigns.png}
-\caption{\textcolor{Highlight}{\textbf{Redesign of non-halophilic \textit{E. coli} proteome with HaloMPNN.}}\\ 
-We redesigned \textit{Escherichia coli} proteins with HaloMPNN, SolubleMPNN, and ProteinMPNN.\\
-}
-\label{fig:S2}
-\end{figure}
-
-\begin{figure}
-\centering
-\includegraphics[width=1\textwidth]{figs/histogram_ecoli_redesigns.png}
-\caption{\textcolor{Highlight}{\textbf{Redesign of non-halophilic \textit{E. coli} proteome with HaloMPNN.}}\\ 
-We redesigned \textit{Escherichia coli} proteins with HaloMPNN, SolubleMPNN, and ProteinMPNN.\\
-}
-\label{fig:S3}
-\end{figure}
-
-\begin{figure}
-\centering
+\includegraphics[width=1\textwidth]{figs/hist_joint_grid_ecoli_HaloMPNN.png}
 \includegraphics[width=1\textwidth]{figs/ecoli_delta_boxplots_row.png}
 \caption{\textcolor{Highlight}{\textbf{Redesign of non-halophilic \textit{E. coli} proteome with HaloMPNN.}}\\ 
 We redesigned \textit{Escherichia coli} proteins with HaloMPNN, SolubleMPNN, and ProteinMPNN.\\
 }
-\label{fig:S4}
+\label{fig:S_ecoli_redesign}
 \end{figure}
