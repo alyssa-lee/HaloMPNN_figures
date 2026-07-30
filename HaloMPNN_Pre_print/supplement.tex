@@ -1,0 +1,106 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Supplementary material: figures first, then tables
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SUPPLEMENTAL Figures
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\beginsupplement % <- renumbers everything and starts figure naming with "S" per local.sty
+
+
+
+%%%%%%%%%%%%% Figure 
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{figs/figS1_pI_distribution.png}
+\caption{\textcolor{Highlight}{\textbf{Predicted isoelectric point of proteins from HaloDom database.}}\\
+IPC2.0 predicted isoelectric point distributions (kernel density estimation) for proteins from HaloDom "extreme," "moderate," and "slight" halotolerant species.
+}
+\label{fig:S_pI_distribution}
+
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{figs/figS2a_ecoli_hist_joint_grid.png}
+\includegraphics[width=1\textwidth]{figs/figS2b_ecoli_delta_boxplots.png}
+\caption{\textcolor{Highlight}{\textbf{Redesign of non-halophilic \textit{E. coli} proteome with HaloMPNN.}}\\
+Redesign of 4,229 \textit{Escherichia coli} proteins with HaloMPNN, SolubleMPNN, and ProteinMPNN.\\
+}
+\label{fig:S_ecoli_redesign}
+\end{figure}
+
+%%%%%%%%%%%%% Figure: HaloMPNN training curves
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{figs/figS3a_training_accuracy.png}\\[2ex]
+\includegraphics[width=1\textwidth]{figs/figS3b_training_perplexity.png}
+\caption{\textcolor{Highlight}{\textbf{HaloMPNN training curves.}}\\
+Sequence recovery accuracy (top) and perplexity (bottom) on the training and validation splits over the 1,000 training epochs (57,736 optimizer steps). Final values were 0.518 (train) and 0.498 (validation) for accuracy, and 4.699 (train) and 5.028 (validation) for perplexity. Training hyperparameters are listed in \Cref{tab:training_hyperparameters}.
+}
+\label{fig:S_training_curves}
+\end{figure}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SUPPLEMENTAL Tables
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setcounter{table}{0}
+\renewcommand{\thetable}{S\arabic{table}} % <- renumbers remaining tables as S1, S2, ...
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{c >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.3cm} c c}
+\toprule
+Set & Halophile & Non-halophile & Reason for pairing & $N$ (pre-filter) & $N$ \\
+\midrule
+I   & \textit{Salinibacter ruber}       & \textit{Pelodictyon luteolum}      & Both bacteria                                          & 589  & 588 \\
+II  & \textit{Haloarcula marismortui}   & \textit{Pseudomonas putida}        & Similar GC content, one archaea, one bacteria          & 324  & 321 \\
+III & \textit{Haloarcula marismortui}   & \textit{Methanosaeta thermophila}  & Both archaea, one thermophilic non-halophile           & 500  & 495 \\
+IV  & \textit{Natronomonas pharaonis}   & \textit{Methanocella arvoryzae}    & Both archaea, one methanogenic non-halophile           & 582  & 29  \\
+\midrule
+\multicolumn{4}{r}{Total} & 1995 & 1433 \\
+\bottomrule
+\end{tabular}
+\caption{Halophile/non-halophile homolog pairs. Pairs of species chosen by Paul et al. 2008~\citep{Paul2008} were reused here. Homolog pairs were computed as reciprocal best hits and filtered for AlphaFoldDB data availability (Methods).}
+\label{tab:halophile_sets_filtered}
+\end{table}
+
+\input{stats/sign_tests_table.tex}
+
+%%%%%%%%%%%%% Table: training hyperparameters
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Hyperparameter & Value \\
+\midrule
+\texttt{num\_epochs}                & 1000 \\
+\texttt{save\_model\_every\_n\_epochs} & 10 \\
+\texttt{reload\_data\_every\_n\_epochs} & 2 \\
+\texttt{num\_examples\_per\_epoch}   & 1000 \\
+\texttt{batch\_size}                & 5000 \\
+\texttt{max\_protein\_length}       & 5000 \\
+\texttt{hidden\_dim}                & 128 \\
+\texttt{num\_encoder\_layers}       & 3 \\
+\texttt{num\_decoder\_layers}       & 3 \\
+\texttt{num\_neighbors}             & 48 \\
+\texttt{dropout}                    & 0.1 \\
+\texttt{backbone\_noise}            & 0.2 \\
+\texttt{rescut}                     & 3.5 \\
+\texttt{gradient\_norm}             & -1.0 \\
+\texttt{mixed\_precision}           & True \\
+\bottomrule
+\end{tabular}
+\caption{Hyperparameters used to train HaloMPNN. Parameter names follow the ProteinMPNN training script~\citep{ProteinMPNN}; the model architecture was left unchanged from ProteinMPNN. Training and validation curves are shown in \Cref{fig:S_training_curves}.}
+\label{tab:training_hyperparameters}
+\end{table}
+
+% NOTE: the acetyl-CoA synthetase and BoPL17 per-protein metric tables are main
+% tables (tab:acetyl_coa_metrics, tab:bopl17_metrics) and live in table.tex.

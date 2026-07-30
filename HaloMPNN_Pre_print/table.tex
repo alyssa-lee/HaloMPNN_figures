@@ -24,12 +24,12 @@ median (halophile) & 4.53 & 30.63 & 13.46 & 7.04 & 25.70 \\
 \hline
 halophile vs. non-halophile & -1.39 & +9.53 & -5.71 & -3.73 & -4.55 \\
 HaloMPNN vs. native & -1.50 & +13.76 & -4.24 & -4.02 & -2.35 \\
-SolubleMPNN vs. native & -0.92 & +9.50 & +1.33 & -3.53 & +0.27 \text{ ($p<0.01$)} \\
+SolubleMPNN vs. native & -0.92 & +9.50 & +1.33 & -3.53 & +0.27 \text{ ($q<0.01$)} \\
 ProteinMPNN vs. native & -0.30 & +3.67 & 0.00 \text{ (ns)} & -1.97 & +0.23 \text{ (ns)} \\
 HyperMPNN vs. native & 0.00 \text{ (ns)} & +5.33 & +3.81 & -2.09 & -0.05 \text{ (ns)} \\
 \hline
 \end{tabular}
-\caption{Mean change in predicted pI, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \%. The first row compares natural halophilic to non-halophilic homologs; the remaining rows compare each non-halophilic protein before and after redesign with the indicated model. Significance was assessed with a BH-adjusted sign test ($p<0.001$ unless otherwise noted; ns = not significant) (\Cref{tab:sign_tests}).}
+\caption{Mean change in predicted pI, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \%. The first row compares natural halophilic to non-halophilic homologs; the remaining rows compare each non-halophilic protein before and after redesign with the indicated model. Significance was assessed with a BH-adjusted sign test ($q<0.001$ unless otherwise noted; ns = not significant) (\Cref{tab:sign_tests}).}
 \label{tab:redesign_comparison}
 \end{table}
  
@@ -54,9 +54,9 @@ core large hydrophobic \% & HaloMPNN & $<$ & \small$^{***}$ & HyperMPNN & $<$ & 
 \caption{Relative ordering of values between redesigns with various MPNN models for predicted isoelectric point, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \%. BH-adjusted sign test was used to test significance (\Cref{tab:sign_tests}).\\ \vspace{2mm}
 \small \textbf{Legend}\\
 \begin{tabular}{@{}r l@{}}
-$*$ & $p<0.05$ \\
-$**$ & $p<0.01$ \\
-$***$ & $p<0.001$ \\
+$*$ & $q<0.05$ \\
+$**$ & $q<0.01$ \\
+$***$ & $q<0.001$ \\
 \end{tabular}}
 \label{tab:redesign_comparison_pairwise}
 \end{table}
@@ -102,3 +102,5 @@ BoPL17, HaloMPNN redesign   & 4.28 & 39.18 & 10.20 &  8.16 & 22.45 \\
 \label{tab:bopl17_metrics}
 \end{table}
 
+
+\input{stats/top_substitutions_table.tex}
