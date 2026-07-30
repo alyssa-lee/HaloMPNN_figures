@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Registers the Myriad Pro font family with matplotlib and makes it the
-default (matching the Myriad Pro used in fig2/fig2.ai).
+default (matching the Myriad Pro used in the Illustrator figure files).
 
 Importing this module is enough: it registers every weight/style found in
 ``myriad-pro/`` and sets ``font.family`` globally, so all figures pick it up

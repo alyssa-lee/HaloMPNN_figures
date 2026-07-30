@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""fig4 (simple): a row of per-metric delta boxplots.
+"""Figure 3A: a row of per-metric delta boxplots.
 
 One subplot per metric (a single row of 5).  Within each subplot, five boxes of
 the per-pair delta (value2 - value1):
 
-* halophile vs non-halophile natural homologs (fig2), first from the left;
-* redesign vs non-halophile native (fig3/redesign_vs_nonhalo) for HaloMPNN,
+* halophile vs non-halophile natural homologs, first from the left;
+* redesign vs non-halophile native (data/redesign_vs_nonhalo) for HaloMPNN,
   SolubleMPNN, ProteinMPNN, HyperMPNN.
 
 The "redesign vs halophilic native" comparison is omitted.  Each subplot's
@@ -41,8 +41,8 @@ TOOL_COLORS = {"HaloMPNN": "#1565C0", "SolubleMPNN": "#7B4EA3",
 NATURAL_COLOR = "#7A7A7A"
 
 # The five boxes per subplot: (label, color, directory).
-BOXES = [("halophile vs.\nnon-halophile", NATURAL_COLOR, "fig2/data")]
-BOXES += [(t, TOOL_COLORS[t], f"fig3/redesign_vs_nonhalo/{t}") for t in TOOLS]
+BOXES = [("halophile vs.\nnon-halophile", NATURAL_COLOR, "data/paul2008_homologs_filtered")]
+BOXES += [(t, TOOL_COLORS[t], f"data/redesign_vs_nonhalo/{t}") for t in TOOLS]
 
 # Drop degenerate ±100-point deltas (0%<->100% jumps) that dwarf the axis.
 OUTLIER_CUTOFF = 100.0
@@ -92,7 +92,7 @@ def wrap(text: str, width: int = 16) -> str:
 
 
 def main(argv=None) -> int:
-    out = argv[0] if argv else "fig4/delta_boxplots_row.png"
+    out = argv[0] if argv else "fig3/panels/delta_boxplots_row.png"
     colors = [c for _, c, _ in BOXES]
 
     with plt.rc_context(km._kde_plot_style()):

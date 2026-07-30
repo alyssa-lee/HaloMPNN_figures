@@ -4,7 +4,7 @@
 For each metric file (paired ``value1``/``value2`` columns) this counts how many
 pairs increase vs decrease from value1 to value2, drops ties, and runs a
 two-sided binomial test against p = 0.5 (the sign test).  Reports the natural
-homolog comparison and every fig3 redesign set, applies a Benjamini-Hochberg
+homolog comparison and every redesign set, applies a Benjamini-Hochberg
 FDR correction *across every test in the report* (one global family), and
 writes the full table to CSV and a plain-text report.  It also writes a
 separate CSV of the mean and standard deviation of each set of values.
@@ -27,11 +27,11 @@ def build_jobs():
     ``loader(metric)`` returns the paired ``(value1, value2)`` arrays, or None
     when that metric has no source file for the set.
     """
-    jobs = [("non-halophile vs halophile homologs", "", within("fig2/data"),
+    jobs = [("non-halophile vs halophile homologs", "", within("data/paul2008_homologs_filtered"),
              "non-halophile", "halophile")]
     for name in MODELS:
         jobs.append(("redesign of non-halophilic protein vs native", name,
-                     within(f"fig3/redesign_vs_nonhalo/{name}"),
+                     within(f"data/redesign_vs_nonhalo/{name}"),
                      "native", "redesign"))
     # Pairwise between the redesign_vs_nonhalo models: the native side is shared,
     # so this compares the redesigns themselves, paired on the same protein.
@@ -39,8 +39,8 @@ def build_jobs():
         for b in MODELS[i + 1:]:
             jobs.append(("pairwise redesign of non-halophilic protein",
                          f"{a} vs {b}",
-                         between(f"fig3/redesign_vs_nonhalo/{a}",
-                                 f"fig3/redesign_vs_nonhalo/{b}"),
+                         between(f"data/redesign_vs_nonhalo/{a}",
+                                 f"data/redesign_vs_nonhalo/{b}"),
                          a, b))
     return jobs
 

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """fig A4: a row of per-metric delta boxplots for the E. coli data (A2/A3).
 
-Same layout as fig4's row plot, but drawing on the figA2/figA3 datasets.  One
+Same layout as Figure 3's row plot, but drawing on the natural-homolog and
+E. coli datasets.  One
 subplot per metric (a single row of 5).  Within each subplot, four boxes of the
 per-pair delta (value2 - value1):
 
-* halophile vs non-halophile natural homologs (figA2/Paul2008), first;
-* redesign vs native E. coli (figA3/ecoli) for HaloMPNN, SolubleMPNN,
+* halophile vs non-halophile natural homologs (data/paul2008_homologs), first;
+* redesign vs native E. coli (data/ecoli) for HaloMPNN, SolubleMPNN,
   ProteinMPNN.
 
 Each subplot's y-axis is centred on zero.
@@ -40,8 +41,8 @@ TOOL_COLORS = {"HaloMPNN": "#0072B2", "SolubleMPNN": "#E69F00",
 NATURAL_COLOR = "#7A7A7A"
 
 # The boxes per subplot: (label, color, directory).
-BOXES = [("halophile vs.\nnon-halophile", NATURAL_COLOR, "figA2/Paul2008")]
-BOXES += [(t, TOOL_COLORS[t], f"figA3/ecoli/{t}") for t in TOOLS]
+BOXES = [("halophile vs.\nnon-halophile", NATURAL_COLOR, "data/paul2008_homologs")]
+BOXES += [(t, TOOL_COLORS[t], f"data/ecoli/{t}") for t in TOOLS]
 
 
 def deltas(d: str, metric: str) -> np.ndarray:
@@ -66,7 +67,7 @@ def wrap(text: str, width: int = 16) -> str:
 
 
 def main(argv=None) -> int:
-    out = argv[0] if argv else "figA4/delta_boxplots_row.png"
+    out = argv[0] if argv else "figS2/ecoli_delta_boxplots_row.png"
     colors = [c for _, c, _ in BOXES]
 
     with plt.rc_context(km._kde_plot_style()):

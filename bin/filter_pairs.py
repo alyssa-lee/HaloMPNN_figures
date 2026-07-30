@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Filter one set's ``metric_<key>.csv`` files to the pairs in a reference set.
 
-Given a source directory (e.g. ``figA2/Paul2008``) and a reference ``metric``
-CSV (e.g. ``fig2/data/metric_isoelectric_point.csv``), this keeps only the
+Given a source directory (e.g. ``data/paul2008_homologs``) and a reference ``metric``
+CSV (e.g. ``data/paul2008_homologs_filtered/metric_isoelectric_point.csv``), this keeps only the
 source rows whose key column matches a key in the reference file, and writes
 them in the **reference's row order**.  Rows referenced but missing from the
 source are skipped.

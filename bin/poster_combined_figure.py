@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Poster figure: combined-row histogram (top) over the fig2/fig3 scatter grid.
+"""Poster figure: combined-row histogram (top) over the redesign scatter grid.
 
 Row 0 -- overlaid histograms, one column per metric: non-halophile native
 and halophile native as outlines, HaloMPNN redesign as a filled histogram
@@ -71,17 +71,17 @@ def _point_style(n: int) -> tuple[float, float]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Poster figure: combined histogram row over the fig2/"
-                    "fig3 scatter grid, x-axes aligned down each column."
+        description="Poster figure: combined histogram row over the "
+                    "redesign scatter grid, x-axes aligned down each column."
     )
     parser.add_argument("native_halo_dir",
                         help="set dir with metric_<key>.csv holding "
                              "value1=non-halophile native, value2=halophile "
-                             "native (e.g. fig2/data)")
+                             "native (e.g. data/paul2008_homologs_filtered)")
     parser.add_argument("redesign_dir",
                         help="set dir with metric_<key>.csv whose value2 is "
                              "the redesign values (e.g. "
-                             "fig3/redesign_vs_nonhalo/HaloMPNN)")
+                             "data/redesign_vs_nonhalo/HaloMPNN)")
     parser.add_argument("--metrics", nargs="+", default=[
         "isoelectric_point", "negative_pct", "positive_pct",
         "large_hydrophobic_pct", "core_large_hydrophobic_pct",
@@ -98,7 +98,7 @@ def main(argv: list[str] | None = None) -> int:
                         help="short tag used for the scatter y-axis category label")
     parser.add_argument("--redesign-tag", default="redesign",
                         help="short tag used for the scatter y-axis category label")
-    parser.add_argument("-o", "--out", default="poster/poster_combined_figure.png")
+    parser.add_argument("-o", "--out", default="additional_figures/poster/poster_combined_figure.png")
     parser.add_argument("--dpi", type=int, default=200)
     parser.add_argument("--bins", type=int, default=30)
     parser.add_argument("--star-protein1", default="Q88EH6",

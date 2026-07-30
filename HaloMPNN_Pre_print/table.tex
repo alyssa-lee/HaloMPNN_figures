@@ -61,3 +61,44 @@ $***$ & $p<0.001$ \\
 \label{tab:redesign_comparison_pairwise}
 \end{table}
 
+% The two per-protein metric tables below are kept together on one page:
+% \clearpage flushes the floats above so they can't be reordered past these two,
+% and [H] (float package) pins each table exactly here rather than letting the
+% float algorithm push them onto separate float pages.
+\clearpage
+
+%%%%%%%%%%%%% Table: acetyl-CoA synthetase example
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2}}
+\toprule
+ & \multicolumn{1}{c}{predicted pI} & \multicolumn{1}{c}{\makecell{surface \\ negative \%}} & \multicolumn{1}{c}{\makecell{surface \\ positive \%}} & \multicolumn{1}{c}{\makecell{surface large \\ hydrophobic \%}} & \multicolumn{1}{c}{\makecell{core large \\ hydrophobic \%}} \\
+\midrule
+Q5UXS3 (\textit{H. marismortui}) & 4.05 & 51.26 & 7.54 & 4.52 & 22.15 \\
+Q88EH6 (\textit{P. putida})      & 5.69 & 19.81 & 20.29 & 6.76 & 23.54 \\
+Q88EH6, HaloMPNN redesign        & 4.57 & 35.27 & 14.98 & 3.86 & 22.65 \\
+\bottomrule
+\end{tabular}
+\caption{Predicted pI, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \% for acetyl-CoA synthetase from the extreme halophile \textit{Haloarcula marismortui} (Q5UXS3), from the non-halophile \textit{Pseudomonas putida} (Q88EH6), and for the HaloMPNN redesign of Q88EH6. These are the proteins shown in \Cref{fig:natural_propertiesD}.}
+\label{tab:acetyl_coa_metrics}
+\end{table}
+
+\vspace{2em}
+
+%%%%%%%%%%%%% Table: BoPL17 example
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2}}
+\toprule
+ & \multicolumn{1}{c}{predicted pI} & \multicolumn{1}{c}{\makecell{surface \\ negative \%}} & \multicolumn{1}{c}{\makecell{surface \\ positive \%}} & \multicolumn{1}{c}{\makecell{surface large \\ hydrophobic \%}} & \multicolumn{1}{c}{\makecell{core large \\ hydrophobic \%}} \\
+\midrule
+BoPL17 (\textit{B. ovatus}) & 5.84 & 17.96 & 18.78 & 11.02 & 25.71 \\
+BoPL17, HaloMPNN redesign   & 4.28 & 39.18 & 10.20 &  8.16 & 22.45 \\
+\bottomrule
+\end{tabular}
+\caption{Predicted pI, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \% for the alginate lyase BoPL17 from the non-halophile \textit{Bacteroides ovatus} before and after HaloMPNN redesign. These are the proteins shown in \Cref{fig:natural_propertiesE}.}
+\label{tab:bopl17_metrics}
+\end{table}
+

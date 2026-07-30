@@ -6,8 +6,8 @@ set -euo pipefail
 
 REMOTE="all239@amarel-new.hpc.rutgers.edu"
 REMOTE_DIR="/scratch/all239/shared_HaloMPNN_data/redesign/Paul2008/pdb"
-LOCAL_DIR="/Users/all239/code/figs/HaloMPNN_figures/pdb"
-CSV="/Users/all239/code/figs/HaloMPNN_figures/figA2/data/Paul2008_all_top_pairs.csv"
+LOCAL_DIR="$(cd "$(dirname "$0")" && pwd)"
+CSV="$LOCAL_DIR/Paul2008_all_top_pairs.csv"
 
 mkdir -p "$LOCAL_DIR"
 

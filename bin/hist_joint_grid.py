@@ -123,7 +123,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limits-from", nargs="+", default=None, metavar="DIR",
                         help="widen each metric's shared x/y range to also cover "
                              "the metric_<key>.csv files in these other set "
-                             "directories (e.g. figA2/Paul2008), so the panels "
+                             "directories (e.g. data/paul2008_homologs), so the panels "
                              "line up with those figures; the range never "
                              "shrinks below this set's own data")
     parser.add_argument("--title", default=None,

@@ -1,0 +1,9 @@
+sequence,region,class,count,region_total,percent
+BoPL17_native,surface,"negative (D,E)",44,245,17.959183673469386
+BoPL17_native,surface,"positive (K,R)",46,245,18.775510204081634
+BoPL17_native,surface,"large hydrophobic (I,L,M,F)",27,245,11.020408163265307
+BoPL17_native,core,"large hydrophobic (I,L,M,F)",126,490,25.714285714285715
+BoPL17_redesign,surface,"negative (D,E)",96,245,39.183673469387756
+BoPL17_redesign,surface,"positive (K,R)",25,245,10.204081632653061
+BoPL17_redesign,surface,"large hydrophobic (I,L,M,F)",20,245,8.16326530612245
+BoPL17_redesign,core,"large hydrophobic (I,L,M,F)",110,490,22.448979591836736

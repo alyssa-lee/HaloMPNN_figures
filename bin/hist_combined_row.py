@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Single-row poster figure combining fig2 and fig3 histograms.
+"""Single-row poster figure combining the natural-homolog and redesign histograms.
 
 Three overlaid categories per metric, sharing bin edges within each panel:
 
@@ -8,8 +8,8 @@ Three overlaid categories per metric, sharing bin edges within each panel:
 * **redesign**              -- filled
 
 The non-halophile/halophile native values come from ``--native-dir``
-(``value1``/``value2``, i.e. fig2/data), and the redesign values come from
-``--redesign-dir`` (``value2``, i.e. a fig3/redesign_vs_nonhalo/<Model> set).
+(``value1``/``value2``, i.e. data/paul2008_homologs_filtered), and the redesign values come from
+``--redesign-dir`` (``value2``, i.e. a data/redesign_vs_nonhalo/<Model> set).
 Fonts are scaled up for poster legibility.
 """
 
@@ -88,11 +88,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("native_dir",
                         help="set directory with metric_<key>.csv holding "
                              "value1=non-halophile native, value2=halophile "
-                             "native (e.g. fig2/data)")
+                             "native (e.g. data/paul2008_homologs_filtered)")
     parser.add_argument("redesign_dir",
                         help="set directory with metric_<key>.csv whose "
                              "value2 is the redesign values (e.g. "
-                             "fig3/redesign_vs_nonhalo/HaloMPNN)")
+                             "data/redesign_vs_nonhalo/HaloMPNN)")
     parser.add_argument("--metrics", nargs="+", default=[
         "isoelectric_point", "negative_pct", "positive_pct",
         "large_hydrophobic_pct", "core_large_hydrophobic_pct",
@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
                         default="HaloMPNN redesign of non-halophile native")
     parser.add_argument("--nonhalo-name", default="non-halophile native")
     parser.add_argument("--halo-name", default="halophile native")
-    parser.add_argument("-o", "--out", default="fig2/hist_combined_row.png")
+    parser.add_argument("-o", "--out", default="additional_figures/poster/hist_combined_row.png")
     parser.add_argument("--dpi", type=int, default=200)
     parser.add_argument("--bins", type=int, default=30)
     args = parser.parse_args(argv)

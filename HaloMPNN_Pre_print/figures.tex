@@ -61,7 +61,7 @@ We downloaded all protein sequences from organisms labeled “extreme” halotol
 \phantomcaption\label{fig:model_comparisonC}
 \phantomcaption\label{fig:model_comparisonD}
 \end{subcaptiongroup}
-\includegraphics[width=1\textwidth]{figs/fig4.pdf}
+\includegraphics[width=1\textwidth]{figs/fig3.pdf}
 \caption{\textcolor{Highlight}{\textbf{HaloMPNN designs proteins towards halophilic properties more effectively\\ than SolubleMPNN, ProteinMPNN, or HyperMPNN.}}\\
 Change in isoelectric point, \% negatively charged surface residues, \% positively charged surface residues, \% large hydrophobic surface residues, and \% large hydrophobic core residues from before to after redesign (N=1433). Change in each metric between non-halophilic and halophilic homologs is also shown for comparison. \\
 Outliers where $|\Delta$ core large hydrophobic \%$| = 100$ were removed for the SolubleMPNN and ProteinMPNN redesigns of Q3B143, a small protein with few core residues.
@@ -99,6 +99,38 @@ IV  & \textit{Natronomonas pharaonis}   & \textit{Methanocella arvoryzae}    & B
 
 \input{stats/sign_tests_table.tex}
 
+%%%%%%%%%%%%% Table: training hyperparameters
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{l r}
+\toprule
+Hyperparameter & Value \\
+\midrule
+\texttt{num\_epochs}                & 1000 \\
+\texttt{save\_model\_every\_n\_epochs} & 10 \\
+\texttt{reload\_data\_every\_n\_epochs} & 2 \\
+\texttt{num\_examples\_per\_epoch}   & 1000 \\
+\texttt{batch\_size}                & 5000 \\
+\texttt{max\_protein\_length}       & 5000 \\
+\texttt{hidden\_dim}                & 128 \\
+\texttt{num\_encoder\_layers}       & 3 \\
+\texttt{num\_decoder\_layers}       & 3 \\
+\texttt{num\_neighbors}             & 48 \\
+\texttt{dropout}                    & 0.1 \\
+\texttt{backbone\_noise}            & 0.2 \\
+\texttt{rescut}                     & 3.5 \\
+\texttt{gradient\_norm}             & -1.0 \\
+\texttt{mixed\_precision}           & True \\
+\bottomrule
+\end{tabular}
+\caption{Hyperparameters used to train HaloMPNN. Parameter names follow the ProteinMPNN training script~\citep{ProteinMPNN}; the model architecture was left unchanged from ProteinMPNN. Training and validation curves are shown in \Cref{fig:S_training_curves}.}
+\label{tab:training_hyperparameters}
+\end{table}
+
+% NOTE: the acetyl-CoA synthetase and BoPL17 per-protein metric tables are main
+% tables (tab:acetyl_coa_metrics, tab:bopl17_metrics) and live in table.tex.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % SUPPLEMENTAL Figures
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -110,7 +142,7 @@ IV  & \textit{Natronomonas pharaonis}   & \textit{Methanocella arvoryzae}    & B
 %%%%%%%%%%%%% Figure 
 \begin{figure}[H]
 \centering
-\includegraphics[width=1\textwidth]{figs/pIDistribution.png}
+\includegraphics[width=1\textwidth]{figs/figS1_pI_distribution.png}
 \caption{\textcolor{Highlight}{\textbf{Predicted isoelectric point of proteins from HaloDom database.}}\\
 IPC2.0 predicted isoelectric point distributions (kernel density estimation) for proteins from HaloDom "extreme," "moderate," and "slight" halotolerant species.
 }
@@ -120,10 +152,21 @@ IPC2.0 predicted isoelectric point distributions (kernel density estimation) for
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=1\textwidth]{figs/hist_joint_grid_ecoli_HaloMPNN.png}
-\includegraphics[width=1\textwidth]{figs/ecoli_delta_boxplots_row.png}
-\caption{\textcolor{Highlight}{\textbf{Redesign of non-halophilic \textit{E. coli} proteome with HaloMPNN.}}\\ 
+\includegraphics[width=1\textwidth]{figs/figS2a_ecoli_hist_joint_grid.png}
+\includegraphics[width=1\textwidth]{figs/figS2b_ecoli_delta_boxplots.png}
+\caption{\textcolor{Highlight}{\textbf{Redesign of non-halophilic \textit{E. coli} proteome with HaloMPNN.}}\\
 Redesign of 4,229 \textit{Escherichia coli} proteins with HaloMPNN, SolubleMPNN, and ProteinMPNN.\\
 }
 \label{fig:S_ecoli_redesign}
+\end{figure}
+
+%%%%%%%%%%%%% Figure: HaloMPNN training curves
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{figs/figS3a_training_accuracy.png}\\[2ex]
+\includegraphics[width=1\textwidth]{figs/figS3b_training_perplexity.png}
+\caption{\textcolor{Highlight}{\textbf{HaloMPNN training curves.}}\\
+Sequence recovery accuracy (top) and perplexity (bottom) on the training and validation splits over the 1,000 training epochs (57,736 optimizer steps). Final values were 0.518 (train) and 0.498 (validation) for accuracy, and 4.699 (train) and 5.028 (validation) for perplexity. Training hyperparameters are listed in \Cref{tab:training_hyperparameters}.
+}
+\label{fig:S_training_curves}
 \end{figure}

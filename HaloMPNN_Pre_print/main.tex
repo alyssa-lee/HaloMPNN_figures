@@ -94,9 +94,9 @@ When the non-halophilic proteins were redesigned with HaloMPNN, the redesigned p
 
 Direct comparison of each protein before and after redesign shows the same trends (\Cref{fig:natural_propertiesC}). For almost every protein, the predicted isoelectric point is lower after redesign. Similarly, almost every protein has a higher surface negative percentage, lower surface positive percentage, lower surface large hydrophobic percentage, and lower core large hydrophobic percentage after redesign. 
 
-To illustrate the difference in surface charge between halophilic and non-halophilic proteins, we compare surface charge diagrams for a specific protein from our dataset (\Cref{fig:natural_propertiesD}). Acetyl-CoA synthetase was chosen as a representative example (Methods). The acetyl-CoA synthetase from extreme halophile \textit{Haloarcula marismortui} has a high density of negative charge on its surface compared to the same enzyme from non-halophile \textit{Psuedomonas putida}. Redesign with HaloMPNN also resulted in a high density of negative charge on the surface.
+To illustrate the difference in surface charge between halophilic and non-halophilic proteins, we compare surface charge diagrams for a specific protein from our dataset (\Cref{fig:natural_propertiesD}). Acetyl-CoA synthetase was chosen as a representative example (Methods). The acetyl-CoA synthetase from extreme halophile \textit{Haloarcula marismortui} has a high density of negative charge on its surface compared to the same enzyme from non-halophile \textit{Psuedomonas putida}. Redesign with HaloMPNN also resulted in a high density of negative charge on the surface. The metrics for these three proteins are given in \Cref{tab:acetyl_coa_metrics}.
 
-We demonstrate the applicability of HaloMPNN to a carbohydrate-active enzyme that may be useful for aquatic biomass degradation by redesigning the alginate lyase BoPL17 from non-halophile \textit{Bacteroides ovatus}. Redesign with HaloMPNN increases the density of negative charge on the surface (\Cref{fig:natural_propertiesE}).
+We demonstrate the applicability of HaloMPNN to a carbohydrate-active enzyme that may be useful for aquatic biomass degradation by redesigning the alginate lyase BoPL17 from non-halophile \textit{Bacteroides ovatus}. Redesign with HaloMPNN increases the density of negative charge on the surface (\Cref{fig:natural_propertiesE}; \Cref{tab:bopl17_metrics}).
 
 
 %(B) Non-halophile Psuedomonas putida Acetyl-CoA synthetase redesigned with HaloMPNN has lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues after redesign.\\
@@ -142,7 +142,7 @@ We downloaded all protein sequences from organisms labeled “extreme” halotol
 
 Predicted membrane proteins were identified using TMHMM and excluded from training [CITAITON: TMHMM]. [TODO: Justify why membrane proteins are excluded with reference to SolubleMPNN, and refer to supplementary figure result showing results before and after filtering]. Proteins in the dataset used for evaluation (N=1,433) were also held out prior to training.
 
-The extreme halotolerant dataset was downsampled to 40,000 sequences. Sequences were clustered with mmseqs at 0.20 sequence identity. Clusters were split into train, validation, and test sets (80\%,10\%,10\%). The model was trained with an architecture identical to ProteinMPNN.
+The extreme halotolerant dataset was downsampled to 40,000 sequences. Sequences were clustered with mmseqs at 0.20 sequence identity. Clusters were split into train, validation, and test sets (80\%,10\%,10\%). The model was trained with an architecture identical to ProteinMPNN, using the hyperparameters listed in \Cref{tab:training_hyperparameters}; training and validation accuracy and perplexity over the course of training are shown in \Cref{fig:S_training_curves}.
 
 
 Paired homolog dataset from Paul 2008

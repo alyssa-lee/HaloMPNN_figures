@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""fig4 (core): a single boxplot of the core large-hydrophobic delta.
+"""Single boxplot of the core large-hydrophobic delta (not used in main.pdf).
 
 One axes (no grid).  Four boxes of the per-pair delta (value2 - value1) for the
 redesign vs non-halophile native comparison: HaloMPNN, SolubleMPNN, ProteinMPNN,
@@ -29,8 +29,8 @@ TOOL_COLORS = {"HaloMPNN": "#0072B2", "SolubleMPNN": "#E69F00",
 NATURAL_COLOR = "#7A7A7A"
 
 # The five boxes per subplot: (label, color, directory).
-BOXES = [("halophile vs.\nnon-halophile", NATURAL_COLOR, "fig2/data")]
-BOXES += [(t, TOOL_COLORS[t], f"fig3/redesign_vs_nonhalo/{t}") for t in TOOLS]
+BOXES = [("halophile vs.\nnon-halophile", NATURAL_COLOR, "data/paul2008_homologs_filtered")]
+BOXES += [(t, TOOL_COLORS[t], f"data/redesign_vs_nonhalo/{t}") for t in TOOLS]
 
 
 
@@ -45,7 +45,7 @@ def deltas(d: str, metric: str) -> np.ndarray:
 
 
 def main(argv=None) -> int:
-    out = argv[0] if argv else "fig4/delta_boxplot_core.png"
+    out = argv[0] if argv else "additional_figures/delta_boxplots/delta_boxplot_core.png"
     colors = [c for _, c, _ in BOXES]
 
     with plt.rc_context(km._kde_plot_style()):

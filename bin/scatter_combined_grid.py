@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Poster figure: fig2 scatters (top row) over fig3 scatters (bottom row).
+"""Poster figure: natural-homolog scatters (top row) over redesign scatters (bottom row).
 
 Top row -- non-halophile native (x) vs. halophile native (y), from
-``--native-halo-dir`` (fig2/data).
+``--native-halo-dir`` (data/paul2008_homologs_filtered).
 Bottom row -- non-halophile native (x) vs. HaloMPNN redesign (y), from
-``--redesign-dir`` (fig3/redesign_vs_nonhalo/HaloMPNN).
+``--redesign-dir`` (data/redesign_vs_nonhalo/HaloMPNN).
 
 One column per metric, y = x diagonal, points coloured by direction of
 change. Axis category tags reuse the same colors as the combined histogram
@@ -88,18 +88,18 @@ def _point_style(n: int) -> tuple[float, float]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Two-row poster figure: fig2 scatters (non-halophile vs. "
-                    "halophile native) over fig3 scatters (non-halophile "
+        description="Two-row poster figure: natural-homolog scatters (non-halophile vs. "
+                    "halophile native) over redesign scatters (non-halophile "
                     "native vs. redesign)."
     )
     parser.add_argument("native_halo_dir",
                         help="set dir with metric_<key>.csv holding "
                              "value1=non-halophile native, value2=halophile "
-                             "native (e.g. fig2/data)")
+                             "native (e.g. data/paul2008_homologs_filtered)")
     parser.add_argument("redesign_dir",
                         help="set dir with metric_<key>.csv whose value2 is "
                              "the redesign values (e.g. "
-                             "fig3/redesign_vs_nonhalo/HaloMPNN)")
+                             "data/redesign_vs_nonhalo/HaloMPNN)")
     parser.add_argument("--metrics", nargs="+", default=[
         "isoelectric_point", "negative_pct", "positive_pct",
         "large_hydrophobic_pct", "core_large_hydrophobic_pct",
