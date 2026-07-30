@@ -118,7 +118,15 @@ All models decrease surface large hydrophobic \%, with HaloMPNN producing the la
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Discussion}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-discussion
+HaloMPNN shifts the properties of redesigned proteins towards the properties of natural halophilic proteins more strongly than SolubleMPNN, ProteinMPNN, and HyperMPNN.
+
+This work is an important step towards a general method for redesigning proteins for increased salt tolerance. In the future, experimental validation will be required to determine whether HaloMPNN can redesign proteins to increase their salt tolerance while maintaining function. Given the importance of surface residues in salt tolerance, targeted selection of surface residues may result in a greater improvement in halophilic properties. In addition, key functional components like the catalytic site of an enzyme are typically conserved during redesign, which was not done here.
+
+Unresolved questions include whether fine-tuning a model (as AlkalineMPNN did) or training it from scratch (as HyperMPNN and HaloMPNN did) affects the bias learned by the model.
+
+
+
+
 %\end{multicols*} % if you used two columns
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -127,18 +135,18 @@ discussion
 
 
 Selection of salt-tolerant dataset
-Most organisms living at extreme high salt are “salt-in,” meaning the salt concentration in the cytoplasm is also high. In contrast, some organisms living at elevated salt concentrations are “salt-out,” meaning the cells pump salt out so that the salt concentration in the cytoplasm is similar to mesohalophilic organisms [CITATION: Oren]. The cytoplasmic proteins of “salt-in” organisms must be able to function at high salt concentrations, whereas the cytoplasmic proteins of “salt-out” organisms may not function at high salt concentrations. To increase the likelihood that the proteins in our training dataset are truly salt-tolerant, we selected proteins only from organisms labeled “extreme halophiles” from the HaloDom database, which are more likely to be “salt-in” than organisms living at “slight” or “moderate” salt concentrations [CITATION: HaloDom]. To confirm that our dataset contains mainly salt-tolerant proteins, we used IPC2.0 to predict isoelectric point, which is strongly correlated with salt tolerance [CITATION: IPC2.0]. Proteins in the “extreme” halotolerant dataset have a lower isoelectric point than proteins in the “moderate” and “slight” categories [REFER TO SUPPLEMENTARY FIGURE: ask Austin for this].
+Most organisms living at extreme high salt are “salt-in,” meaning the salt concentration in the cytoplasm is also high. In contrast, some organisms living at elevated salt concentrations are “salt-out,” meaning the cells pump salt out so that the salt concentration in the cytoplasm is similar to mesohalophilic organisms ~. The cytoplasmic proteins of “salt-in” organisms must be able to function at high salt concentrations, whereas the cytoplasmic proteins of “salt-out” organisms may not function at high salt concentrations. To increase the likelihood that the proteins in our training dataset are truly salt-tolerant, we selected proteins only from organisms labeled “extreme halophiles” from the HaloDom database, which are more likely to be “salt-in” than organisms living at “slight” or “moderate” salt concentrations~\citep{HaloDom}. To confirm that our dataset contains mainly salt-tolerant proteins, we used IPC2.0 to predict isoelectric point, which is strongly correlated with salt tolerance~\citep{Kozlowski2021}. Proteins in the “extreme” halotolerant dataset have a lower isoelectric point than proteins in the “moderate” and “slight” categories (\Cref{fig:S_pI_distribution}).
 
 
 We downloaded all protein sequences from organisms labeled “extreme” halotolerant in HaloDom. We downloaded corresponding AlphaFold-predicted structures filtered for quality (pLDDT > 80) and length > 50 [CITATION: AlphaFoldDB]. 
 
 Predicted membrane proteins were identified using TMHMM and excluded from training [CITAITON: TMHMM]. [TODO: Justify why membrane proteins are excluded with reference to SolubleMPNN, and refer to supplementary figure result showing results before and after filtering]. Proteins in the dataset used for evaluation (N=1,433) were also held out prior to training.
 
-The extreme halotolerant dataset was downsampled to 40,000 sequences. Sequences were clustered with mmseqs at 0.20 sequence identity. Clusters were split into train, validation, and test sets (80/10/10).
+The extreme halotolerant dataset was downsampled to 40,000 sequences. Sequences were clustered with mmseqs at 0.20 sequence identity. Clusters were split into train, validation, and test sets (80\%,10\%,10\%). The model was trained with an architecture identical to ProteinMPNN.
 
 
-
-% The extreme halotolerant dataset was downsampled to 40,000 sequences. Sequences were clustered with mmseqs at 0.20 sequence identity. Clusters were split into train, validation, and test sets (80/10/10). The model was trained with an architecture identical to ProteinMPNN with hyperparameters as follows: num_neighbors=48, backbone_noise=0.2, num_epochs=1000, batch_size=5000, num_examples_per_epoch=1000, and max_protein_length=5000. 
+Paired homolog dataset from Paul 2008
+Proteomes were downloaded from UniProt for the sets of species identified in Paul et al. 2008 (see supplementary table). Reciprocal best hits between each pair of species using mmseqs2 search at 0.30 minimum similarity were identified as possible homologs. Possible homologs were aligned with MAFFT and filtered by $>$60\% similarity and $\leq$20\% length difference. After combining homologs from all four sets, the dataset comprised 1,990 halophile/non-halophile homolog pairs. 
 
 
 
