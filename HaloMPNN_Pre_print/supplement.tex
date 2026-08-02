@@ -22,15 +22,7 @@ IPC2.0 predicted isoelectric point distributions (kernel density estimation) for
 
 \end{figure}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=1\textwidth]{figs/figS2a_ecoli_hist_joint_grid.png}
-\includegraphics[width=1\textwidth]{figs/figS2b_ecoli_delta_boxplots.png}
-\caption{\textcolor{Highlight}{\textbf{Redesign of non-halophilic \textit{E. coli} proteome with HaloMPNN.}}\\
-Redesign of 4,229 \textit{Escherichia coli} proteins with HaloMPNN, SolubleMPNN, and ProteinMPNN.\\
-}
-\label{fig:S_ecoli_redesign}
-\end{figure}
+% (E. coli proteome redesign figure promoted to a main figure: see \Cref{fig:ecoli_redesign})
 
 %%%%%%%%%%%%% Figure: HaloMPNN training curves
 \begin{figure}[H]
@@ -54,6 +46,8 @@ Sequence recovery accuracy (top) and perplexity (bottom) on the training and val
 
 \begin{table}[h]
 \centering
+\caption{Halophile/non-halophile homolog pairs. Pairs of species chosen by Paul et al. 2008~\citep{Paul2008} were reused here. Homolog pairs were computed as reciprocal best hits and filtered for AlphaFoldDB data availability (Methods).}
+\label{tab:halophile_sets_filtered}
 \small
 \begin{tabular}{c >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{4.3cm} c c}
 \toprule
@@ -67,8 +61,7 @@ IV  & \textit{Natronomonas pharaonis}   & \textit{Methanocella arvoryzae}    & B
 \multicolumn{4}{r}{Total} & 1995 & 1433 \\
 \bottomrule
 \end{tabular}
-\caption{Halophile/non-halophile homolog pairs. Pairs of species chosen by Paul et al. 2008~\citep{Paul2008} were reused here. Homolog pairs were computed as reciprocal best hits and filtered for AlphaFoldDB data availability (Methods).}
-\label{tab:halophile_sets_filtered}
+
 \end{table}
 
 \input{stats/sign_tests_table.tex}
@@ -76,6 +69,8 @@ IV  & \textit{Natronomonas pharaonis}   & \textit{Methanocella arvoryzae}    & B
 %%%%%%%%%%%%% Table: training hyperparameters
 \begin{table}[h]
 \centering
+\caption{Hyperparameters used to train HaloMPNN. Parameter names follow the ProteinMPNN training script~\citep{ProteinMPNN}; the model architecture was left unchanged from ProteinMPNN. Training and validation curves are shown in \Cref{fig:S_training_curves}.}
+\label{tab:training_hyperparameters}
 \small
 \begin{tabular}{l r}
 \toprule
@@ -98,9 +93,119 @@ Hyperparameter & Value \\
 \texttt{mixed\_precision}           & True \\
 \bottomrule
 \end{tabular}
-\caption{Hyperparameters used to train HaloMPNN. Parameter names follow the ProteinMPNN training script~\citep{ProteinMPNN}; the model architecture was left unchanged from ProteinMPNN. Training and validation curves are shown in \Cref{fig:S_training_curves}.}
-\label{tab:training_hyperparameters}
+
 \end{table}
 
-% NOTE: the acetyl-CoA synthetase and BoPL17 per-protein metric tables are main
-% tables (tab:acetyl_coa_metrics, tab:bopl17_metrics) and live in table.tex.
+%%%%%%%%%%%%% Moved from main text: per-protein example metrics, model ordering, and substitution tables
+
+\begin{table}[H]
+\centering
+\caption{Predicted pI, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \% for acetyl-CoA synthetase from the extreme halophile \textit{Haloarcula marismortui} (Q5UXS3), from the non-halophile \textit{Pseudomonas putida} (Q88EH6), and for the HaloMPNN redesign of Q88EH6. These are the proteins shown in \Cref{fig:natural_propertiesD}.}
+\label{tab:acetyl_coa_metrics}
+\small
+\begin{tabular}{l D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2}}
+\toprule
+ & \multicolumn{1}{c}{predicted pI} & \multicolumn{1}{c}{\makecell{surface \\ negative \%}} & \multicolumn{1}{c}{\makecell{surface \\ positive \%}} & \multicolumn{1}{c}{\makecell{surface large \\ hydrophobic \%}} & \multicolumn{1}{c}{\makecell{core large \\ hydrophobic \%}} \\
+\midrule
+Q5UXS3 (\textit{H. marismortui}) & 4.05 & 51.26 & 7.54 & 4.52 & 22.15 \\
+Q88EH6 (\textit{P. putida})      & 5.69 & 19.81 & 20.29 & 6.76 & 23.54 \\
+Q88EH6, HaloMPNN redesign        & 4.57 & 35.27 & 14.98 & 3.86 & 22.65 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Predicted pI, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \% for the alginate lyase BoPL17 from the non-halophile \textit{Bacteroides ovatus} before and after HaloMPNN redesign. These are the proteins shown in \Cref{fig:natural_propertiesE}.}
+\label{tab:bopl17_metrics}
+\small
+\begin{tabular}{l D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2} D{.}{.}{2.2}}
+\toprule
+ & \multicolumn{1}{c}{predicted pI} & \multicolumn{1}{c}{\makecell{surface \\ negative \%}} & \multicolumn{1}{c}{\makecell{surface \\ positive \%}} & \multicolumn{1}{c}{\makecell{surface large \\ hydrophobic \%}} & \multicolumn{1}{c}{\makecell{core large \\ hydrophobic \%}} \\
+\midrule
+BoPL17 (\textit{B. ovatus}) & 5.84 & 17.96 & 18.78 & 11.02 & 25.71 \\
+BoPL17, HaloMPNN redesign   & 4.28 & 39.18 & 10.20 &  8.16 & 22.45 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Relative ordering of values between redesigns with various MPNN models for predicted isoelectric point, surface negative \%, surface positive \%, surface large hydrophobic \%, and core large hydrophobic \%. BH-adjusted sign test was used to test significance (\Cref{tab:sign_tests}).\\ \vspace{2mm}
+\small \textbf{Legend}\\
+\begin{tabular}{@{}r l@{}}
+$*$ & $q<0.05$ \\
+$**$ & $q<10^{-2}$ \\
+$***$ & $q<10^{-3}$ \\
+\end{tabular}}
+\label{tab:redesign_comparison_pairwise}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l l c @{\,}l l c @{\,}l l c @{\,}l l}
+\toprule
+\textbf{Metric} & \textbf{Ordering} & & & & & & & & & \\
+\midrule
+predicted pI & HaloMPNN & $<$ & \small$^{***}$ & SolubleMPNN & $<$ & \small$^{***}$ & ProteinMPNN & $<$ & \small$^{***}$ & HyperMPNN \\
+surface negative \% & HaloMPNN & $>$ & \small$^{***}$ & SolubleMPNN & $>$ & \small$^{***}$ & HyperMPNN & $>$ & \small$^{***}$ & ProteinMPNN \\
+surface positive \% & HaloMPNN & $<$ & \small$^{***}$ & ProteinMPNN & $<$ & \small$^{***}$ & SolubleMPNN & $<$ & \small$^{***}$ & HyperMPNN \\
+surface large hydrophobic \% & HaloMPNN & $<$ & \small$^{***}$ & SolubleMPNN & $<$ & \small$^{***}$ & HyperMPNN & $<$ & \small$^{*}$ & ProteinMPNN \\
+core large hydrophobic \% & HaloMPNN & $<$ & \small$^{***}$ & HyperMPNN & $<$ & \small$^{**}$ & ProteinMPNN & $<$ & \small$^{***}$ & SolubleMPNN \\
+\bottomrule
+\end{tabular}%
+}
+
+\end{table}
+
+%%%%%%%%%%%%% Table: top all substitutions
+\begin{table}[H]
+\centering
+\caption{Ten most frequent substitutions at all positions for each comparison, ranked by the net difference between forward (native $\rightarrow$ comparison) and backward (comparison $\rightarrow$ native) replacements; the net difference is given in parentheses. The first column compares each non-halophilic protein with its natural halophilic homolog; the remaining columns compare each non-halophilic protein with its redesign by the named model. Counts are pooled over all 1,433 aligned pairs (Methods).}
+\label{tab:top_substitutions_all}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{clllll}
+\toprule
+ & \makecell{halophile vs.\\ non-halophile} & HaloMPNN & SolubleMPNN & ProteinMPNN & HyperMPNN \\
+\midrule
+1 & I$\rightarrow$V\,(5,988) & I$\rightarrow$V\,(3,253) & R$\rightarrow$K\,(3,043) & S$\rightarrow$A\,(2,566) & D$\rightarrow$E\,(4,150) \\
+2 & K$\rightarrow$E\,(3,820) & S$\rightarrow$A\,(2,808) & A$\rightarrow$E\,(2,967) & R$\rightarrow$K\,(1,862) & A$\rightarrow$E\,(3,064) \\
+3 & K$\rightarrow$D\,(2,842) & Q$\rightarrow$E\,(2,697) & D$\rightarrow$E\,(2,833) & Q$\rightarrow$E\,(1,794) & Q$\rightarrow$E\,(2,514) \\
+4 & I$\rightarrow$L\,(2,813) & R$\rightarrow$E\,(2,357) & S$\rightarrow$E\,(2,751) & S$\rightarrow$E\,(1,779) & R$\rightarrow$K\,(2,444) \\
+5 & L$\rightarrow$V\,(2,352) & K$\rightarrow$E\,(2,290) & R$\rightarrow$E\,(2,649) & D$\rightarrow$E\,(1,777) & S$\rightarrow$E\,(1,849) \\
+6 & R$\rightarrow$E\,(2,097) & S$\rightarrow$E\,(2,096) & Q$\rightarrow$E\,(2,537) & M$\rightarrow$L\,(1,680) & Q$\rightarrow$K\,(1,804) \\
+7 & E$\rightarrow$D\,(2,056) & N$\rightarrow$D\,(1,900) & M$\rightarrow$L\,(1,539) & A$\rightarrow$P\,(1,431) & A$\rightarrow$K\,(1,761) \\
+8 & K$\rightarrow$R\,(2,003) & S$\rightarrow$D\,(1,755) & S$\rightarrow$A\,(1,468) & R$\rightarrow$A\,(1,298) & M$\rightarrow$L\,(1,676) \\
+9 & G$\rightarrow$D\,(1,935) & M$\rightarrow$L\,(1,660) & Q$\rightarrow$K\,(1,422) & R$\rightarrow$E\,(1,221) & A$\rightarrow$P\,(1,426) \\
+10 & S$\rightarrow$D\,(1,852) & V$\rightarrow$E\,(1,508) & L$\rightarrow$E\,(1,380) & Q$\rightarrow$K\,(1,199) & Q$\rightarrow$R\,(1,377) \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+%%%%%%%%%%%%% Table: top core substitutions
+\begin{table}[H]
+\centering
+\caption{Ten most frequent core substitutions for each comparison, ranked by the net difference between forward (native $\rightarrow$ comparison) and backward (comparison $\rightarrow$ native) replacements; the net difference is given in parentheses. The first column compares each non-halophilic protein with its natural halophilic homolog; the remaining columns compare each non-halophilic protein with its redesign by the named model. Counts are pooled over all 1,433 aligned pairs (Methods).}
+\label{tab:top_substitutions_core}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{clllll}
+\toprule
+ & \makecell{halophile vs.\\ non-halophile} & HaloMPNN & SolubleMPNN & ProteinMPNN & HyperMPNN \\
+\midrule
+1 & I$\rightarrow$V\,(5,068) & I$\rightarrow$V\,(2,625) & M$\rightarrow$L\,(1,220) & S$\rightarrow$A\,(1,250) & M$\rightarrow$L\,(1,158) \\
+2 & I$\rightarrow$L\,(2,407) & S$\rightarrow$A\,(1,761) & S$\rightarrow$A\,(991) & M$\rightarrow$L\,(1,197) & T$\rightarrow$V\,(890) \\
+3 & L$\rightarrow$V\,(1,797) & M$\rightarrow$L\,(1,288) & T$\rightarrow$V\,(636) & C$\rightarrow$A\,(578) & F$\rightarrow$Y\,(844) \\
+4 & S$\rightarrow$A\,(1,143) & I$\rightarrow$L\,(922) & I$\rightarrow$L\,(608) & T$\rightarrow$V\,(527) & R$\rightarrow$K\,(676) \\
+5 & L$\rightarrow$A\,(923) & C$\rightarrow$A\,(797) & R$\rightarrow$K\,(587) & F$\rightarrow$Y\,(446) & H$\rightarrow$Y\,(625) \\
+6 & M$\rightarrow$L\,(894) & K$\rightarrow$R\,(723) & C$\rightarrow$A\,(547) & C$\rightarrow$V\,(407) & S$\rightarrow$A\,(586) \\
+7 & I$\rightarrow$A\,(867) & M$\rightarrow$A\,(514) & F$\rightarrow$Y\,(450) & I$\rightarrow$V\,(404) & C$\rightarrow$A\,(535) \\
+8 & I$\rightarrow$T\,(718) & F$\rightarrow$L\,(437) & C$\rightarrow$V\,(408) & G$\rightarrow$A\,(355) & Q$\rightarrow$E\,(512) \\
+9 & L$\rightarrow$R\,(667) & T$\rightarrow$A\,(405) & F$\rightarrow$L\,(388) & Q$\rightarrow$L\,(345) & C$\rightarrow$V\,(460) \\
+10 & L$\rightarrow$T\,(651) & Q$\rightarrow$E\,(371) & Q$\rightarrow$E\,(364) & F$\rightarrow$L\,(334) & A$\rightarrow$V\,(433) \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+

@@ -22,7 +22,7 @@
 
 \usepackage[table,xcdraw]{xcolor} % use the table option if you want color in tables
 \definecolor{Accent}{HTML}{222222} 
-\definecolor{Highlight}{HTML}{CC0033} 
+\definecolor{Highlight}{HTML}{000000} 
 
 %%%%%%%%%%%%% figures and tables and captions %%%%%%%%%%%%%%%%
 \usepackage{graphicx}
@@ -30,6 +30,8 @@
 \usepackage[margin=10pt,font=small,labelfont=bf,labelsep=colon,justification=raggedright,singlelinecheck=false,format=plain]{caption}
 \DeclareCaptionFont{Highlight}{\color{Highlight}}
 \captionsetup{labelfont={Highlight,bf}}
+\DeclareCaptionFont{capelevenpt}{\fontsize{11}{13.2}\selectfont}
+\captionsetup{font=capelevenpt}
 \usepackage{grffile} % takes the names of figures out
 \usepackage{pdflscape} % will rotate to landscape where appropriate
 
@@ -59,19 +61,19 @@
 
 % Myriad Pro (requires XeLaTeX or LuaLaTeX; font files bundled in fonts/MyriadPro)
 \usepackage{fontspec}
-\setmainfont{MyriadPro}[
-  Path = fonts/MyriadPro/,
-  UprightFont = MyriadPro-Regular.otf,
-  BoldFont = MyriadPro-Bold.otf,
-  ItalicFont = MyriadPro-It.ttf,
-  BoldItalicFont = MyriadPro-BoldIt.otf
+\setmainfont{Arimo}[
+  Path = fonts/Arimo/,
+  UprightFont = Arimo-Regular.ttf,
+  BoldFont = Arimo-Bold.ttf,
+  ItalicFont = Arimo-Italic.ttf,
+  BoldItalicFont = Arimo-BoldItalic.ttf
 ]
-\setsansfont{MyriadPro}[
-  Path = fonts/MyriadPro/,
-  UprightFont = MyriadPro-Regular.otf,
-  BoldFont = MyriadPro-Bold.otf,
-  ItalicFont = MyriadPro-It.ttf,
-  BoldItalicFont = MyriadPro-BoldIt.otf
+\setsansfont{Arimo}[
+  Path = fonts/Arimo/,
+  UprightFont = Arimo-Regular.ttf,
+  BoldFont = Arimo-Bold.ttf,
+  ItalicFont = Arimo-Italic.ttf,
+  BoldItalicFont = Arimo-BoldItalic.ttf
 ]
 
 %%%%%%%%%%%%% spacing %%%%%%%%%%%%%
@@ -87,7 +89,7 @@
 \usepackage{gensymb} % nice \degree 
 \usepackage[autostyle]{csquotes} % nice quotes using \enquote{}
 \usepackage[english]{babel} % multilingual hyphenation support
-\usepackage[none]{hyphenat} % disable automatic hyphenation (no words broken across lines)
+% \usepackage[none]{hyphenat} % (re-enabled hyphenation: Arial is wider than MyriadPro; disabling it caused long tokens to overflow the margin)
 
 %%%%%%%%%%%%% section / subsection titles %%%%%%%%%%%%%%%%
 \usepackage{titlesec} % change the "sffamily" to "rmfamily" if you switch to serif fonts
