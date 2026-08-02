@@ -101,6 +101,11 @@ def main(argv: list[str] | None = None) -> int:
                         default="HaloMPNN redesign of non-halophile native")
     parser.add_argument("--nonhalo-name", default="non-halophile native")
     parser.add_argument("--halo-name", default="halophile native")
+    parser.add_argument("--no-halo", action="store_true",
+                        help="omit the halophile-native outline, for sets "
+                             "whose value2 is not a halophile native (e.g. "
+                             "data/ecoli/<Model>, where value1 is the E. coli "
+                             "native and value2 the redesign)")
     parser.add_argument("-o", "--out", default="additional_figures/poster/hist_combined_row.png")
     parser.add_argument("--dpi", type=int, default=200)
     parser.add_argument("--bins", type=int, default=30)
@@ -137,6 +142,8 @@ def main(argv: list[str] | None = None) -> int:
 
             nonhalo_vals, halo_vals = km.read_metric_values(native_path)
             _, redesign_vals = km.read_metric_values(redesign_path)
+            if args.no_halo:
+                halo_vals = halo_vals[:0]
 
             pooled = np.concatenate([
                 a for a in (nonhalo_vals, halo_vals, redesign_vals) if a.size
@@ -173,7 +180,11 @@ def main(argv: list[str] | None = None) -> int:
             if j == 0:
                 ax.set_ylabel("count", fontsize=FONTSIZE)
 
+        # The paul2008-sized sets fit the fixed 0-400 ladder; larger sets
+        # (e.g. the 4,229-protein E. coli set) fall back to nice_ticks.
         yticks = [0, 100, 200, 300, 400]
+        if hist_ymax > yticks[-1]:
+            yticks = list(nice_ticks((0.0, hist_ymax * 1.08), nbins=5, integer=True))
         for j, ax in enumerate(axes):
             ax.set_ylim(0, max(hist_ymax * 1.08, yticks[-1]))
             ax.set_yticks(yticks)
@@ -183,13 +194,14 @@ def main(argv: list[str] | None = None) -> int:
         handles = [
             Patch(edgecolor=NONHALO_COLOR, facecolor="none", linewidth=3.0,
                   label=args.nonhalo_name),
-            Patch(edgecolor=HALO_COLOR, facecolor="none", linewidth=3.0,
-                  label=args.halo_name),
-            Patch(facecolor=REDESIGN_COLOR, alpha=0.6, edgecolor="none",
-                  label=args.redesign_name),
         ]
+        if not args.no_halo:
+            handles.append(Patch(edgecolor=HALO_COLOR, facecolor="none",
+                                 linewidth=3.0, label=args.halo_name))
+        handles.append(Patch(facecolor=REDESIGN_COLOR, alpha=0.6,
+                             edgecolor="none", label=args.redesign_name))
         fig.legend(handles=handles, loc="outside upper center",
-                   ncol=3, frameon=False, fontsize=LEGEND_SIZE,
+                   ncol=len(handles), frameon=False, fontsize=LEGEND_SIZE,
                    borderaxespad=0.3)
         fig.get_layout_engine().set(h_pad=0.0, hspace=0.0)
 
