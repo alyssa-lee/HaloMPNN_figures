@@ -1,0 +1,80 @@
+\begin{landscape}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{p{3.6cm} p{2.6cm} r r r r l l c l}
+\caption{Paired sign test (two-sided binomial on sign of value2$-$value1, ties dropped) for all metric comparisons of the whole-proteome \textit{E. coli} redesigns; $q$ is Benjamini--Hochberg FDR-adjusted across all 50 tests (one global family).}
+\label{tab:sign_tests_ecoli}\\
+\toprule
+Comparison & Metric & $n$ & $+$ & $-$ & ties & $p$-value & $q$ (BH) & sig. & direction \\
+\midrule
+\endfirsthead
+\multicolumn{10}{l}{\tablename\ \thetable{} -- continued from previous page}\\
+\toprule
+Comparison & Metric & $n$ & $+$ & $-$ & ties & $p$-value & $q$ (BH) & sig. & direction \\
+\midrule
+\endhead
+\midrule \multicolumn{10}{r}{continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\raggedright HaloMPNN redesign vs.\ \textit{E. coli} native & predicted pI & 4229 & 198 & 4031 & 0 & $<10^{-320}$ & $<10^{-320}$ & *** & redesign$<$native \\
+ & surf. negative \% & 4190 & 4167 & 23 & 39 & $<10^{-320}$ & $<10^{-320}$ & *** & redesign$>$native \\
+ & surf. positive \% & 3930 & 1006 & 2924 & 299 & $2.70\mathrm{e}{-214}$ & $4.65\mathrm{e}{-214}$ & *** & redesign$<$native \\
+ & surf. large hphob \% & 4005 & 449 & 3556 & 224 & $<10^{-320}$ & $<10^{-320}$ & *** & redesign$<$native \\
+ & core large hphob \% & 3687 & 677 & 3010 & 542 & $<10^{-320}$ & $<10^{-320}$ & *** & redesign$<$native \\
+\midrule
+\raggedright SolubleMPNN redesign vs.\ \textit{E. coli} native & predicted pI & 4229 & 690 & 3539 & 0 & $<10^{-320}$ & $<10^{-320}$ & *** & redesign$<$native \\
+ & surf. negative \% & 4173 & 4060 & 113 & 56 & $<10^{-320}$ & $<10^{-320}$ & *** & redesign$>$native \\
+ & surf. positive \% & 3965 & 2869 & 1096 & 264 & $1.78\mathrm{e}{-180}$ & $2.96\mathrm{e}{-180}$ & *** & redesign$>$native \\
+ & surf. large hphob \% & 3953 & 411 & 3542 & 276 & $<10^{-320}$ & $<10^{-320}$ & *** & redesign$<$native \\
+ & core large hphob \% & 3594 & 2135 & 1459 & 635 & $1.43\mathrm{e}{-29}$ & $1.78\mathrm{e}{-29}$ & *** & redesign$>$native \\
+\midrule
+\raggedright ProteinMPNN redesign vs.\ \textit{E. coli} native & predicted pI & 4228 & 1750 & 2478 & 1 & $3.71\mathrm{e}{-29}$ & $4.53\mathrm{e}{-29}$ & *** & redesign$<$native \\
+ & surf. negative \% & 3960 & 3046 & 914 & 269 & $4.80\mathrm{e}{-265}$ & $8.89\mathrm{e}{-265}$ & *** & redesign$>$native \\
+ & surf. positive \% & 3898 & 2064 & 1834 & 331 & $2.44\mathrm{e}{-4}$ & $2.59\mathrm{e}{-4}$ & *** & redesign$>$native \\
+ & surf. large hphob \% & 3870 & 1137 & 2733 & 359 & $2.53\mathrm{e}{-149}$ & $3.51\mathrm{e}{-149}$ & *** & redesign$<$native \\
+ & core large hphob \% & 3562 & 2087 & 1475 & 667 & $1.04\mathrm{e}{-24}$ & $1.21\mathrm{e}{-24}$ & *** & redesign$>$native \\
+\midrule
+\raggedright HyperMPNN redesign vs.\ \textit{E. coli} native & predicted pI & 4229 & 2228 & 2001 & 0 & $5.09\mathrm{e}{-4}$ & $5.30\mathrm{e}{-4}$ & *** & redesign$>$native \\
+ & surf. negative \% & 4028 & 3571 & 457 & 201 & $<10^{-320}$ & $<10^{-320}$ & *** & redesign$>$native \\
+ & surf. positive \% & 4019 & 3307 & 712 & 210 & $<10^{-320}$ & $<10^{-320}$ & *** & redesign$>$native \\
+ & surf. large hphob \% & 3837 & 1107 & 2730 & 392 & $6.43\mathrm{e}{-156}$ & $9.74\mathrm{e}{-156}$ & *** & redesign$<$native \\
+ & core large hphob \% & 3559 & 1870 & 1689 & 670 & $2.55\mathrm{e}{-3}$ & $2.60\mathrm{e}{-3}$ & ** & redesign$>$native \\
+\midrule
+\raggedright HaloMPNN vs.\ SolubleMPNN redesign & predicted pI & 4228 & 3633 & 595 & 1 & $<10^{-320}$ & $<10^{-320}$ & *** & SolubleMPNN$>$HaloMPNN \\
+ & surf. negative \% & 4062 & 1203 & 2859 & 167 & $5.21\mathrm{e}{-153}$ & $7.66\mathrm{e}{-153}$ & *** & SolubleMPNN$<$HaloMPNN \\
+ & surf. positive \% & 4036 & 3652 & 384 & 193 & $<10^{-320}$ & $<10^{-320}$ & *** & SolubleMPNN$>$HaloMPNN \\
+ & surf. large hphob \% & 3632 & 2010 & 1622 & 597 & $1.30\mathrm{e}{-10}$ & $1.44\mathrm{e}{-10}$ & *** & SolubleMPNN$>$HaloMPNN \\
+ & core large hphob \% & 3696 & 3331 & 365 & 533 & $<10^{-320}$ & $<10^{-320}$ & *** & SolubleMPNN$>$HaloMPNN \\
+\midrule
+\raggedright HaloMPNN vs.\ ProteinMPNN redesign & predicted pI & 4229 & 4061 & 168 & 0 & $<10^{-320}$ & $<10^{-320}$ & *** & ProteinMPNN$>$HaloMPNN \\
+ & surf. negative \% & 4172 & 86 & 4086 & 57 & $<10^{-320}$ & $<10^{-320}$ & *** & ProteinMPNN$<$HaloMPNN \\
+ & surf. positive \% & 3939 & 2982 & 957 & 290 & $2.47\mathrm{e}{-239}$ & $4.42\mathrm{e}{-239}$ & *** & ProteinMPNN$>$HaloMPNN \\
+ & surf. large hphob \% & 3697 & 2985 & 712 & 532 & $<10^{-320}$ & $<10^{-320}$ & *** & ProteinMPNN$>$HaloMPNN \\
+ & core large hphob \% & 3683 & 3311 & 372 & 546 & $<10^{-320}$ & $<10^{-320}$ & *** & ProteinMPNN$>$HaloMPNN \\
+\midrule
+\raggedright HaloMPNN vs.\ HyperMPNN redesign & predicted pI & 4228 & 4065 & 163 & 1 & $<10^{-320}$ & $<10^{-320}$ & *** & HyperMPNN$>$HaloMPNN \\
+ & surf. negative \% & 4127 & 169 & 3958 & 102 & $<10^{-320}$ & $<10^{-320}$ & *** & HyperMPNN$<$HaloMPNN \\
+ & surf. positive \% & 4078 & 3643 & 435 & 151 & $<10^{-320}$ & $<10^{-320}$ & *** & HyperMPNN$>$HaloMPNN \\
+ & surf. large hphob \% & 3699 & 3069 & 630 & 530 & $<10^{-320}$ & $<10^{-320}$ & *** & HyperMPNN$>$HaloMPNN \\
+ & core large hphob \% & 3629 & 3178 & 451 & 600 & $<10^{-320}$ & $<10^{-320}$ & *** & HyperMPNN$>$HaloMPNN \\
+\midrule
+\raggedright SolubleMPNN vs.\ ProteinMPNN redesign & predicted pI & 4229 & 3451 & 778 & 0 & $<10^{-320}$ & $<10^{-320}$ & *** & ProteinMPNN$>$SolubleMPNN \\
+ & surf. negative \% & 4093 & 230 & 3863 & 136 & $<10^{-320}$ & $<10^{-320}$ & *** & ProteinMPNN$<$SolubleMPNN \\
+ & surf. positive \% & 3858 & 1086 & 2772 & 371 & $1.41\mathrm{e}{-167}$ & $2.20\mathrm{e}{-167}$ & *** & ProteinMPNN$<$SolubleMPNN \\
+ & surf. large hphob \% & 3494 & 2478 & 1016 & 735 & $4.85\mathrm{e}{-139}$ & $6.56\mathrm{e}{-139}$ & *** & ProteinMPNN$>$SolubleMPNN \\
+ & core large hphob \% & 3452 & 1575 & 1877 & 777 & $2.96\mathrm{e}{-7}$ & $3.21\mathrm{e}{-7}$ & *** & ProteinMPNN$<$SolubleMPNN \\
+\midrule
+\raggedright SolubleMPNN vs.\ HyperMPNN redesign & predicted pI & 4229 & 3685 & 544 & 0 & $<10^{-320}$ & $<10^{-320}$ & *** & HyperMPNN$>$SolubleMPNN \\
+ & surf. negative \% & 3990 & 707 & 3283 & 239 & $<10^{-320}$ & $<10^{-320}$ & *** & HyperMPNN$<$SolubleMPNN \\
+ & surf. positive \% & 3993 & 2616 & 1377 & 236 & $7.43\mathrm{e}{-87}$ & $9.78\mathrm{e}{-87}$ & *** & HyperMPNN$>$SolubleMPNN \\
+ & surf. large hphob \% & 3656 & 2609 & 1047 & 573 & $1.02\mathrm{e}{-151}$ & $1.45\mathrm{e}{-151}$ & *** & HyperMPNN$>$SolubleMPNN \\
+ & core large hphob \% & 3468 & 1412 & 2056 & 761 & $6.64\mathrm{e}{-28}$ & $7.90\mathrm{e}{-28}$ & *** & HyperMPNN$<$SolubleMPNN \\
+\midrule
+\raggedright ProteinMPNN vs.\ HyperMPNN redesign & predicted pI & 4225 & 2585 & 1640 & 4 & $3.53\mathrm{e}{-48}$ & $4.53\mathrm{e}{-48}$ & *** & HyperMPNN$>$ProteinMPNN \\
+ & surf. negative \% & 3833 & 2762 & 1071 & 396 & $9.18\mathrm{e}{-170}$ & $1.48\mathrm{e}{-169}$ & *** & HyperMPNN$>$ProteinMPNN \\
+ & surf. positive \% & 3978 & 3232 & 746 & 251 & $<10^{-320}$ & $<10^{-320}$ & *** & HyperMPNN$>$ProteinMPNN \\
+ & surf. large hphob \% & 3595 & 1717 & 1878 & 634 & $7.61\mathrm{e}{-3}$ & $7.61\mathrm{e}{-3}$ & ** & HyperMPNN$<$ProteinMPNN \\
+ & core large hphob \% & 3429 & 1486 & 1943 & 800 & $6.26\mathrm{e}{-15}$ & $7.12\mathrm{e}{-15}$ & *** & HyperMPNN$<$ProteinMPNN \\
+\end{longtable}
+\end{landscape}

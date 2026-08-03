@@ -13,8 +13,8 @@
 \title{HaloMPNN: retraining ProteinMPNN on halophilic proteomes for salt-tolerant enzyme design}
 
 \author{%
-\textbf{Alyssa Lu Lee}\,\orcidlink{0009-0005-4407-6853}\textcolor{Accent}{\textsuperscript{1}},
-    \textbf{Austin Seamann}\,\orcidlink{0000-0002-6824-0428}\textcolor{Accent}{\textsuperscript{1}},
+\textbf{Alyssa Lu Lee}\,\orcidlink{0009-0005-4407-6853}\textcolor{Accent}{\textsuperscript{1,$\dagger$}},
+    \textbf{Austin Seamann}\,\orcidlink{0000-0002-6824-0428}\textcolor{Accent}{\textsuperscript{1,$\dagger$}},
     \textbf{Gwendolyn Chung}\textcolor{Accent}{\textsuperscript{2}},
     \textbf{Clairie Zhao}\textcolor{Accent}{\textsuperscript{3}},
     \textbf{Rohan Maddamsetti}\orcidlink{0000-0003-3370-092X}\textcolor{Accent}{\textsuperscript{4,*}},
@@ -25,6 +25,7 @@
 \textcolor{Accent}{\textsuperscript{3}}Department of Computer Science, Rutgers, The State University of New Jersey, 110 Frelinghuysen Road, Piscataway, NJ 08854, United States \\
 \textcolor{Accent}{\textsuperscript{4}} Department of Biochemistry and Microbiology, Rutgers, The State University of New Jersey, 76 Lipman Drive, New Brunswick, New Jersey 08901, United States \\
 \textcolor{Accent}{\textsuperscript{5}}Department of Chemistry and Chemical Biology, Rutgers, The State University of New Jersey, 123 Bevier Road, Piscataway, New Jersey 08854, United States \\
+\textcolor{Accent}{\textsuperscript{$\dagger$}}These authors contributed equally to this work.\\
 \textcolor{Accent}{\textsuperscript{*}}Correspondence: \textcolor{Accent}{khare@chem.rutgers.edu, rohan.maddamsetti@rutgers.edu} \\ \end{small}
 }
 
@@ -131,20 +132,13 @@ To test HaloMPNN on an enzyme of applied interest, we redesigned the alginate ly
 \phantomcaption\label{fig:natural_propertiesD}
 \phantomcaption\label{fig:natural_propertiesE}
 \end{subcaptiongroup}
-\includegraphics[width=1\textwidth]{figs/fig2.pdf}
-\caption{\textcolor{Highlight}{\textbf{HaloMPNN redesigns non-halophilic proteins to match distinctive molecular properties of halophilic proteins.}}}
+\includegraphics[width=0.8\textwidth]{figs/fig2.pdf}
+\caption{\textcolor{Highlight}{\textbf{HaloMPNN redesigns non-halophilic proteins to match distinctive molecular properties of halophilic proteins.}}
+(A,B,C) Halophilic proteins show lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues compared to their non-halophilic homologs ($q<10^{-3}$ for all metrics; \Cref{tab:protein_properties}, \Cref{tab:sign_tests}). HaloMPNN redesigns of non-halophilic homologs show lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues compared to pre-redesign ($q<10^{-3}$ for all metrics; \Cref{tab:protein_properties}, \Cref{tab:sign_tests}). Proteins shown are 1,433 pairs of homologs from halophilic and non-halophilic species identified in \Cref{tab:halophile_sets_filtered}, plus HaloMPNN redesigns of the non-halophilic proteins.
+(D) Illustrative example: Acetyl-CoA synthetase from halophile \textit{Haloarcula marismortui} has a higher density of negative charge on the surface compared to the same enzyme from non-halophile \textit{Pseudomonas putida}. HaloMPNN redesign of acetyl-CoA synthetase from non-halophile \textit{Pseudomonas putida} also has a high density of negative charge. Structures shown: AlphaFold predicted structure of Q5UXS3 (\textit{Haloarcula marismortui}), AlphaFold predicted structure of Q88EH6 (\textit{Pseudomonas putida}).
+(E) HaloMPNN redesign of alginate lyase BoPL17 from non-halophile \textit{Bacteroides ovatus} has a higher density of negative charge on the surface compared to before redesign.}
 \label{fig:natural_properties}
 \end{figure}
-
-% NOTE: figure + full panel-by-panel description does not fit on one page, and a
-% float cannot break across pages, so the description below is kept out of
-% \caption{} as ordinary (page-breakable) text styled to match the caption font.
-% The figure is forced to [H] so it can't float past this text.
-{\fontsize{11}{13.2}\selectfont\raggedright
-(A,B,C) Halophilic proteins show lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues compared to their non-halophilic homologs ($q<10^{-3}$ for all metrics; \Cref{tab:protein_properties}, \Cref{tab:sign_tests}). HaloMPNN redesigns of non-halophilic homologs show lower predicted isoelectric point, higher \% negatively charged surface residues, lower \% positively charged surface residues, lower \% large hydrophobic surface residues, and lower \% large hydrophobic core residues compared to pre-redesign ($q<10^{-3}$ for all metrics; \Cref{tab:protein_properties}, \Cref{tab:sign_tests}). Acetyl-CoA synthetase is starred in (B,C) as an illustrative example. Proteins shown are 1,433 pairs of homologs from halophilic and non-halophilic species identified in \Cref{tab:halophile_sets_filtered}, plus HaloMPNN redesigns of the non-halophilic proteins.\\
-(D) Illustrative example: Acetyl-CoA synthetase from halophile \textit{Haloarcula marismortui} has a higher density of negative charge on the surface compared to the same enzyme from non-halophile \textit{Pseudomonas putida}. HaloMPNN redesign of acetyl-CoA synthetase from non-halophile \textit{Pseudomonas putida} also has a high density of negative charge. Structures shown: AlphaFold predicted structure of Q5UXS3 (\textit{Haloarcula marismortui}), AlphaFold predicted structure of Q88EH6 (\textit{Pseudomonas putida}).\\
-(E) HaloMPNN redesign of alginate lyase BoPL17 from non-halophile \textit{Bacteroides ovatus} has a higher density of negative charge on the surface compared to before redesign.
-\par}
 
 \subsection[HaloMPNN designs proteins towards halophilic properties more effectively than SolubleMPNN, ProteinMPNN, or HyperMPNN]{HaloMPNN designs proteins towards halophilic properties more effectively\\ than SolubleMPNN, ProteinMPNN, or HyperMPNN}
 
@@ -192,7 +186,7 @@ HyperMPNN vs. native & 0.00 \text{ (ns)} & +5.33 & +3.81 & -2.09 & -0.05 \text{ 
 
 \subsection{Residue substitutions in HaloMPNN redesigns recapitulate natural halophilic substitutions}
 
-To identify which substitutions drive these compositional shifts, we tabulated residue replacements between aligned native and halophilic or redesigned sequences, over all positions and separately for surface and core positions, following Paul et al. 2008~\citep{Paul2008} (Methods, \Cref{tab:top_substitutions_all,tab:top_substitutions_surface,tab:top_substitutions_core}); the same analysis on the redesigned \textit{E. coli} proteome gave concordant results (\Cref{fig:ecoli_redesign}). Because the more abundant residue inflates raw counts in one direction, we ranked pairs by the net difference between forward and backward replacements. Positions conserved at $\geq$50\% in each protein's alignment were held fixed during redesign (Methods), so the redesign columns describe only the non-conserved positions the models were free to change.
+To identify which substitutions drive these compositional shifts, we tabulated residue replacements between aligned native and halophilic or redesigned sequences, over all positions and separately for surface and core positions, following Paul et al. 2008~\citep{Paul2008} (Methods, \Cref{tab:top_substitutions_all,tab:top_substitutions_surface,tab:top_substitutions_core}). Because the more abundant residue inflates raw counts in one direction, we ranked pairs by the net difference between forward and backward replacements. Positions conserved at $\geq$50\% in each protein's alignment were held fixed during redesign (Methods), so the redesign columns describe only the non-conserved positions the models were free to change.
 
 On the surface, the dominant pattern in natural halophilic proteins is the replacement of a basic residue by an acidic one: K$\rightarrow$E ($+3{,}279$), K$\rightarrow$D ($+2{,}414$), R$\rightarrow$E ($+1{,}806$), and R$\rightarrow$D ($+1{,}525$) are all among the ten most frequent net substitutions (\Cref{tab:top_substitutions_surface}). HaloMPNN reproduces this basic-to-acidic swap (R$\rightarrow$E, $+2{,}267$; K$\rightarrow$E, $+2{,}104$), whereas SolubleMPNN, ProteinMPNN, and HyperMPNN instead accumulate positive charge, showing net R$\rightarrow$K ($+2{,}456$, $+1{,}548$, and $+1{,}768$) alongside substitutions of neutral residues by lysine (Q$\rightarrow$K, S$\rightarrow$K, A$\rightarrow$K). This is the substitution-level counterpart of their failure to reduce surface positive \%.
 
@@ -231,17 +225,16 @@ In the core, the most frequent net substitution in both natural halophilic prote
 
 \subsection{HaloMPNN generalizes to the non-halophilic \textit{E. coli} proteome}
 
-To confirm that HaloMPNN's redesign preferences are not specific to the paired-homolog set, we applied the same redesign and analysis to the entire non-halophilic \textit{Escherichia coli} proteome (4,229 proteins), redesigned with HaloMPNN, SolubleMPNN, and ProteinMPNN (Methods, \Cref{fig:ecoli_redesign}). HaloMPNN redesign moved the whole proteome toward the halophilic signature: the predicted isoelectric point of nearly every protein decreased, collapsing the natively broad, bimodal distribution into a narrow acidic peak near pH~4.5, while the fraction of negatively charged surface residues rose and the fractions of positively charged and large hydrophobic surface residues, along with overall surface hydrophobicity, fell (\Cref{fig:ecoli_redesign}).
+To confirm that HaloMPNN's redesign preferences are not specific to the paired-homolog set, we applied the same redesign and analysis to the entire non-halophilic \textit{Escherichia coli} proteome (4,229 proteins), redesigned with HaloMPNN, SolubleMPNN, ProteinMPNN, and HyperMPNN (Methods, \Cref{fig:ecoli_redesign}, \Cref{tab:sign_tests_ecoli}). HaloMPNN redesign moved the whole proteome toward the halophilic signature: the predicted isoelectric point of nearly every protein decreased, collapsing the natively broad, bimodal distribution into a narrow acidic peak near pH~4.5, while the fraction of negatively charged surface residues rose and the fractions of positively charged and large hydrophobic surface residues, along with large hydrophobic core residues, fell (\Cref{fig:ecoli_redesign}, \Cref{tab:sign_tests_ecoli}).
 
-The ranking of the models recapitulated the paired-homolog result on this independent, unpaired proteome (\Cref{fig:ecoli_redesign}). HaloMPNN reproduced the natural halophile-to-non-halophile shift in isoelectric point most closely and produced the largest increase in surface negative charge, and, as in the paired analysis, it was the only model to decrease surface positive charge, whereas SolubleMPNN and ProteinMPNN acidified the surface less and left positive charge unchanged or slightly increased. The residue substitutions underlying these shifts matched those seen in the paired-homolog analysis (Methods). Because the \textit{E. coli} proteome is large, taxonomically distant from the training halophiles, and not paired to any protein used to characterize the halophilic signature, this consistency indicates that HaloMPNN imposes a halophilic signature on generic, unrelated protein backbones rather than exploiting features peculiar to the paired-homolog dataset.
+The ranking of the models recapitulated the paired-homolog result on this independent, unpaired proteome (\Cref{fig:ecoli_redesign}, \Cref{tab:sign_tests_ecoli}). HaloMPNN reproduced the natural halophile-to-non-halophile shift in isoelectric point most closely and produced the largest increase in surface negative charge, and, as in the paired analysis, it was the only model to decrease surface positive charge, whereas SolubleMPNN, ProteinMPNN, and HyperMPNN acidified the surface less and left positive charge unchanged or slightly increased. The residue substitutions underlying these shifts matched those seen in the paired-homolog analysis (Methods). Because the \textit{E. coli} proteome is large, taxonomically distant from the training halophiles, and not paired to any protein used to characterize the halophilic signature, this consistency indicates that HaloMPNN imposes a halophilic signature on generic, unrelated protein backbones rather than exploiting features peculiar to the paired-homolog dataset.
 
 %%%%%%%%%%%%% Figure: E. coli proteome redesign
 \begin{figure}[H]
 \centering
-\includegraphics[width=1\textwidth]{figs/figS2a_ecoli_hist_joint_grid.png}
-\includegraphics[width=1\textwidth]{figs/figS2b_ecoli_delta_boxplots.png}
+\includegraphics[width=1\textwidth]{figs/fig4.pdf}
 \caption{\textcolor{Highlight}{\textbf{HaloMPNN imposes a halophilic signature on the non-halophilic \textit{E. coli} proteome.}}\\
-Redesign of 4,229 \textit{Escherichia coli} proteins with HaloMPNN, SolubleMPNN, and ProteinMPNN. (Top) Distributions of predicted isoelectric point, \% negatively charged surface residues, \% positively charged surface residues, \% large hydrophobic surface residues, and surface hydrophobicity before (native) and after redesign. (Bottom) Change in each metric from before to after redesign. HaloMPNN shifts every metric toward the halophilic signature more strongly than SolubleMPNN or ProteinMPNN.
+Redesign of 4,229 \textit{Escherichia coli} proteins with HaloMPNN, SolubleMPNN, ProteinMPNN, and HyperMPNN. (A,B) Distributions of predicted isoelectric point, \% negatively charged surface residues, \% positively charged surface residues, \% large hydrophobic surface residues, and \% large hydrophobic core residues before (native) and after redesign. (C) Change in each metric from before to after redesign. HaloMPNN shifts every metric toward the halophilic signature more strongly than SolubleMPNN, ProteinMPNN, or HyperMPNN.
 }
 \label{fig:ecoli_redesign}
 \end{figure}
@@ -286,7 +279,7 @@ Proteomes were downloaded from UniProt for the sets of species identified in Pau
 Protein sequences from the paired halophilic/non-halophilic homolog dataset were filtered for predicted structure availability in AlphaFoldDB~\citep{AlphaFoldDB} and length $\geq$50. The resulting set of 1,433 proteins was redesigned with one sequence per target at temperature 0.1 with ProteinMPNN (\texttt{v\_48\_020})~\citep{ProteinMPNN}, SolubleMPNN (\texttt{soluble\_model\_weights}, \texttt{v\_48\_020})~\citep{SolubleMPNN}, HyperMPNN (\texttt{v48\_020\_epoch300\_hyper})~\citep{Ertelt2024}, and HaloMPNN. For each redesign, positions conserved at $\geq$50\% in the AlphaFoldDB multiple sequence alignment were held fixed at their native identity.
 
 \subsection{Redesign of \textit{E. coli} proteome}
-Protein sequences from the \textit{Escherichia coli} proteome were downloaded from UniProt and filtered for predicted structure availability in AlphaFoldDB~\citep{AlphaFoldDB} and length $\geq$50. The resulting set of 4,229 proteins was redesigned with one sequence per target at temperature 0.1 with ProteinMPNN (\texttt{v\_48\_020}), SolubleMPNN (\texttt{soluble\_model\_weights}, \texttt{v\_48\_020}), and HaloMPNN, using the same conserved-position constraint.
+Protein sequences from the \textit{Escherichia coli} proteome were downloaded from UniProt and filtered for predicted structure availability in AlphaFoldDB~\citep{AlphaFoldDB} and length $\geq$50. The resulting set of 4,229 proteins was redesigned with one sequence per target at temperature 0.1 with ProteinMPNN (\texttt{v\_48\_020})~\citep{ProteinMPNN}, SolubleMPNN (\texttt{soluble\_model\_weights}, \texttt{v\_48\_020})~\citep{SolubleMPNN}, HyperMPNN (\texttt{v48\_020\_epoch300\_hyper})~\citep{Ertelt2024}, and HaloMPNN, using the same conserved-position constraint.
 
 \subsection{Surface and core residue classification}
 Residues were assigned to structural layers with the PyRosetta \texttt{LayerSelector}~\citep{PyRosetta} at its default settings, applied to the AlphaFold-predicted structure of each protein~\citep{AlphaFold,AlphaFoldDB}. The selector partitions residues into surface, boundary, and core layers using sidechain neighbor counts. The boundary layer is collapsed into the core. Natural halophilic homologs, which differ in length from their non-halophilic partners, were assigned layers from their own predicted structures. Redesigns were assigned layers from the pre-redesign non-halophilic predicted structure.
@@ -295,7 +288,9 @@ Residues were assigned to structural layers with the PyRosetta \texttt{LayerSele
 Predicted isoelectric point was computed from sequence with IPC2.0~\citep{Kozlowski2021}. Surface negative (D, E), surface positive (K, R), and surface and core large hydrophobic (I, L, M, F) percentages were computed for each protein as a fraction of the residues assigned to surface or core.
 
 \subsection{Statistical analysis}
-Differences were assessed with the two-sided paired sign test: for each protein the sign of the difference was recorded, pairs with a difference of exactly zero were discarded, and the number of positive differences was tested against a binomial distribution with $p=0.5$ using \texttt{scipy.stats.binomtest}. Five metrics were tested across 11 comparison sets, comprising the natural homolog comparison, each of the four models against its native input, and all six pairwise comparisons between models, for 55 tests in total, each on 1,143--1,433 pairs after dropping ties. $p$-values were corrected across all 55 tests with the Benjamini--Hochberg procedure, and significance is reported on the corrected $q$-value (\Cref{tab:sign_tests}).
+Differences between halophiles and non-halophiles (and for non-halophiles before and after redesign) were assessed with the two-sided paired sign test: for each protein the sign of the difference was recorded, pairs with a difference of exactly zero were discarded, and the number of positive differences was tested against a binomial distribution with $p=0.5$ using \texttt{scipy.stats.binomtest}. Five metrics were tested across 11 comparison sets, comprising the natural homolog comparison, each of the four models against its native input, and all six pairwise comparisons between models, for 55 tests in total, each on 1,143--1,433 pairs after dropping ties. $p$-values were corrected across all 55 tests with the Benjamini--Hochberg procedure, and significance is reported on the corrected $q$-value (\Cref{tab:sign_tests}).
+
+Similar tests were performed for \textit{E. coli} redesigns (\Cref{tab:sign_tests_ecoli}).
 
 For display purposes only, two points with $\Delta$ core large hydrophobic \% $= +100$, corresponding to the SolubleMPNN and ProteinMPNN redesigns of Q3B143, a small protein with few core residues, were omitted from the plotted distributions in \Cref{fig:model_comparison}.
 
@@ -315,7 +310,7 @@ Surface charge diagrams were generated with APBS~\citep{APBS} through its PyMOL 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Code and Data Availability}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Code and data are available at \url{https://github.com/alyssa-lee/HaloMPNN_figures}.
+Model weights and data used to generate figures are available at \url{https://github.com/alyssa-lee/HaloMPNN_figures}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Acknowledgments}
@@ -325,7 +320,7 @@ This research is partially supported by the Virtual Institute on Feedstocks of t
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Declaration of Generative AI Use}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Claude Code (Anthropic) was used for code and figure generation and to assist in editing this manuscript. The authors directed the work, reviewed the code and its outputs, and take full responsibility for the content of this manuscript.
+Claude Code (Anthropic) was used to assist in code development, plotting, and editing this manuscript. The authors directed the work, reviewed the code and its outputs, and take full responsibility for the content of this manuscript.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Author Competing Interests}
