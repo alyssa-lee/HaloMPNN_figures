@@ -5,6 +5,8 @@
 # Builds the plot panels that are assembled in fig2.ai:
 #   panels/hist_joint_grid_Paul2008_homologs.png             (A, B)
 #   panels/hist_joint_grid_redesign_vs_nonhalo_HaloMPNN.png  (C)
+#   panels/hist_combined_row_HaloMPNN.png                    (combined row)
+#   panels/scatter_combined_grid_HaloMPNN.png                (scatter grid)
 # Panels D and E are surface-charge renders (panels/fig2_protein_structures.png),
 # made by hand in PyMOL/APBS from the structures in ../pdb/.
 #
@@ -32,3 +34,15 @@ python3 $METRICS/hist_joint_grid.py data/redesign_vs_nonhalo/HaloMPNN \
   --limits-from $LIMITS \
   -o "fig2/panels/hist_joint_grid_redesign_vs_nonhalo_HaloMPNN.png" \
   --title "HaloMPNN redesign vs. non-halophile native"
+
+# Combined row: both natives as outlines with the HaloMPNN redesign filled,
+# one panel per metric.
+python3 $METRICS/hist_combined_row.py \
+  data/paul2008_homologs_filtered data/redesign_vs_nonhalo/HaloMPNN \
+  -o "fig2/panels/hist_combined_row_HaloMPNN.png"
+
+# Matching two-row scatter grid: halophile vs. non-halophile natives on top,
+# HaloMPNN redesign vs. non-halophile native below.
+python3 $METRICS/scatter_combined_grid.py \
+  data/paul2008_homologs_filtered data/redesign_vs_nonhalo/HaloMPNN \
+  -o "fig2/panels/scatter_combined_grid_HaloMPNN.png"

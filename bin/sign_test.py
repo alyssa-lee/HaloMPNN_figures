@@ -45,6 +45,29 @@ def build_jobs():
     return jobs
 
 
+def build_ecoli_jobs():
+    """Same, for the whole-proteome E. coli redesigns in data/ecoli/<Model>.
+
+    That set has no halophile-native counterpart -- value1 is the E. coli
+    native and value2 the redesign -- so the natural-homolog comparison is
+    dropped.
+    """
+    jobs = []
+    for name in MODELS:
+        jobs.append(("redesign of E. coli native vs native", name,
+                     within(f"data/ecoli/{name}"),
+                     "native", "redesign"))
+    # Pairwise between the models: the native side is shared, so this compares
+    # the redesigns themselves, paired on the same protein.
+    for i, a in enumerate(MODELS):
+        for b in MODELS[i + 1:]:
+            jobs.append(("pairwise redesign of E. coli native",
+                         f"{a} vs {b}",
+                         between(f"data/ecoli/{a}", f"data/ecoli/{b}"),
+                         a, b))
+    return jobs
+
+
 def within(d):
     """Loader for a set whose two series are the value1/value2 of one file."""
     def load(metric):
@@ -172,6 +195,10 @@ def diff_summary(jobs):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--ecoli", action="store_true",
+                    help="run on the whole-proteome E. coli redesigns "
+                         "(data/ecoli/<Model>) instead of the paul2008 sets; "
+                         "default output paths gain an _ecoli suffix")
     ap.add_argument("--csv", default="stats/sign_tests.csv",
                     help="sign-test CSV path (default: stats/sign_tests.csv)")
     ap.add_argument("--txt", default="stats/sign_tests.txt",
@@ -183,7 +210,18 @@ def main(argv=None):
                          "(default: stats/value_diffs.csv)")
     args = ap.parse_args(argv)
 
-    jobs = build_jobs()
+    if args.ecoli:
+        # Keep the two families in separate files: BH-FDR is applied within a
+        # report, so the E. coli tests must not overwrite the paul2008 ones.
+        for opt, default in (("csv", "stats/sign_tests.csv"),
+                             ("txt", "stats/sign_tests.txt"),
+                             ("summary_csv", "stats/value_summary.csv"),
+                             ("diff_csv", "stats/value_diffs.csv")):
+            if getattr(args, opt) == default:
+                stem, ext = os.path.splitext(default)
+                setattr(args, opt, f"{stem}_ecoli{ext}")
+
+    jobs = build_ecoli_jobs() if args.ecoli else build_jobs()
     rows = collect(jobs)
     summary = value_summary(jobs)
     diffs = diff_summary(jobs)

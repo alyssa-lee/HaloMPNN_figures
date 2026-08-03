@@ -101,6 +101,10 @@ def main(argv: list[str] | None = None) -> int:
                         default="HaloMPNN redesign of non-halophile native")
     parser.add_argument("--nonhalo-name", default="non-halophile native")
     parser.add_argument("--halo-name", default="halophile native")
+    # Also Okabe-Ito, so any override stays colorblind-safe.
+    parser.add_argument("--nonhalo-color", default=NONHALO_COLOR)
+    parser.add_argument("--halo-color", default=HALO_COLOR)
+    parser.add_argument("--redesign-color", default=REDESIGN_COLOR)
     parser.add_argument("--no-halo", action="store_true",
                         help="omit the halophile-native outline, for sets "
                              "whose value2 is not a halophile native (e.g. "
@@ -156,14 +160,14 @@ def main(argv: list[str] | None = None) -> int:
             if redesign_vals.size:
                 heights, _, _ = ax.hist(
                     redesign_vals, bins=edges, alpha=0.6,
-                    color=REDESIGN_COLOR, edgecolor="white", linewidth=0.4,
+                    color=args.redesign_color, edgecolor="white", linewidth=0.4,
                     label=args.redesign_name, zorder=1)
                 hist_ymax = max(hist_ymax, float(np.max(heights)) if len(heights) else 0.0)
 
             # Outline-only native distributions on top.
             for vals, color, name in (
-                (nonhalo_vals, NONHALO_COLOR, args.nonhalo_name),
-                (halo_vals, HALO_COLOR, args.halo_name),
+                (nonhalo_vals, args.nonhalo_color, args.nonhalo_name),
+                (halo_vals, args.halo_color, args.halo_name),
             ):
                 if not vals.size:
                     continue
@@ -192,13 +196,13 @@ def main(argv: list[str] | None = None) -> int:
                 ax.tick_params(labelleft=False)
 
         handles = [
-            Patch(edgecolor=NONHALO_COLOR, facecolor="none", linewidth=3.0,
+            Patch(edgecolor=args.nonhalo_color, facecolor="none", linewidth=3.0,
                   label=args.nonhalo_name),
         ]
         if not args.no_halo:
-            handles.append(Patch(edgecolor=HALO_COLOR, facecolor="none",
+            handles.append(Patch(edgecolor=args.halo_color, facecolor="none",
                                  linewidth=3.0, label=args.halo_name))
-        handles.append(Patch(facecolor=REDESIGN_COLOR, alpha=0.6,
+        handles.append(Patch(facecolor=args.redesign_color, alpha=0.6,
                              edgecolor="none", label=args.redesign_name))
         fig.legend(handles=handles, loc="outside upper center",
                    ncol=len(handles), frameon=False, fontsize=LEGEND_SIZE,

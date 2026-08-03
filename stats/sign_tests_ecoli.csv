@@ -1,0 +1,51 @@
+comparison,group,metric,n,pos,neg,ties,p_value,q_value,direction,sig,level
+redesign of E. coli native vs native,HaloMPNN,isoelectric_point,4229,198,4031,0,0.0,0.0,redesign<native,***,p<0.001
+redesign of E. coli native vs native,HaloMPNN,negative_pct,4190,4167,23,39,0.0,0.0,redesign>native,***,p<0.001
+redesign of E. coli native vs native,HaloMPNN,positive_pct,3930,1006,2924,299,2.698658885611134e-214,4.6528601476054035e-214,redesign<native,***,p<0.001
+redesign of E. coli native vs native,HaloMPNN,large_hydrophobic_pct,4005,449,3556,224,0.0,0.0,redesign<native,***,p<0.001
+redesign of E. coli native vs native,HaloMPNN,core_large_hydrophobic_pct,3687,677,3010,542,0.0,0.0,redesign<native,***,p<0.001
+redesign of E. coli native vs native,SolubleMPNN,isoelectric_point,4229,690,3539,0,0.0,0.0,redesign<native,***,p<0.001
+redesign of E. coli native vs native,SolubleMPNN,negative_pct,4173,4060,113,56,0.0,0.0,redesign>native,***,p<0.001
+redesign of E. coli native vs native,SolubleMPNN,positive_pct,3965,2869,1096,264,1.7782239016475767e-180,2.963706502745961e-180,redesign>native,***,p<0.001
+redesign of E. coli native vs native,SolubleMPNN,large_hydrophobic_pct,3953,411,3542,276,0.0,0.0,redesign<native,***,p<0.001
+redesign of E. coli native vs native,SolubleMPNN,core_large_hydrophobic_pct,3594,2135,1459,635,1.4267542380696877e-29,1.78344279758711e-29,redesign>native,***,p<0.001
+redesign of E. coli native vs native,ProteinMPNN,isoelectric_point,4228,1750,2478,1,3.7138668340546876e-29,4.529105895188643e-29,redesign<native,***,p<0.001
+redesign of E. coli native vs native,ProteinMPNN,negative_pct,3960,3046,914,269,4.79991901916846e-265,8.888738924386037e-265,redesign>native,***,p<0.001
+redesign of E. coli native vs native,ProteinMPNN,positive_pct,3898,2064,1834,331,0.00024364106798258983,0.00025919262551339346,redesign>native,***,p<0.001
+redesign of E. coli native vs native,ProteinMPNN,large_hydrophobic_pct,3870,1137,2733,359,2.525631746329763e-149,3.507821869902448e-149,redesign<native,***,p<0.001
+redesign of E. coli native vs native,ProteinMPNN,core_large_hydrophobic_pct,3562,2087,1475,667,1.0383144319717674e-24,1.207342362757869e-24,redesign>native,***,p<0.001
+redesign of E. coli native vs native,HyperMPNN,isoelectric_point,4229,2228,2001,0,0.0005088806575765607,0.0005300840183089173,redesign>native,***,p<0.001
+redesign of E. coli native vs native,HyperMPNN,negative_pct,4028,3571,457,201,0.0,0.0,redesign>native,***,p<0.001
+redesign of E. coli native vs native,HyperMPNN,positive_pct,4019,3307,712,210,0.0,0.0,redesign>native,***,p<0.001
+redesign of E. coli native vs native,HyperMPNN,large_hydrophobic_pct,3837,1107,2730,392,6.4301672428093e-156,9.74267764062015e-156,redesign<native,***,p<0.001
+redesign of E. coli native vs native,HyperMPNN,core_large_hydrophobic_pct,3559,1870,1689,670,0.0025461379138763405,0.002598099912118715,redesign>native,**,p<0.01
+pairwise redesign of E. coli native,HaloMPNN vs SolubleMPNN,isoelectric_point,4228,3633,595,1,0.0,0.0,SolubleMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs SolubleMPNN,negative_pct,4062,1203,2859,167,5.20834347107965e-153,7.659328633940662e-153,SolubleMPNN<HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs SolubleMPNN,positive_pct,4036,3652,384,193,0.0,0.0,SolubleMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs SolubleMPNN,large_hydrophobic_pct,3632,2010,1622,597,1.297403400093799e-10,1.4415593334375542e-10,SolubleMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs SolubleMPNN,core_large_hydrophobic_pct,3696,3331,365,533,0.0,0.0,SolubleMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs ProteinMPNN,isoelectric_point,4229,4061,168,0,0.0,0.0,ProteinMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs ProteinMPNN,negative_pct,4172,86,4086,57,0.0,0.0,ProteinMPNN<HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs ProteinMPNN,positive_pct,3939,2982,957,290,2.474480982963582e-239,4.418716041006396e-239,ProteinMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs ProteinMPNN,large_hydrophobic_pct,3697,2985,712,532,0.0,0.0,ProteinMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs ProteinMPNN,core_large_hydrophobic_pct,3683,3311,372,546,0.0,0.0,ProteinMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs HyperMPNN,isoelectric_point,4228,4065,163,1,0.0,0.0,HyperMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs HyperMPNN,negative_pct,4127,169,3958,102,0.0,0.0,HyperMPNN<HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs HyperMPNN,positive_pct,4078,3643,435,151,0.0,0.0,HyperMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs HyperMPNN,large_hydrophobic_pct,3699,3069,630,530,0.0,0.0,HyperMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,HaloMPNN vs HyperMPNN,core_large_hydrophobic_pct,3629,3178,451,600,0.0,0.0,HyperMPNN>HaloMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs ProteinMPNN,isoelectric_point,4229,3451,778,0,0.0,0.0,ProteinMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs ProteinMPNN,negative_pct,4093,230,3863,136,0.0,0.0,ProteinMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs ProteinMPNN,positive_pct,3858,1086,2772,371,1.4096113875948094e-167,2.20251779311689e-167,ProteinMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs ProteinMPNN,large_hydrophobic_pct,3494,2478,1016,735,4.854933576677156e-139,6.560721049563724e-139,ProteinMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs ProteinMPNN,core_large_hydrophobic_pct,3452,1575,1877,777,2.9563213099844073e-07,3.213392728243921e-07,ProteinMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs HyperMPNN,isoelectric_point,4229,3685,544,0,0.0,0.0,HyperMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs HyperMPNN,negative_pct,3990,707,3283,239,0.0,0.0,HyperMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs HyperMPNN,positive_pct,3993,2616,1377,236,7.431486682031637e-87,9.778271950041628e-87,HyperMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs HyperMPNN,large_hydrophobic_pct,3656,2609,1047,573,1.0174749273759533e-151,1.4535356105370759e-151,HyperMPNN>SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,SolubleMPNN vs HyperMPNN,core_large_hydrophobic_pct,3468,1412,2056,761,6.636025184939197e-28,7.900029982070473e-28,HyperMPNN<SolubleMPNN,***,p<0.001
+pairwise redesign of E. coli native,ProteinMPNN vs HyperMPNN,isoelectric_point,4225,2585,1640,4,3.534537951248753e-48,4.531458911857376e-48,HyperMPNN>ProteinMPNN,***,p<0.001
+pairwise redesign of E. coli native,ProteinMPNN vs HyperMPNN,negative_pct,3833,2762,1071,396,9.18186005865827e-170,1.480945170751334e-169,HyperMPNN>ProteinMPNN,***,p<0.001
+pairwise redesign of E. coli native,ProteinMPNN vs HyperMPNN,positive_pct,3978,3232,746,251,0.0,0.0,HyperMPNN>ProteinMPNN,***,p<0.001
+pairwise redesign of E. coli native,ProteinMPNN vs HyperMPNN,large_hydrophobic_pct,3595,1717,1878,634,0.007610025386989727,0.007610025386989727,HyperMPNN<ProteinMPNN,**,p<0.01
+pairwise redesign of E. coli native,ProteinMPNN vs HyperMPNN,core_large_hydrophobic_pct,3429,1486,1943,800,6.2619920895337235e-15,7.115900101742869e-15,HyperMPNN<ProteinMPNN,***,p<0.001

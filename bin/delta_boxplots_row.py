@@ -66,14 +66,14 @@ def deltas(d: str, metric: str) -> np.ndarray:
 SIG_PAIRS = [(2, 3), (2, 4), (2, 5)]
 
 
-def sig_bracket(ax, x1: int, x2: int, y: float) -> None:
+def sig_bracket(ax, x1: int, x2: int, y: float, label: str = "*") -> None:
     # x in data coordinates, y in axes-fraction coordinates (1.0 = top of
     # the plot area), so the bracket sits above the axes, clear of the data.
     trans = ax.get_xaxis_transform()
     tick = 0.012
     ax.plot([x1, x1, x2, x2], [y - tick, y, y, y - tick], color="black",
             linewidth=1.4, clip_on=False, zorder=3, transform=trans)
-    ax.annotate("*", xy=((x1 + x2) / 2, y), xycoords=trans,
+    ax.annotate(label, xy=((x1 + x2) / 2, y), xycoords=trans,
                 xytext=(0, -10), textcoords="offset points",
                 ha="center", va="bottom", fontsize=26, clip_on=False,
                 zorder=3)
